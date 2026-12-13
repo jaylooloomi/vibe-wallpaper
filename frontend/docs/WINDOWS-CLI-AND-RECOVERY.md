@@ -4,7 +4,7 @@
 
 ## 啟動前
 - 先取得啟動本機服務的明確授權。改桌布另外需指定顯示器授權；兩者不可互推。
-- 完整解壓保留 `core`、`prototype-v8.1-frozen`、`implementation-p4` 的相對位置。
+- 完整解壓保留 `core`、`frontend`（含 `legacy/prototype-v8.1-frozen`）、`runtime/artwork` 的相對位置。
 - 確認沒有其他程序占127.0.0.1:4173。占用就停，不殺未知程序／不靜默換port。
 - Start-Atmos.cmd會使用 `%LOCALAPPDATA%\AtmosWallpaper\data`，不覆寫凍結原型/P3/cloud測試store。
 - 同一份既有store跨版本先做backup；不把未知schema當舊版自動降級。

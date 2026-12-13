@@ -7,7 +7,7 @@ export function inventory(root,{exclude=[]}={}){
 }
 export function fileEntry(file){if(!fs.existsSync(file))return {missing:true};const stat=fs.lstatSync(file);if(!stat.isFile()||stat.isSymbolicLink())throw Error('ARTIFACT_SYMLINK');const bytes=fs.readFileSync(file);return {bytes:bytes.length,sha256:digest(bytes)}}
 export function frontendInputs(root=repo,{dependencies=true}={}){
- const dirs=['apps','engines','runtime','wallpapers','packages/wallpaper-sdk','packages/wallpaper-schema','desktop-host/icons','frontend/src','frontend/scripts','frontend/tests','frontend/node_modules','core/src','core/tests','tests/legacy','prototype-v8.1-frozen','desktop-host/scripts','desktop-host/src','desktop-host/installer','desktop-host/node_modules'];
+ const dirs=['apps','engines','runtime','wallpapers','packages/wallpaper-sdk','packages/wallpaper-schema','desktop-host/icons','frontend/src','frontend/scripts','frontend/tests','frontend/node_modules','core/src','core/tests','tests/legacy','frontend/legacy/prototype-v8.1-frozen','desktop-host/scripts','desktop-host/src','desktop-host/installer','desktop-host/node_modules'];
  const files=['AGENTS.md','frontend/package.json','frontend/package-lock.json','desktop-host/package.json','desktop-host/package-lock.json','desktop-host/Cargo.toml','desktop-host/Cargo.lock','desktop-host/tauri.conf.json','desktop-host/build.rs'];
  return {directories:Object.fromEntries(dirs.filter(p=>dependencies||!p.endsWith('/node_modules')).map(p=>[p,inventory(path.join(root,p))])),files:Object.fromEntries(files.map(p=>[p,fileEntry(path.join(root,p))]))};
 }

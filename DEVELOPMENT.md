@@ -96,4 +96,4 @@ The Rust/Tauri crate stays at [desktop-host](./desktop-host) to preserve upgrade
 
 Edit [runtime/artwork/assets](runtime/artwork/assets) and update the byte sizes and SHA-256 hashes in [manifest.json](runtime/artwork/manifest.json). Keep the flat assets/ URLs for saved wallpapers, CSS and offline exports. Include the font license. Run node scripts/prepare.mjs from frontend before testing.
 
-Keep prototype-v8.1-frozen unchanged. The legacy core exporter uses that snapshot. Frontend preparation reads five template files from it and loads artwork only from the runtime directory. Windows packaging maps runtime/artwork to app/prototype-v8.1-frozen for compatibility.
+Keep frontend/legacy/prototype-v8.1-frozen unchanged. The legacy core exporter uses that snapshot. Frontend preparation reads five template files from it and loads artwork only from the runtime directory. Windows packaging maps runtime/artwork to app/frontend/legacy/prototype-v8.1-frozen for compatibility.

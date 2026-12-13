@@ -4,7 +4,7 @@ import {buildSync} from 'esbuild';
 import {weatherSlugs} from '../src/weather-model.mjs';
 import {upgradeStormRenderer} from '../src/storm-renderer.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {ControlCore} from '../src/portable-core.mjs';import {hash} from '../../core/src/contract.mjs';
-const root=fileURLToPath(new URL('../',import.meta.url)),prototype=path.resolve(root,'../prototype-v8.1-frozen'),dist=path.join(root,'dist');fs.mkdirSync(dist,{recursive:true});const artwork=path.resolve(root,'../runtime/artwork');
+const root=fileURLToPath(new URL('../',import.meta.url)),prototype=path.resolve(root,'legacy/prototype-v8.1-frozen'),dist=path.join(root,'dist');fs.mkdirSync(dist,{recursive:true});const artwork=path.resolve(root,'../runtime/artwork');
 const templates=['index.html','app.js','hifi.css','widgets.js','widgets.css'];
 for(const [source,isArtwork] of [[prototype,false],[artwork,true]]){
  const manifest=JSON.parse(fs.readFileSync(path.join(source,'manifest.json')));

@@ -106,7 +106,7 @@ frontend/    目前產品：src、scripts、tests、CLI、Windows 入口與技�
 desktop-host/            Tauri 2＋Rust Windows 多螢幕安裝版、封裝工具與原生整合測試
 core/       共用核心、解碼器與基礎回歸測試（仍為必要依賴）
 tests/legacy/ 舊格式相容／遷移測試所需凍結實作
-prototype-v8.1-frozen/   凍結前端基底、字體授權與原始場景素材
+frontend/legacy/prototype-v8.1-frozen/   凍結前端基底、字體授權與原始場景素材
 ```
 
 請保持上述相對路徑；不能只複製 `frontend`。保留凍結基底 manifest 原貌；歷史交付／QA 私人筆記不在公開倉庫中。沒有收錄 runtime store、私密帳號資料、token、`node_modules` 或生成的 `dist`。
@@ -163,7 +163,7 @@ node src\windows-runtime.mjs --host 127.0.0.1 --port 4173 --strictPort --start-l
 
 ## 素材與授權
 
-字體授權見 [FONT-LICENSE.txt](../../prototype-v8.1-frozen/assets/FONT-LICENSE.txt)。本次匯入未擅自新增整個專案的開源授權；公開可見不等於授予任意再授權。
+字體授權見 [FONT-LICENSE.txt](../../frontend/legacy/prototype-v8.1-frozen/assets/FONT-LICENSE.txt)。本次匯入未擅自新增整個專案的開源授權；公開可見不等於授予任意再授權。
 
 ## ICS 日曆（2026-11-03）
 
