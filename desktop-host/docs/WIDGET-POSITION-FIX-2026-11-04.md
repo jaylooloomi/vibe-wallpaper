@@ -20,6 +20,6 @@
 
 ## 本機安裝更新
 
-已將既有安裝靜默升級為 0.2.2 並開啟管理頁。升級前後已儲存的 live.json bytes 相同，登入啟動偏好相同；payload 與內嵌執行環境自檢通過，已安裝 widgets.js 與本次來源生成結果逐位元組一致。新的宿主掛載到 WorkerW，真實桌布與管理頁皆收到近期 ack。這些不等同人工拖曳目視確認；本次未取得新的人工確認。見 [升級證據](../evidence/widget-position-upgrade.json)。
+已將既有安裝靜默升級為 0.2.2 並開啟管理頁。升級前後已儲存的 live.json bytes 相同，登入啟動偏好相同；payload 與內嵌執行環境自檢通過，已安裝 widgets.js 與本次來源生成結果逐位元組一致。新的宿主掛載到 WorkerW，真實桌布與管理頁皆收到近期 ack。這些不等同人工拖曳目視確認；本次未取得新的人工確認。見 [升級證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/widget-position-upgrade.json)。
 
 安裝檔：Atmos Wallpaper_0.2.2_x64-setup.exe，292,172,099 bytes，SHA-256：`99ca89fa35bab12110b5d80cba7c91fcb6b56d946bb78ff22e10f7a5eff19944`。自有安裝包未簽章。

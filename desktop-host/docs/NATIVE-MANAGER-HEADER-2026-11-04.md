@@ -15,12 +15,12 @@
 - 這些是合成 fixture 的標記與 CSS 測試，不假稱操作了使用者的 native WebView 或取得人工目視確認。沒有 Computer Use 或使用者瀏覽器／桌面 UI 自動化。
 - 完整 Node：產品 223 passed／2 skipped、共用核心 41 passed／2 skipped；prepare、獨立 draft／path review、CLI help 通過。Rust 13 passed、clippy `-D warnings` 與 fmt check 通過，合計 277 passed、4 skipped、0 failed。
 
-證據：[native-manager-layout/report.json](../../implementation-p4_2_5/evidence/native-manager-layout/report.json)、[browser-brand-layout/report.json](../../implementation-p4_2_5/evidence/browser-brand-layout/report.json)。
+證據：[native-manager-layout/report.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/implementation-p4_2_5/evidence/native-manager-layout/report.json)、[browser-brand-layout/report.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/implementation-p4_2_5/evidence/browser-brand-layout/report.json)。
 
 安裝檔與 runtime／生成目錄只留本機；提交前檢查暫存區，不將 exe／msi／msix 等安裝包加入 Git。未重跑真正登入、睡眠、卸載、多螢幕、GPU 或長時間耗用。
 
 ## 本機更新
 
-已從 0.3.4 靜默升級到 0.3.5，已儲存設定 bytes 與登入啟動偏好相同。payload／內嵌執行環境自檢、安裝的 HTML／bridge／樣式與來源生成結果比對、WorkerW 掛載與真正桌布／管理頁近期 ack 均通過。未取得新的人工目視確認；上述標記外觀由隔離 fixture 檢查。[升級證據](../evidence/native-manager-upgrade.json)。
+已從 0.3.4 靜默升級到 0.3.5，已儲存設定 bytes 與登入啟動偏好相同。payload／內嵌執行環境自檢、安裝的 HTML／bridge／樣式與來源生成結果比對、WorkerW 掛載與真正桌布／管理頁近期 ack 均通過。未取得新的人工目視確認；上述標記外觀由隔離 fixture 檢查。[升級證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/native-manager-upgrade.json)。
 
 安裝包只留本機：Atmos Wallpaper_0.3.5_x64-setup.exe，292,189,384 bytes，SHA-256：`75404963107fd8ca00455b31c96f53841f666954138d86522439532d298bf22d`。自有安裝包未簽章。

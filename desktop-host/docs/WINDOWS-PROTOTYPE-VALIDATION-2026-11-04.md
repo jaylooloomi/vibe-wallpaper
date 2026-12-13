@@ -24,7 +24,7 @@
 | 既有桌面保留 | 四種情境均保留原有可見桌面視窗；原桌布在測試前、退出後均有真實持續 ack |
 | 最終視覺還原 | 四種情境全部結束後，使用者再次確認「已正確還原，時鐘正常，沒有白畫面」 |
 
-可重跑的自動化證據為 [windows-prototype.json](../evidence/windows-prototype.json)。它只描述自動檢查；目視結果獨立記在本報告。
+可重跑的自動化證據為 [windows-prototype.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/windows-prototype.json)。它只描述自動檢查；目視結果獨立記在本報告。
 
 ## 本次發現與修正
 

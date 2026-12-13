@@ -29,7 +29,7 @@ HTTP `/api/host/library` 僅管理角色、同源與 session 可使用。HTTP �
 - Node：290 通過、4 略過；Rust：20 通過。
 - 13 項素材庫測試包含相容讀取、中文／空白路徑、備份不變、CAS／requestId、寫入拒絕／磁碟滿故障注入、複製中斷、真正子程序突然終止、切換後 receipt 恢復、離線／接回與 HTTP 權限。
 - 5 種獨立 Chromium 控制 fixture：桌面、手機、英文長文字、離線、複製進度，沒有橫向溢出。
-- 實際產生的管理頁搭配離線自訂素材：可開啟修復區、明示替代場景、保留原 assetId，沒有寫入偽造 ack。見 `implementation-p4_2_5/evidence/library-offline-manager/report.json`。
+- 實際產生的管理頁搭配離線自訂素材：可開啟修復區、明示替代場景、保留原 assetId，沒有寫入偽造 ack。見 `frontend/evidence/library-offline-manager/report.json`。
 - 已安裝版的原生 CLI、內嵌 Node/Python/Pillow、真正 Windows ACL 拒絕、搬移／還原／離線、已保存畫面與素材 ID／備份核對，見 `desktop-host/evidence/library-installed.json`。
 - 安裝／設定與開機偏好保留見 `desktop-host/evidence/library-upgrade.json`。原生選擇器的人工結果另記，不能以注入選擇器替代。
 

@@ -18,9 +18,9 @@ const store = path.join(scratch, 'store');
 const rss = 'https://feeds.bbci.co.uk/news/rss.xml';
 const started = Date.now();
 const child = spawn(exe, [
-    '--native-runtime-worker', store, path.join(repo, 'implementation-p4_2_5/dist'),
+    '--native-runtime-worker', store, path.join(repo, 'frontend/dist'),
     path.join(repo, 'prototype-v8.1-frozen'), process.env.ATMOS_PYTHON || 'C:/Python314/python.exe',
-    path.join(repo, 'implementation-p1/src/decode-image.py'), process.pid + '-' + started,
+    path.join(repo, 'core/src/decode-image.py'), process.pid + '-' + started,
 ], {
     windowsHide: true,
     env: { ...process.env, PATH: '', LOCALAPPDATA: path.join(scratch, 'local'), NODE_OPTIONS: '--invalid-fixture-option' },

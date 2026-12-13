@@ -73,12 +73,12 @@
 
 ```powershell
 $env:ATMOS_PYTHON='C:\Python314\python.exe'
-node implementation-p4_2_5/scripts/prepare.mjs --assets-only
-node --test implementation-p4_2_5/tests/*.test.mjs
-node --test implementation-p1/tests/*.test.mjs
+node frontend/scripts/prepare.mjs --assets-only
+node --test frontend/tests/*.test.mjs
+node --test core/tests/*.test.mjs
 cargo test --locked --manifest-path desktop-host/Cargo.toml
-node implementation-p4_2_5/scripts/audit-presets.mjs
-node implementation-p4_2_5/scripts/audit-layout.mjs --quick --native --host-controls
+node frontend/scripts/audit-presets.mjs
+node frontend/scripts/audit-layout.mjs --quick --native --host-controls
 ```
 
 需要真正 Windows 宿主的腳本必須使用其明確 `--exercise-native` 入口，使用獨立 store 並清除自有視窗。不要在合成 fixture 手工寫 ack 再稱作實機。原始 store、行程、裝置 ID、私密路徑與 raw logs 留本機；公開證據僅為經整理的統計與檢查結果。安裝器／`.exe`／`.scr`／runtime／生成 dist 不納入 Git。

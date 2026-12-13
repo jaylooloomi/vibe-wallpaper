@@ -18,12 +18,12 @@ ResizeObserver 改觀察說明卡片、預覽 viewport 及預覽工具列，不�
 - 同時檢查控制面板頂端對齊、欄位寬度、場景順序、橫向溢出與浮動工具列。診斷保留 ResizeObserver 延後通知數，不掩蓋其他未處理例外；單次通知與持續重複警告分開，幾何穩定性另行驗證。
 - 完整 Node：產品 225 passed／2 skipped，共用核心 41 passed／2 skipped；prepare、獨立 draft／path review、CLI help 通過，共 266 passed、4 skipped、0 failed。沒有 Rust 行為變更，只有安裝版本更新。
 
-證據：[compact-explanation-layout/report.json](../../implementation-p4_2_5/evidence/compact-explanation-layout/report.json)。以上是隔離合成頁面與回歸測試，不操作使用者瀏覽器／桌面，也不當作實際目視證明。沒有 Computer Use；未重跑開機、睡眠、卸載、多螢幕、GPU 或長時間耗用。
+證據：[compact-explanation-layout/report.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/implementation-p4_2_5/evidence/compact-explanation-layout/report.json)。以上是隔離合成頁面與回歸測試，不操作使用者瀏覽器／桌面，也不當作實際目視證明。沒有 Computer Use；未重跑開機、睡眠、卸載、多螢幕、GPU 或長時間耗用。
 
 安裝包僅留本機；提交前檢查暫存區，禁止安裝檔、runtime 與生成目錄進入 Git。
 
 ## 本機更新
 
-已從 0.3.5 靜默升級到 0.3.6，已儲存設定 bytes 與登入啟動偏好相同。payload／內嵌執行環境自檢、安裝內容與來源生成結果比對、WorkerW 掛載與真正桌布／管理頁近期 ack 皆通過。未取得新的人工目視確認。[升級證據](../evidence/compact-explanation-upgrade.json)。
+已從 0.3.5 靜默升級到 0.3.6，已儲存設定 bytes 與登入啟動偏好相同。payload／內嵌執行環境自檢、安裝內容與來源生成結果比對、WorkerW 掛載與真正桌布／管理頁近期 ack 皆通過。未取得新的人工目視確認。[升級證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/compact-explanation-upgrade.json)。
 
 安裝檔只留本機：Atmos Wallpaper_0.3.6_x64-setup.exe，292,189,801 bytes；SHA-256：`6a6caf75a960ee63019f03091951a758f32606abfbce3a76c341a9fbf111c6e7`。自有安裝包未簽章。

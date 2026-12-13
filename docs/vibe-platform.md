@@ -10,7 +10,7 @@
 
 ## 開發驗收
 
-在 implementation-p4_2_5 執行 npm run prepare 後執行 node --test tests/vibe-platform.test.mjs。原生測試先編譯 desktop-host 的 http-fixture 功能，再執行 node --test scripts/test-native-http-boundary.mjs。CLI 編譯指令見 wallpaper-kit。測試不操作真實使用者桌面。
+在 frontend 執行 npm run prepare 後執行 node --test tests/vibe-platform.test.mjs。原生測試先編譯 desktop-host 的 http-fixture 功能，再執行 node --test scripts/test-native-http-boundary.mjs。CLI 編譯指令見 wallpaper-kit。測試不操作真實使用者桌面。
 
 本機隔離 Chromium、1100 × 766、GT 710，依序請求 18 張場景。用播放器完成事件和兩次 requestAnimationFrame 計時。3 張原創首次 583–986 ms，共用引擎後再次請求 18–30 ms。15 張 Mossmere 首次 7024–25057 ms，立即重開 12–84 ms。重開測量包含恢復舊畫布，不代表全新場景首幀。每張一次，與前期不同測試環境不可直接換算加速倍數。正式 WebView2 冷啟動、長時間顯存及全場景畫質回歸仍待驗證。
 

@@ -49,7 +49,7 @@ Tauri 2＋Rust、Windows x64，提供單目標、各螢幕獨立、重複與全�
 以下僅是**開發／重建**先決條件：Rust stable MSVC、Microsoft C++ Build Tools＋Windows SDK、Node >=22、Python（解壓縮用標準函式庫）。`Cargo.lock`、npm lock 及 `installer/runtime-lock.json` 鎖定依賴；下載的執行環境會核對 SHA-256。
 
 ```powershell
-cd implementation-p4_2_5
+cd frontend
 npm ci --ignore-scripts
 cd ../desktop-host
 npm ci --ignore-scripts

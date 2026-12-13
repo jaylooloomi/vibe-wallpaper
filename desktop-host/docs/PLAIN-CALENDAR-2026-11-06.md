@@ -10,4 +10,4 @@
 
 已更新目前安裝的 0.7.29：10 份設定逐位元保留，開機啟動及資訊省電偏好不變；額外比對升級前後 calendar/connection.bin 的存在性及 SHA-256，未改變既有日曆資料。實際提供的 calendar-client.js、inspector.js、CSS 與建置內容相同；genuine wallpaper／manager ACK 及宿主掛載通過，獨立程序存活檢查 18 秒通過。此為程式／幾何／原生生命週期證據，沒有宣稱人眼確認或長測。
 
-[升級統計](../evidence/plain-calendar-upgrade-2026-11-06.json)、[宿主存活](../evidence/plain-calendar-handoff-2026-11-06.json)。本機未簽章安裝檔 293,364,509 bytes，SHA-256 `9de5ed4ec18849544a96cca9654cd53a196125fcacb97e74acba7123614cb7f7`；升級成功後清理舊 0.7.28 安裝檔，保留最新版本。沒有 Computer Use 或使用者瀏覽器／桌面 UI 自動化；安裝檔與私人資料不提交。
+[升級統計](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/plain-calendar-upgrade-2026-11-06.json)、[宿主存活](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/plain-calendar-handoff-2026-11-06.json)。本機未簽章安裝檔 293,364,509 bytes，SHA-256 `9de5ed4ec18849544a96cca9654cd53a196125fcacb97e74acba7123614cb7f7`；升級成功後清理舊 0.7.28 安裝檔，保留最新版本。沒有 Computer Use 或使用者瀏覽器／桌面 UI 自動化；安裝檔與私人資料不提交。

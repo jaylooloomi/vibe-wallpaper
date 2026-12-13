@@ -9,7 +9,7 @@
 
 ## 自動驗證
 
-遵守根目錄 AGENTS.md，執行完整 `implementation-p4_2_5/scripts/verify.mjs`，不是只執行 unit shortcut。使用隔離合成 Chromium fixture；不操作使用者瀏覽器或桌面。
+遵守根目錄 AGENTS.md，執行完整 `frontend/scripts/verify.mjs`，不是只執行 unit shortcut。使用隔離合成 Chromium fixture；不操作使用者瀏覽器或桌面。
 
 原排版矩陣保留 12 種視窗、336 個元件／風格狀態、三分頁、1,008 次資訊卡配置及 336 次資訊省電狀態，並保留刻意重疊的負控制。新增 SVG 尺寸、箭頭方向、標頭高度、開關距離及初始／吸頂狀態檢查；不修改原有容許值以掩蓋問題。
 
@@ -17,11 +17,11 @@
 
 ## 安裝更新
 
-0.7.12 已以官方 NSIS 安裝流程更新；8 份保存設定逐位元組一致，開機啟動偏好與資訊省電模式保留。內嵌執行環境／payload 驗證、已安裝及實際 served CSS／JS 與建置產物比對通過，新宿主掛載且桌布／管理頁持續 genuine ACK。見 [安裝驗證](../evidence/ui-refinement-upgrade-2026-11-06.json)。
+0.7.12 已以官方 NSIS 安裝流程更新；8 份保存設定逐位元組一致，開機啟動偏好與資訊省電模式保留。內嵌執行環境／payload 驗證、已安裝及實際 served CSS／JS 與建置產物比對通過，新宿主掛載且桌布／管理頁持續 genuine ACK。見 [安裝驗證](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/ui-refinement-upgrade-2026-11-06.json)。
 
 首輪額外二進位完全相等檢查發現 release 目錄與安裝檔的唯一 bundle 類型標記為 UNK／NSS，正好三個位元組；版本與其餘內容一致，第一輪 8 份設定亦未變。驗證僅正規化這個唯一標記後比對所有位元組，不忽略其他差異。修正腳本後重跑安裝更新並通過；原始設定備份只留本機。
 
-本機 NSIS：293,591,064 bytes，SHA-256 `5c30ffe58a8c18e3deaec1bbc420c052962ea6e9e1259ce296983117eaddf542`。安裝檔不提交 Git。安裝測試程序結束後，另以獨立程序觀察 18 秒，宿主、桌布及管理頁仍回報正常：[交接結果](../evidence/ui-refinement-handoff-2026-11-06.json)。
+本機 NSIS：293,591,064 bytes，SHA-256 `5c30ffe58a8c18e3deaec1bbc420c052962ea6e9e1259ce296983117eaddf542`。安裝檔不提交 Git。安裝測試程序結束後，另以獨立程序觀察 18 秒，宿主、桌布及管理頁仍回報正常：[交接結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/ui-refinement-handoff-2026-11-06.json)。
 
 ## 限制
 

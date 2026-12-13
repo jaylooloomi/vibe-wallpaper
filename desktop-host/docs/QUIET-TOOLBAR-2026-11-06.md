@@ -6,7 +6,7 @@
 
 測試涵蓋一般草稿不顯示文字但按鈕可用、衝突／未知提交仍可見，正常 attached／cleared 安靜、失敗仍顯示且無版本號。排版矩陣新增標題及重複文字不存在檢查，保留原有寬螢幕單列、窄螢幕換行、元件、範本、省電、對比及負控制。
 
-完整 verify 通過：產品 477 pass／3 skip、核心 41 pass／2 skip，共 518 pass／5 個既有情境跳過。12 種尺寸及所有分頁／元件／範本／省電狀態通過，刻意重疊負控制保持有效。封裝前第二輪 gate 亦通過。0.7.24 已更新安裝，10 份既有設定逐位元組保留，開機啟動與資訊省電偏好沿用；安裝／HTTP UI 資源等於建置產物，桌布／管理頁實際 ACK 正常，見[升級結果](../evidence/quiet-toolbar-upgrade-2026-11-06.json)。僅用命令列與隔離合成 Chromium，不操作使用者瀏覽器／桌面 UI；安裝檔及私人設定不提交。
+完整 verify 通過：產品 477 pass／3 skip、核心 41 pass／2 skip，共 518 pass／5 個既有情境跳過。12 種尺寸及所有分頁／元件／範本／省電狀態通過，刻意重疊負控制保持有效。封裝前第二輪 gate 亦通過。0.7.24 已更新安裝，10 份既有設定逐位元組保留，開機啟動與資訊省電偏好沿用；安裝／HTTP UI 資源等於建置產物，桌布／管理頁實際 ACK 正常，見[升級結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/quiet-toolbar-upgrade-2026-11-06.json)。僅用命令列與隔離合成 Chromium，不操作使用者瀏覽器／桌面 UI；安裝檔及私人設定不提交。
 
 本機 NSIS 293,447,951 bytes，SHA-256 `630730cffc08c4a845eceecea5cdacbd4d670e75c2cfc42d0714657abeb770ad`。
-獨立 18 秒／6 次唯讀收尾採樣通過，同一宿主、原生桌布掛載及真實桌布／管理頁回報持續正常，見[收尾結果](../evidence/quiet-toolbar-handoff-2026-11-06.json)。此短測不代表長測或人工目視證明。舊安裝檔已清理，僅保留 0.7.24。
+獨立 18 秒／6 次唯讀收尾採樣通過，同一宿主、原生桌布掛載及真實桌布／管理頁回報持續正常，見[收尾結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/quiet-toolbar-handoff-2026-11-06.json)。此短測不代表長測或人工目視證明。舊安裝檔已清理，僅保留 0.7.24。

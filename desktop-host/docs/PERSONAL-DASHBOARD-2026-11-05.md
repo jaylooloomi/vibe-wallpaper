@@ -21,7 +21,7 @@ Atmos 的主定位是 **Personal Dashboard／個人資訊桌面**：把關心的
 
 提供「左側資訊欄」、「左右資訊」、「上方資訊」。選擇後按「預覽配置範本」，只在本管理預覽移動三張資訊卡，不儲存、不改原場景、時鐘、日曆、來源 URL 或開關。可取消預覽；按儲存才送出有版本檢查的更新。已有任意自訂元件時仍建議查看預覽，範本不會擅自搬移其他元件以讓出空間。
 
-本版範本範圍是資訊卡片，不是涵蓋所有元件、資料來源、場景與原生宿主的跨域交易範本。三張卡片及範本由所有螢幕共用。新增多個自訂來源、服務指標及通知列在 `../../TODO.md` 後續階段。
+本版範本範圍是資訊卡片，不是涵蓋所有元件、資料來源、場景與原生宿主的跨域交易範本。三張卡片及範本由所有螢幕共用。新增多個自訂來源、服務指標及通知列在 `../../docs/roadmap.md` 後續階段。
 
 ## Agent 接口與相容性
 
@@ -41,16 +41,16 @@ Atmos 的主定位是 **Personal Dashboard／個人資訊桌面**：把關心的
 
 先 GET 取得完整設定與 revision，再提交 `{schemaVersion:1, expectedRevision, cards, rss}`。CAS 衝突回 409，先重新讀取、合併。舊客戶端只送 cards 時，現有 rss 保留；舊檔缺 rss 時只在讀取時補預設，沒有設定變更就不改寫原始位元組。不要直接修改 `live.json` 或資料快取來控制來源。
 
-範本的純函式在 `implementation-p4_2_5/src/dashboard-layouts.mjs`，僅回傳副本，不送網路或修改狀態；Agent 亦可讀其座標並透過同一 API 明確提交。不得把未配置的來源、快取或 renderer ACK 當作新抓取／人眼可見的證據。
+範本的純函式在 `frontend/src/dashboard-layouts.mjs`，僅回傳副本，不送網路或修改狀態；Agent 亦可讀其座標並透過同一 API 明確提交。不得把未配置的來源、快取或 renderer ACK 當作新抓取／人眼可見的證據。
 
 格式參考：[RSS 2.0](https://www.rssboard.org/rss-specification)、[Atom RFC 4287](https://www.rfc-editor.org/rfc/rfc4287)。本版提供常見條目顯示，不宣稱完整實作兩份規格所有擴充。
 
 ## 自動驗證及限制
 
-新增 12 項測試，涵蓋 RSS／Atom／CDATA、安全 URL、DNS 私網阻擋、舊檔相容與舊客戶端保留新來源、更新與重啟快取、來源切換競態、範本無副作用、預覽／取消、草稿 CAS 與重新讀取。完整結果見 `../../implementation-p4_2_5/evidence/verification.json`。
+新增 12 項測試，涵蓋 RSS／Atom／CDATA、安全 URL、DNS 私網阻擋、舊檔相容與舊客戶端保留新來源、更新與重啟快取、來源切換競態、範本無副作用、預覽／取消、草稿 CAS 與重新讀取。完整結果見 `../../frontend/evidence/verification.json`。
 
 排版門檻維持 12 種尺寸、28 元件／主題狀態、三個設定分頁；另要求每種尺寸 84 次範本訪問，三張資訊卡皆可見，共 1,008 次範本狀態檢查。檢查卡片互不重疊、場景及控制欄位邊界，並維持故意重疊負對照。
 
-真實 RSS 與 Atom 各 5 則的公開網路測試：`../../implementation-p4_2_5/evidence/dashboard-rss-live-2026-11-05.json`；使用暫存 store，不更改使用者訂閱。安裝、既有設定位元組保留、來源服務／前端比對及原生／renderer 檢查：`../evidence/personal-dashboard-upgrade-2026-11-05.json`；獨立程序存活：`../evidence/personal-dashboard-handoff-2026-11-05.json`。
+真實 RSS 與 Atom 各 5 則的公開網路測試：`../../frontend/evidence/dashboard-rss-live-2026-11-05.json`；使用暫存 store，不更改使用者訂閱。安裝、既有設定位元組保留、來源服務／前端比對及原生／renderer 檢查：`../evidence/personal-dashboard-upgrade-2026-11-05.json`；獨立程序存活：`../evidence/personal-dashboard-handoff-2026-11-05.json`。
 
 不使用 Computer Use，不要求人工測試；API、幾何與 renderer 回報不等於人眼確認所有內容。沒有新增睡眠、GPU 或長時間耗用實測。安裝檔、訂閱內容、私人設定、原始網路回應與瀏覽器資料不提交 Git。

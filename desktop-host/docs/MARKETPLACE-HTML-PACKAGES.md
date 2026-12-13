@@ -13,7 +13,7 @@
 ~~~text
 desktop-host/src/marketplace/         Rust 匯入、索引、版本、移除與復原
 desktop-host/src/wallpaper_runtime/   隔離顯示、資源限制、生命週期
-implementation-p4_2_5/src/marketplace/ 選擇器、收藏與套用狀態
+frontend/src/marketplace/ 選擇器、收藏與套用狀態
 wallpapers/builtin/<id>/              內建作品，採用相同的套件格式
 wallpaper-kit/                        可獨立下載的規格、範本、驗證器、AGENTS.md
 ~~~

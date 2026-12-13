@@ -1,7 +1,7 @@
 // Isolated Chromium CLI fixtures only. No user browser, host or renderer ACKs.
 import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import http from 'node:http';import assert from 'node:assert/strict';import {spawn} from 'node:child_process';
-import {ControlCore} from '../../implementation-p4_2_5/src/portable-core.mjs';
-import {exportRenderer} from '../../implementation-p4_2_5/src/export-renderer.mjs';
+import {ControlCore} from '../../frontend/src/portable-core.mjs';
+import {exportRenderer} from '../../frontend/src/export-renderer.mjs';
 const withWeather=process.env.ATMOS_OFFLINE_WEATHER==='1';
 const chrome=process.env.ATMOS_TEST_CHROME||'C:/Program Files/Google/Chrome/Application/chrome.exe';assert.ok(fs.existsSync(chrome));
 const root=fs.mkdtempSync(path.join(os.tmpdir(),'atmos-offline-particles-')),effects=['meteor','firefly','sakura','fireworks','galaxy'],core=new ControlCore(path.join(root,'store'));core.init();const exports=new Map();

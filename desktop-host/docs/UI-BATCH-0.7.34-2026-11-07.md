@@ -29,4 +29,4 @@ C、D 槽資訊僅完成規劃，未實作；移除 Node 的分支未合併，�
 
 舊 0.7.33 安裝檔已從本次建置輸出目錄清理，僅保留 0.7.34；安裝檔、私人設定及原始紀錄不加入 Git。最終 SOURCE-MANIFEST 依 staged Git blobs 更新，原 source-release 標示與 frozen prototype 不變。
 
-證據：`desktop-host/evidence/ui-batch-release-0.7.34-2026-11-07.json`、`ui-batch-upgrade-0.7.34-2026-11-07.json`、`weather-installed-0.7.34-2026-11-07.json`、`system-installed-0.7.34-2026-11-07.json`、`network-dashboard-2026-11-07.json`；完整報告另見 `implementation-p4_2_5/evidence/verification.json`／`layout-regression.json`。
+證據：`desktop-host/evidence/ui-batch-release-0.7.34-2026-11-07.json`、`ui-batch-upgrade-0.7.34-2026-11-07.json`、`weather-installed-0.7.34-2026-11-07.json`、`system-installed-0.7.34-2026-11-07.json`、`network-dashboard-2026-11-07.json`；完整報告另見 `frontend/evidence/verification.json`／`layout-regression.json`。

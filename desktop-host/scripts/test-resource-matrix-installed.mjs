@@ -11,7 +11,7 @@ import path from 'node:path';
 import {spawn, spawnSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {randomBytes} from 'node:crypto';
-import {hash, mergePatch, validateDesired} from '../../implementation-p4_2_5/src/contract.mjs';
+import {hash, mergePatch, validateDesired} from '../../frontend/src/contract.mjs';
 import {analyzeDirectory,readJsonLines} from './analyze-soak.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));

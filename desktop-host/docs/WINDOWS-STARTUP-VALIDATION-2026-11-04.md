@@ -26,14 +26,14 @@
 | 再安裝 | 恢復原先開啟的選擇，保留設定，自動套用；其他 Windows 啟動項目前後比對一致 |
 | 最終目視 | 使用者確認「看得到，開關與排版正常，桌布時鐘正常」；最後保留已安裝、開關開啟的 0.2.1 |
 
-上述是**登錄與真實指令執行測試，沒有真正重開機／登出／重新登入**，不將它標成完整開機實測。自動證據：[windows-startup.json](../evidence/windows-startup.json)。
+上述是**登錄與真實指令執行測試，沒有真正重開機／登出／重新登入**，不將它標成完整開機實測。自動證據：[windows-startup.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/windows-startup.json)。
 
 ## 回歸與版面
 
 - Node：產品 198 passed／2 skipped，共用核心 41 passed／2 skipped；prepare、獨立 draft／path review、CLI help 通過。
 - Rust：12 passed、0 failed；clippy `-D warnings` 與 fmt check 通過。合計 251 個 Rust／Node 測試通過、0 failed、4 skipped。
 - 新增前端狀態讀取、立即儲存、錯誤回復、外部狀態更新、非安裝版及桌布不顯示控制測試；另有 native 命令白名單、路徑過濾、寫入序列化、角色／來源／JSON 防護測試。
-- 390px neon 與 1280px natural 的英文合成 fixture，透過隔離 Chromium CLI 檢查，沒有卡片／頁面超寬或可見橫向捲軸。此為兩組快速回歸，不稱作重新完成全 44 組；原有 44 組歷史證據保留。新增結果：[startup-layout/report.json](../../implementation-p4_2_5/evidence/startup-layout/report.json)。
+- 390px neon 與 1280px natural 的英文合成 fixture，透過隔離 Chromium CLI 檢查，沒有卡片／頁面超寬或可見橫向捲軸。此為兩組快速回歸，不稱作重新完成全 44 組；原有 44 組歷史證據保留。新增結果：[startup-layout/report.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/implementation-p4_2_5/evidence/startup-layout/report.json)。
 - 新增模組對舊有長駐開發管理服務採可選載入，不因其靜態路由尚未知道新檔案而中止原本管理頁；安裝版的 payload 完整性檢查仍保留。
 
 ## 安裝產物與界線

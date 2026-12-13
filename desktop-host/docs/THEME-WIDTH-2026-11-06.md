@@ -6,8 +6,8 @@
 
 新增 Chromium 回歸條件：外觀分頁顯示時，同時比對容器與內部實際卡片的左右邊緣，必須與設定欄對齊（既有 1 px 容差）。納入原有 12 種視窗與四風格／七元件矩陣，保留三分頁、資訊範本、省電狀態、對比與刻意重疊負控制。
 
-完整 verify 通過：產品 470 pass／3 skip、核心 41 pass／2 skip，共 511 pass／5 個既有平台情境跳過；封裝前第二次完整排版 gate 亦通過。0.7.15 已更新安裝，9 份設定逐位元組保留、登入啟動偏好與資訊省電模式沿用；payload／內嵌執行環境與 served UI 資源比對、真實桌布／管理頁 ACK 通過：[安裝結果](../evidence/theme-width-upgrade-2026-11-06.json)。只使用隔離合成 Chromium 與原生／HTTP 腳本，不操作使用者 UI；設定備份、原始紀錄與安裝檔留本機，不提交 Git。
+完整 verify 通過：產品 470 pass／3 skip、核心 41 pass／2 skip，共 511 pass／5 個既有平台情境跳過；封裝前第二次完整排版 gate 亦通過。0.7.15 已更新安裝，9 份設定逐位元組保留、登入啟動偏好與資訊省電模式沿用；payload／內嵌執行環境與 served UI 資源比對、真實桌布／管理頁 ACK 通過：[安裝結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/theme-width-upgrade-2026-11-06.json)。只使用隔離合成 Chromium 與原生／HTTP 腳本，不操作使用者 UI；設定備份、原始紀錄與安裝檔留本機，不提交 Git。
 
 本機 NSIS：293,592,994 bytes；SHA-256 `46457bbaa657442fc19b1f5c8651c42d616fd11b9ed984e7a04bd08faece0e8c`。
 
-安裝測試程序結束後，另由獨立程序確認宿主、可見自有視窗及桌布／管理頁真實回報持續 18 秒：[交接結果](../evidence/theme-width-handoff-2026-11-06.json)。
+安裝測試程序結束後，另由獨立程序確認宿主、可見自有視窗及桌布／管理頁真實回報持續 18 秒：[交接結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/theme-width-handoff-2026-11-06.json)。

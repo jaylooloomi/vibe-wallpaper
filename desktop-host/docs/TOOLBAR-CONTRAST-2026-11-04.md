@@ -14,7 +14,7 @@
 
 各 fixture 除實際載入的風格之外，另在同一頁同步切換 natural → neon → warm → minimal → natural，讀取實際 computed style，完成後還原原風格；不提交設定，也不偽造桌布 ack。以瀏覽器解析的色彩／透明度合成後計算文字與背景的相對亮度對比，檢查標題、狀態、提示及可用狀態的所有工具列按鈕。工程測試門檻為 4.5:1；所有測量的最低值約 6.94:1，提示文字在所有風格維持相同對比。停用控制項不是這項可用按鈕對比門檻的對象。
 
-同時檢查手機及小視窗不產生新水平捲軸、工具列不超出視窗、按鈕 hit test、預覽欄與控制面板頂端對齊，以及說明卡片自然高度。[證據](../../implementation-p4_2_5/evidence/toolbar-contrast-layout/report.json)。對比為 computed style 的色彩計算，不等同所有顯示器／字型光柵化的人工可讀性認證。
+同時檢查手機及小視窗不產生新水平捲軸、工具列不超出視窗、按鈕 hit test、預覽欄與控制面板頂端對齊，以及說明卡片自然高度。[證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/implementation-p4_2_5/evidence/toolbar-contrast-layout/report.json)。對比為 computed style 的色彩計算，不等同所有顯示器／字型光柵化的人工可讀性認證。
 
 完整 Node：產品 225 passed／2 skipped，共用核心 41 passed／2 skipped；prepare、獨立 draft／path review、CLI help 通過，共 266 passed、4 skipped、0 failed。沒有 Rust 行為變更，只有安裝版本更新。
 
@@ -22,6 +22,6 @@
 
 ## 本機更新
 
-已從 0.3.6 靜默升級到 0.3.7，已儲存設定 bytes 與登入啟動偏好相同。payload／內嵌執行環境自檢、安裝內容與來源生成結果比對、WorkerW 掛載及真正桌布／管理頁近期 ack 皆通過。沒有新的人工可讀性確認。[升級證據](../evidence/toolbar-contrast-upgrade.json)。
+已從 0.3.6 靜默升級到 0.3.7，已儲存設定 bytes 與登入啟動偏好相同。payload／內嵌執行環境自檢、安裝內容與來源生成結果比對、WorkerW 掛載及真正桌布／管理頁近期 ack 皆通過。沒有新的人工可讀性確認。[升級證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/toolbar-contrast-upgrade.json)。
 
 安裝檔只留本機：Atmos Wallpaper_0.3.7_x64-setup.exe，292,189,943 bytes；SHA-256：`b43377d5b9fa7d43b6473bee447971530d7b942e5d80e2154de4ce30dd882da1`。自有安裝包未簽章。

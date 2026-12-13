@@ -10,7 +10,7 @@
 
 網址僅在本機解析白名單 YouTube 主機、11 字元影片 ID、播放清單 ID 及數字／hms 起播時間。拒絕憑證、非標準連接埠、任意主機、異常參數與超長內容；不向使用者輸入的任意 URL 發送請求。嵌入 URL 由固定 youtube-nocookie.com/embed 路徑產生，丟棄分享追蹤參數；不轉送 Atmos session。
 
-僅管理頁放行該 iframe 來源；桌布仍 frame-src none，review 保留 self。主頁 script-src 與 connect-src 仍為 self／nonce，不引入遠端主頁程式碼。跨來源 iframe 保持 sandbox、無 top navigation 權限。依 [YouTube 來源識別要求](https://developers.google.com/youtube/terms/required-minimum-functionality)，iframe 使用 strict-origin-when-cross-origin，管理頁原 no-referrer 不變。以兩個本機來源的真 Chromium 測試證實 origin-only Referer 已送出：[標頭結果](../evidence/youtube-referrer-2026-11-06.json)。這不代表 YouTube 已接受某影片或實際聽音通過。
+僅管理頁放行該 iframe 來源；桌布仍 frame-src none，review 保留 self。主頁 script-src 與 connect-src 仍為 self／nonce，不引入遠端主頁程式碼。跨來源 iframe 保持 sandbox、無 top navigation 權限。依 [YouTube 來源識別要求](https://developers.google.com/youtube/terms/required-minimum-functionality)，iframe 使用 strict-origin-when-cross-origin，管理頁原 no-referrer 不變。以兩個本機來源的真 Chromium 測試證實 origin-only Referer 已送出：[標頭結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/youtube-referrer-2026-11-06.json)。這不代表 YouTube 已接受某影片或實際聽音通過。
 
 ## 自動驗證
 
@@ -18,7 +18,7 @@
 
 Chromium 排版測試以隔離 HTTP fixture 將新 iframe 替換為初始空白頁，嚴格確認替換點並量測每個尺寸／元件／風格下的輸入、至少 200×200 播放器、視窗邊界、切換卡片仍可見及停止後 iframe 不殘留。新增 336 個播放器狀態覆蓋，不發送實際 YouTube 請求或偽造播放／渲染 ACK；保留既有所有覆蓋與刻意重疊負控制。
 
-完整 verify 通過：產品 484 pass／3 skip、核心 41 pass／2 skip，共 525 pass／5 個既有情境跳過。12 種尺寸與 336 個新增播放器狀態通過，既有覆蓋及重疊負控制保留。封裝前第二輪完整 gate 亦通過。0.7.26 已更新安裝，10 份既有設定逐位元組保留，開機啟動與資訊省電偏好沿用；安裝／HTTP UI 資源（含 YouTube 模組與合併樣式）等於建置產物，桌布／管理頁真實 ACK 正常。見[升級結果](../evidence/youtube-player-upgrade-2026-11-06.json)。未進行人工聽音、實際影片解碼或完整 YouTube 線上播放驗證；不得把空白 iframe 或 HTTP 載入當成播放成功。使用命令列與隔離 Chromium，無使用者 UI 自動化；安裝檔、私人設定與原始紀錄不提交。
+完整 verify 通過：產品 484 pass／3 skip、核心 41 pass／2 skip，共 525 pass／5 個既有情境跳過。12 種尺寸與 336 個新增播放器狀態通過，既有覆蓋及重疊負控制保留。封裝前第二輪完整 gate 亦通過。0.7.26 已更新安裝，10 份既有設定逐位元組保留，開機啟動與資訊省電偏好沿用；安裝／HTTP UI 資源（含 YouTube 模組與合併樣式）等於建置產物，桌布／管理頁真實 ACK 正常。見[升級結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/youtube-player-upgrade-2026-11-06.json)。未進行人工聽音、實際影片解碼或完整 YouTube 線上播放驗證；不得把空白 iframe 或 HTTP 載入當成播放成功。使用命令列與隔離 Chromium，無使用者 UI 自動化；安裝檔、私人設定與原始紀錄不提交。
 
 本機 NSIS 293,455,294 bytes，SHA-256 `65c82507bf516e5e27247c826e36365067950ffb45fb7dc02b378b9a5249d525`。
-獨立 18 秒／6 次唯讀收尾採樣通過，同一宿主、原生桌布掛載及真實桌布／管理頁回報持續正常，見[收尾結果](../evidence/youtube-player-handoff-2026-11-06.json)。此證據屬 Atmos 宿主存活與渲染回報，不是 YouTube 播放成功或聽音證明。舊安裝檔已清理，僅保留 0.7.26。
+獨立 18 秒／6 次唯讀收尾採樣通過，同一宿主、原生桌布掛載及真實桌布／管理頁回報持續正常，見[收尾結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/youtube-player-handoff-2026-11-06.json)。此證據屬 Atmos 宿主存活與渲染回報，不是 YouTube 播放成功或聽音證明。舊安裝檔已清理，僅保留 0.7.26。

@@ -20,7 +20,9 @@
 
 <p align="center"><strong>說出你想住進的世界，讓 Agent 把它放到 Windows 桌面上。</strong></p>
 
-挑一座會隨晝夜變化的小鎮，或自己描寫一個雨夜街角。Vibe Wallpaper 讓你在同一個視窗裡預覽、套用，也能隨時回到原本的桌面。
+**Vibe Wallpaper 是 Windows 動態桌布工具。** 在桌布庫預覽 HTML 動畫與即時 3D 場景，選好再套用到桌面圖示後方。Rust 與 Tauri 宿主透過 WebView2 在本機渲染。
+
+**想做自己的桌布嗎？** 把風景描述交給 AI 程式助理，或直接從[五個範本](wallpaper-kit/templates)開始。用 HTML、CSS、JavaScript 或 Three.js 創作，再以 Rust CLI 打包成 `.vibe`。
 
 ![拉拉與飛行城 · 即時 3D 預覽](docs/screenshots/zh-TW-preview.jpg)
 
@@ -73,6 +75,6 @@ $vibe = (Resolve-Path packages/wallpaper-cli/target/debug/vibe.exe).Path
 
 ## 授權與開發
 
-- [Mossmere 4.5.0 · Ethan Mollick](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) · [MIT](implementation-p4_2_5/src/mossmere/LICENSE) · [Three.js](implementation-p4_2_5/src/mossmere/LICENSE-three) · [Lucide](implementation-p4_2_5/src/mossmere/LICENSE-lucide)
-- 視覺參考 — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](implementation-p4_2_5/src/marketplace/NOTICE.txt)
-- [Catalog](wallpapers/catalog.json) · [Architecture](docs/vibe-platform.md) · [Development](DEVELOPMENT.md) · [Atmos history & licenses](README.history.md)
+- [Mossmere 4.5.0 · Ethan Mollick](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) · [MIT](frontend/src/mossmere/LICENSE) · [Three.js](frontend/src/mossmere/LICENSE-three) · [Lucide](frontend/src/mossmere/LICENSE-lucide)
+- 視覺參考 — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](frontend/src/marketplace/NOTICE.txt)
+- [Catalog](wallpapers/catalog.json) · [Architecture](docs/vibe-platform.md) · [Development](DEVELOPMENT.md) · [Atmos history & licenses](docs/history/README.md)

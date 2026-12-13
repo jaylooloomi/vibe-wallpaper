@@ -9,13 +9,13 @@ import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {runAgent,agentError} from '../../implementation-p4_2_5/src/agent-cli.mjs';
-import {runAppearance} from '../../implementation-p4_2_5/src/appearance-cli.mjs';
-import {ControlCore} from '../../implementation-p4_2_5/src/portable-core.mjs';
+import {runAgent,agentError} from '../../frontend/src/agent-cli.mjs';
+import {runAppearance} from '../../frontend/src/appearance-cli.mjs';
+import {ControlCore} from '../../frontend/src/portable-core.mjs';
 
 const repo=fileURLToPath(new URL('../../',import.meta.url));
 const exe=process.env.ATMOS_NATIVE_CANDIDATE||path.join(repo,'desktop-host/target/debug/atmos-wallpaper.exe');
-const legacy=path.join(repo,'implementation-p4_2_5/src/appearance-cli.mjs');
+const legacy=path.join(repo,'frontend/src/appearance-cli.mjs');
 assert.equal(process.platform,'win32','Windows native candidate required');
 assert.ok(fs.existsSync(exe),'Build the isolated source candidate first');
 assert.equal(fs.existsSync(path.join(path.dirname(exe),'payload')),false,'Candidate must have no bundled runtime/payload for this check');

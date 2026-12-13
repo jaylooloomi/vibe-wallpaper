@@ -39,4 +39,4 @@ Node 測試涵蓋兩秒快取、網路資料驗證、移除舊介面、保留原
 
 安裝版認證 API 連續 6 筆真實採樣，6 個不同時間，跨 14.448 秒：CPU 7.68～17.75%，RAM 使用 65.76～66.23 GiB，下載 1147～60983 B/s，上傳 700～81393 B/s，scope 為 active-physical-interfaces。確認實機資料會更新；這是短期資料鏈路驗證，並非兩小時長測、效能 benchmark 或全部硬體相容性證明。
 
-公開統計：[升級](../evidence/live-system-upgrade-2026-11-06.json)、[存活與 ACK](../evidence/live-system-handoff-2026-11-06.json)、[即時資料](../evidence/live-system-samples-2026-11-06.json)。本機未簽章安裝檔 293,366,781 bytes，SHA-256 `3d42b2a6643ebcae94cfca76205ba1a2ed17825b59c6caaaab448b1f771c3e53`；升級成功後清除舊 0.7.27 安裝檔，保留最新版本。無 Computer Use 或使用者瀏覽器／桌面 UI 自動化；原始紀錄、私人設定及安裝檔不提交。
+公開統計：[升級](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/live-system-upgrade-2026-11-06.json)、[存活與 ACK](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/live-system-handoff-2026-11-06.json)、[即時資料](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/live-system-samples-2026-11-06.json)。本機未簽章安裝檔 293,366,781 bytes，SHA-256 `3d42b2a6643ebcae94cfca76205ba1a2ed17825b59c6caaaab448b1f771c3e53`；升級成功後清除舊 0.7.27 安裝檔，保留最新版本。無 Computer Use 或使用者瀏覽器／桌面 UI 自動化；原始紀錄、私人設定及安裝檔不提交。

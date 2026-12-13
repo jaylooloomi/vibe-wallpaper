@@ -4,7 +4,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 
-import {assertVerified,verifyWorkflow,disposeVerification} from '../../implementation-p4_2_5/scripts/workflow.mjs';
+import {assertVerified,verifyWorkflow,disposeVerification} from '../../frontend/scripts/workflow.mjs';
 import {payloadPolicy} from './payload-integrity.mjs';
 export async function preparePayload({proof}={}){
 const verified=assertVerified(proof);
@@ -49,8 +49,8 @@ extract(archives.python,path.join(payload,'runtime/python'));
 extract(archives.pillow,path.join(payload,'runtime/python/site-packages'));
 fs.writeFileSync(path.join(payload,'runtime/python/python314._pth'),'python314.zip\n.\nsite-packages\n');
 const product=path.join(payload,'app/implementation-p4_2_5');
-for(const file of ['implementation-p1/src/decode-image.py','prototype-v8.1-frozen/manifest.json','SOURCE-MANIFEST.json']){
- copy(path.join(repo,file),path.join(payload,'app',file));
+for(const file of ['core/src/decode-image.py','prototype-v8.1-frozen/manifest.json','SOURCE-MANIFEST.json']){
+ copy(path.join(repo,file),path.join(payload,'app',file.replace(/^core\//,'implementation-p1/')));
 }
 fs.cpSync(path.join(repo,'prototype-v8.1-frozen/assets'),path.join(payload,'app/prototype-v8.1-frozen/assets'),{recursive:true});
 fs.cpSync(verified.artifact.dist,path.join(product,'dist'),{recursive:true});

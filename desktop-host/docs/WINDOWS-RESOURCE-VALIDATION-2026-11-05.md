@@ -2,7 +2,7 @@
 
 **修正後安裝版已完成連續兩小時採樣，桌布目標在 481／481 個採樣點有新鮮相符回報，未觀察到原生掛載中斷。先前每次 ACK 增加 Section 的特定症狀未再出現；整棵程序樹與嵌入核心仍有 private bytes 增長警示，不能宣稱全部耗用問題已解決、已全面進入平台或零洩漏。**
 
-本報告將成功收集、量測覆蓋、renderer 回報、原生狀態及仍待調查的增長分開記錄。所有數值以[匿名完整統計](../evidence/windows-soak-2026-11-05.json)為準；短時模式矩陣與最終回歸測試的收尾另列文末。
+本報告將成功收集、量測覆蓋、renderer 回報、原生狀態及仍待調查的增長分開記錄。所有數值以[匿名完整統計](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/windows-soak-2026-11-05.json)為準；短時模式矩陣與最終回歸測試的收尾另列文末。
 
 ## 本輪範圍與執行狀態
 
@@ -42,9 +42,9 @@ run1 因已授權修正升級而失去原宿主，其標記為 **root-lost**：�
 
 - [renderer Section 調查](RENDERER-SECTION-INVESTIGATION-2026-11-05.md)
 - [ACK response lifecycle 修正及六項回歸測試](ACK-RESPONSE-LIFECYCLE-2026-11-05.md)
-- [合成 HTTP A/B 匿名統計](../evidence/synthetic-http-body-ab.json)
-- [原安裝版局部匿名統計](../evidence/renderer-resource-investigation.json)
-- [修正後 renderer 分角色檢查](../evidence/renderer-soak-checkpoints-2026-11-05.json)
+- [合成 HTTP A/B 匿名統計](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/synthetic-http-body-ab.json)
+- [原安裝版局部匿名統計](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/renderer-resource-investigation.json)
+- [修正後 renderer 分角色檢查](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/renderer-soak-checkpoints-2026-11-05.json)
 
 另外的 200 次 headless HTTP lifecycle fixture 驗證成功／失敗回應確實消費或取消 body。這些端點與安裝版隔離，沒有真實 session、設定寫入或偽造桌布 ACK。合成測試與安裝版實測分開列示。
 
@@ -148,7 +148,7 @@ Node 核心在此較晚視窗仍增加 **34.67 MiB**，Theil–Sen 約 **32.30 M
 
 表中開尾窗變化及斜率均排除前五分鐘；first／last 是整段完整快照。整樹 handles 開尾窗中位數 **6,881 → 6,977（+96）**，尚未跨過此規則的 handle-growth 門檻，但正斜率及 threads 增長仍照實保留，不等同零資源增長。
 
-修正後 renderer 的 Section 唯讀檢查，管理頁為早期 **46 → 結束 48（+2）**，桌布為 **37 → 37（0）**。這支持本次兩小時內未再看到先前約每次 ACK 保留一個 Section 的特定症狀；不能據此解釋其他 private bytes 增長或排除更慢的問題。分角色與 native checkpoint 證據見[匿名檢查摘要](../evidence/renderer-soak-checkpoints-2026-11-05.json)。
+修正後 renderer 的 Section 唯讀檢查，管理頁為早期 **46 → 結束 48（+2）**，桌布為 **37 → 37（0）**。這支持本次兩小時內未再看到先前約每次 ACK 保留一個 Section 的特定症狀；不能據此解釋其他 private bytes 增長或排除更慢的問題。分角色與 native checkpoint 證據見[匿名檢查摘要](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/renderer-soak-checkpoints-2026-11-05.json)。
 
 ## GPU 結果
 
@@ -222,15 +222,15 @@ Windows Power Usage 分級考慮 CPU／GPU／磁碟活動，E3 也可能使用�
 
 兩次前置 harness 問題均已修復並保留本機失敗紀錄：第一輪未載入 `System.Net.Http` 組件，第二輪先抓 heartbeat 再做較慢政策查詢，造成本地假 stale。修正為明確載入組件、政策／拓樸先讀與 heartbeat 最後讀；未放寬 5 秒時效或 PID／session 檢查。兩輪都安全還原，第三輪才是上表的成功結果。延遲讀取、真正 stale、並行修改與中斷恢復有獨立 fixture。
 
-成功輪結束後，原 desiredHash、layout、placement、同宿主持續存活、真實 ACK 及原生桌面視窗中繼資料還原檢查全部為 true。交易 revision／history／receipt 會正常前進，不宣稱整份 store 位元組不變；這仍不是人工目視還原確認。[完整匿名模式摘要](../evidence/resource-matrix-2026-11-05.json)。
+成功輪結束後，原 desiredHash、layout、placement、同宿主持續存活、真實 ACK 及原生桌面視窗中繼資料還原檢查全部為 true。交易 revision／history／receipt 會正常前進，不宣稱整份 store 位元組不變；這仍不是人工目視還原確認。[完整匿名模式摘要](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/resource-matrix-2026-11-05.json)。
 
-Node 最終 `scripts/verify.mjs` 為 **449 項：444 通過、5 略過、0 失敗**（產品 403 通過／3 略過，核心 41 通過／2 略過）。三項 file-symlink 案例因本帳號無建立權限略過，兩項 POSIX FIFO 案例因 Windows 不支援略過；junction 與 Windows named-pipe／device-path 負面案例有實際執行。prepare、draft review、path review、CLI help 均成功；詳見 [`verification.json`](../../implementation-p4_2_5/evidence/verification.json)。Rust 最終 `cargo test --locked` 為 **48 通過、0 失敗、0 略過**，沒有將舊版數量當成本輪重跑。
+Node 最終 `scripts/verify.mjs` 為 **449 項：444 通過、5 略過、0 失敗**（產品 403 通過／3 略過，核心 41 通過／2 略過）。三項 file-symlink 案例因本帳號無建立權限略過，兩項 POSIX FIFO 案例因 Windows 不支援略過；junction 與 Windows named-pipe／device-path 負面案例有實際執行。prepare、draft review、path review、CLI help 均成功；詳見 [`verification.json`](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/implementation-p4_2_5/evidence/verification.json)。Rust 最終 `cargo test --locked` 為 **48 通過、0 失敗、0 略過**，沒有將舊版數量當成本輪重跑。
 
-矩陣 runner 完全結束後，以獨立命令再觀察 18 秒，確認同一安裝版宿主、可見自有視窗及新鮮 manager／wallpaper 回報持續存在；[獨立交接證據](../evidence/resource-handoff-2026-11-05.json)。這是程序與中繼資料檢查，不是人工目視或長測的替代。
+矩陣 runner 完全結束後，以獨立命令再觀察 18 秒，確認同一安裝版宿主、可見自有視窗及新鮮 manager／wallpaper 回報持續存在；[獨立交接證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/resource-handoff-2026-11-05.json)。這是程序與中繼資料檢查，不是人工目視或長測的替代。
 
 ## 系統事件與重現入口
 
-完整起訖範圍內，System Display 4101、Application Error 1000、Application Hang 1002、Windows Error Reporting 1001 四類查詢皆可讀，符合查詢條件的事件均為零。不可讀時應回 null／unavailable；本次不是用不可讀冒充零。Display 4101 只算全機背景，不歸因給 Atmos；程式事件須符合 fault PID 與精確建立時間，不能單憑程式名或 Event System.Execution PID 歸屬。[匿名事件摘要](../evidence/windows-resource-events-2026-11-05.json)。沒有事件紀錄仍不等於人工鎖屏／睡眠恢復已通過。
+完整起訖範圍內，System Display 4101、Application Error 1000、Application Hang 1002、Windows Error Reporting 1001 四類查詢皆可讀，符合查詢條件的事件均為零。不可讀時應回 null／unavailable；本次不是用不可讀冒充零。Display 4101 只算全機背景，不歸因給 Atmos；程式事件須符合 fault PID 與精確建立時間，不能單憑程式名或 Event System.Execution PID 歸屬。[匿名事件摘要](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/windows-resource-events-2026-11-05.json)。沒有事件紀錄仍不等於人工鎖屏／睡眠恢復已通過。
 
 以下為開發驗證工具，原始資料僅寫本機 AppData 下明確的新目錄；安裝版使用者不需要為此另裝開發工具。
 

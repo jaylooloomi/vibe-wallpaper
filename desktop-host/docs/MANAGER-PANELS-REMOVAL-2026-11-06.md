@@ -16,6 +16,6 @@
 
 僅使用隔離合成 Chromium、CLI 與唯讀 HTTP；不操作使用者 UI 或要求人工測試。原始設定／登錄備份與安裝檔不提交 Git。
 
-本機 NSIS：293,449,323 bytes，SHA-256 `0d8627db1754c79fd5e39fed3e1e3a157f7672ac06e74d69a12a525044eca57b`。0.7.17 已更新安裝，10 份原設定逐位元組保留，啟動與省電偏好沿用；served HTML 不含移除區塊、app／bridge JS 與 CSS 和建置產物相同，實際桌布／管理頁 ACK 正常：[安裝結果](../evidence/manager-panels-removal-upgrade-2026-11-06.json)。
+本機 NSIS：293,449,323 bytes，SHA-256 `0d8627db1754c79fd5e39fed3e1e3a157f7672ac06e74d69a12a525044eca57b`。0.7.17 已更新安裝，10 份原設定逐位元組保留，啟動與省電偏好沿用；served HTML 不含移除區塊、app／bridge JS 與 CSS 和建置產物相同，實際桌布／管理頁 ACK 正常：[安裝結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/manager-panels-removal-upgrade-2026-11-06.json)。
 
-測試程序退出後，獨立檢查原宿主、自有視窗及實際桌布／管理頁回報持續 18 秒：[交接結果](../evidence/manager-panels-removal-handoff-2026-11-06.json)。舊版安裝檔已清理，僅保留 0.7.17 與校驗檔。
+測試程序退出後，獨立檢查原宿主、自有視窗及實際桌布／管理頁回報持續 18 秒：[交接結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/manager-panels-removal-handoff-2026-11-06.json)。舊版安裝檔已清理，僅保留 0.7.17 與校驗檔。

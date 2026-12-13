@@ -36,4 +36,4 @@
 
 沒有安排人工目視或 YouTube 實播／聽音確認；合成影片 fixture 不代表真實播放，原生掛載與 renderer 回報也不等同人眼畫面。資訊省電模式保持原值，因此該模式天氣圖示仍是靜態。沒有新增 GPU／耗電／長時間實測。
 
-證據：`desktop-host/evidence/ui-batch-release-2026-11-07.json`、`ui-batch-upgrade-2026-11-07.json`、`weather-installed-0.7.33-2026-11-07.json`、`system-installed-0.7.33-2026-11-07.json`；完整門檻在 `implementation-p4_2_5/evidence/verification.json` 與 `layout-regression.json`。
+證據：`desktop-host/evidence/ui-batch-release-2026-11-07.json`、`ui-batch-upgrade-2026-11-07.json`、`weather-installed-0.7.33-2026-11-07.json`、`system-installed-0.7.33-2026-11-07.json`；完整門檻在 `frontend/evidence/verification.json` 與 `layout-regression.json`。

@@ -49,6 +49,6 @@ Windows 本地化計數器名稱不影響 English PDH 路徑。使用 `PDH_FMT_D
 - GPU Engine 百分比不代表耗電、溫度、電池續航、實際呈現 FPS 或目視流暢。這次沒有取得這些量。
 - 點測不能證明長期穩定、零洩漏，或其他 GPU／驅動也有相同耗用。
 
-`test-gpu-probe.ps1` 有 10 個純合成聚合案例，覆蓋精確 PID、同引擎聚合／跨引擎最大值、valid zero 與 missing、warmup、無效覆蓋、超界值、query error、程序帳務／全機分離及空程序樹。`implementation-p4_2_5/tests/gpu-probe.test.mjs` 在 Windows 會自動執行它；這些測試不會初始化 PDH、操作視窗或偽造實機採樣。
+`test-gpu-probe.ps1` 有 10 個純合成聚合案例，覆蓋精確 PID、同引擎聚合／跨引擎最大值、valid zero 與 missing、warmup、無效覆蓋、超界值、query error、程序帳務／全機分離及空程序樹。`frontend/tests/gpu-probe.test.mjs` 在 Windows 會自動執行它；這些測試不會初始化 PDH、操作視窗或偽造實機採樣。
 
 官方依據：[Microsoft GPU 引擎與記憶體口徑](https://devblogs.microsoft.com/directx/gpus-in-the-task-manager/)、[程序 GPU 記憶體計數器已知限制](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/gpu-process-memory-counters-report-wrong-value)、[PDH 格式化陣列與 NOCAP100](https://learn.microsoft.com/en-us/windows/win32/api/pdh/nf-pdh-pdhgetformattedcounterarrayw)、[PDH 狀態碼](https://learn.microsoft.com/en-us/windows/win32/perfctrs/pdh-error-codes)、[RDP graphics 計數器範圍](https://learn.microsoft.com/en-us/azure/virtual-desktop/remotefx-graphics-performance-counters)。

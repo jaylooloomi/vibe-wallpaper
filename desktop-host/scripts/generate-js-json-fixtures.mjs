@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-import {canonical} from '../../implementation-p4_2_5/src/state.mjs';
+import {canonical} from '../../frontend/src/state.mjs';
 const inputs=['null','true','false','-0','1e999','-1e999','9007199254740993','1000000000000000128','[1e-7,1e-6,1e20,1e21,5e-324,1.7976931348623157e308]','{"z":1,"a":2,"z":3}',JSON.stringify({'😀':1,'\ue000':2,'\ud800':3,'a':4,'\udfff':5}),JSON.stringify({text:'\ud800x\udfff',paired:'😀',controls:'\b\f\n\r\t\u0000\u001f',literal:'\\ud800',separators:'\u2028\u2029',city:'台北',quote:'"\\/'}),JSON.stringify({nested:[{todos:[{id:'🙂',text:'\ud800',done:false}],value:0.10000000000000002}],empty:{}})];
 let seed=0x9e3779b97f4a7c15n;const mask=(1n<<64n)-1n,bytes=Buffer.alloc(8);
 for(let group=0;group<16;group++){

@@ -20,11 +20,13 @@
 
 <p align="center"><strong>Describe a world. Let your agent turn it into a live Windows wallpaper.</strong></p>
 
-Pick a town that glows after sunset, or build a rainy street corner from a few lines of text. Preview it in place, apply it when you like it, and bring your old desktop back anytime.
+**Vibe Wallpaper is a live wallpaper app for Windows.** Preview animated HTML and real-time 3D scenes in the Marketplace, then apply one behind your desktop icons. The Rust and Tauri host renders locally with WebView2.
+
+**Want to make your own wallpaper?** Give an AI coding agent a scene description. The SDK and Rust CLI turn a local HTML, CSS, JavaScript or Three.js project into an editable wallpaper package (`.vibe`). You can also start from one of the [five templates](wallpaper-kit/templates) without an agent.
 
 ![Lara and the flying city · Live 3D preview](docs/screenshots/en-preview.jpg)
 
-## Try a wallpaper
+## How to set a live wallpaper on Windows
 
 1. Install Vibe Wallpaper on Windows with WebView2. Drag the thumbnail strip to browse. If a scene has an **Install** badge, install it first.
 2. Select **Play 3D** to see the scene move, then **Apply**. To switch back, open the gear menu and choose **Restore original wallpaper**.
@@ -34,7 +36,7 @@ Pick a town that glows after sunset, or build a rainy street corner from a few l
 
 Choose **Import file** for `.vibe` or HTML, or **Import folder** for an SDK project. Only import work you trust.
 
-## Make one with your agent
+## Create an HTML or Three.js wallpaper with an AI agent
 
 Open this repository in your coding agent and paste the prompt below. Replace the first line with your own scene.
 
@@ -67,12 +69,26 @@ $vibe = (Resolve-Path packages/wallpaper-cli/target/debug/vibe.exe).Path
 
 [SDK](wallpaper-kit/README.md) · [AGENTS.md](wallpaper-kit/AGENTS.md) · [Agent Skill](.agents/skills/vibe-wallpaper/SKILL.md) · [Templates](wallpaper-kit/templates) · [API](packages/wallpaper-sdk/vibe.d.ts)
 
+## Frequently asked questions
+
+### Do I need Node.js or an AI subscription?
+
+No. Use the Windows app to play built-in scenes or import a trusted local project. An AI coding agent is optional. Building the app frontend from source requires Node.js.
+
+### Can I import a website?
+
+Import a local HTML file for markup and CSS animation. For JavaScript or WebGL, use an SDK project with local assets and the bundled Three.js subset. See the [manifest schema](packages/wallpaper-schema/wallpaper.schema.json). A remote URL is not a wallpaper package.
+
+### How do I restore my Windows wallpaper?
+
+Open the gear menu and select **Restore original wallpaper**, or exit from the system tray. The app removes its own desktop layer.
+
 ## Measured performance
 
 The development build preloads the selected scene. On a GT 710, three preloaded scenes took 45–57 ms from click to preview. A separate cold-start test of three scenes took 8.3–9.4 s. These are single runs in isolated Chromium. Results vary by device.
 
 ## Credits and development
 
-- [Mossmere 4.5.0 · Ethan Mollick](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) · [MIT](implementation-p4_2_5/src/mossmere/LICENSE) · [Three.js](implementation-p4_2_5/src/mossmere/LICENSE-three) · [Lucide](implementation-p4_2_5/src/mossmere/LICENSE-lucide)
-- Visual references — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](implementation-p4_2_5/src/marketplace/NOTICE.txt)
-- [Catalog](wallpapers/catalog.json) · [Architecture](docs/vibe-platform.md) · [Development](DEVELOPMENT.md) · [Atmos history & licenses](README.history.md)
+- [Mossmere 4.5.0 · Ethan Mollick](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) · [MIT](frontend/src/mossmere/LICENSE) · [Three.js](frontend/src/mossmere/LICENSE-three) · [Lucide](frontend/src/mossmere/LICENSE-lucide)
+- Visual references — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](frontend/src/marketplace/NOTICE.txt)
+- [Catalog](wallpapers/catalog.json) · [Architecture](docs/vibe-platform.md) · [Development](DEVELOPMENT.md) · [Atmos history & licenses](docs/history/README.md)

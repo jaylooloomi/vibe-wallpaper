@@ -15,8 +15,8 @@
 
 - Node：450 項，445 通過、5 因平台／權限略過、0 失敗。略過項為三個無建立權限的 file-symlink 案例與兩個 Windows 不支援的 POSIX FIFO 案例。
 - Rust `cargo test --locked`：48 通過、0 失敗、0 略過。
-- 安裝與逐檔保留證據：[weather-controls-upgrade](../evidence/weather-controls-upgrade-2026-11-05.json)。
-- 安裝測試完全結束後，另一個獨立命令再觀察至少 18 秒，確認同宿主持續存活、自有視窗及真正 manager／wallpaper 回報：[交接證據](../evidence/weather-controls-handoff-2026-11-05.json)。
+- 安裝與逐檔保留證據：[weather-controls-upgrade](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/weather-controls-upgrade-2026-11-05.json)。
+- 安裝測試完全結束後，另一個獨立命令再觀察至少 18 秒，確認同宿主持續存活、自有視窗及真正 manager／wallpaper 回報：[交接證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/weather-controls-handoff-2026-11-05.json)。
 
 安裝程式及 SHA256SUMS 留在本機 target 目錄，不加入 Git。公開證據只保留版本、安裝包雜湊／大小和檢查布林；私人備份、設定內容、來源座標、session 與原始日誌不提交。
 

@@ -15,10 +15,10 @@
 
 Rust 51 項通過，包括原本精確歸屬還原的測試及固定清理路徑範圍。完整 verify 通過：產品 468 pass／3 skip、核心 41 pass／2 skip；5 個 skip 仍為既有平台能力情境。
 
-封裝前第二次完整 gate 亦通過；兩分頁、共同元件清單、四風格對比、寬度與吸頂等檢查維持通過。0.7.16 已更新安裝：升級前 Windows 確實選用 Atmos，升級後已不再選用；舊 Atmos.scr 與五個退休 payload 檔案皆不存在。10 份既有設定逐位元組保留，啟動與資訊省電模式沿用；Windows 的 active／timeout／驗證／寬限值不變，非 Atmos 選取保護檢查通過。新啟用 CLI 回覆移除錯誤，schema 不含退休功能；實際 HTTP 端點回覆 410、退休 client 回覆 404。[安裝與實機清理結果](../evidence/screensaver-removal-upgrade-2026-11-06.json)。原始設定與登錄快照只留本機。僅使用隔離合成 Chromium、CLI 與登錄查詢，不操作使用者 UI，不啟動真正螢幕保護、不鎖屏或代為認證。
+封裝前第二次完整 gate 亦通過；兩分頁、共同元件清單、四風格對比、寬度與吸頂等檢查維持通過。0.7.16 已更新安裝：升級前 Windows 確實選用 Atmos，升級後已不再選用；舊 Atmos.scr 與五個退休 payload 檔案皆不存在。10 份既有設定逐位元組保留，啟動與資訊省電模式沿用；Windows 的 active／timeout／驗證／寬限值不變，非 Atmos 選取保護檢查通過。新啟用 CLI 回覆移除錯誤，schema 不含退休功能；實際 HTTP 端點回覆 410、退休 client 回覆 404。[安裝與實機清理結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/screensaver-removal-upgrade-2026-11-06.json)。原始設定與登錄快照只留本機。僅使用隔離合成 Chromium、CLI 與登錄查詢，不操作使用者 UI，不啟動真正螢幕保護、不鎖屏或代為認證。
 
 本機 NSIS：293,449,184 bytes，SHA-256 `9f276d4c7967980a2179b136b7985f02076fc617a14cf43640f67718e6dc3080`。
 
-首次交接的原宿主／可見視窗檢查通過，但最終兩個 renderer 的 recent 條件未同時通過，未列為成功。後續唯讀查詢確認同一服務中桌布與管理頁回報皆新鮮、原生掛載正常；未重啟或修改設定，重新執行獨立 18 秒交接通過：[交接結果](../evidence/screensaver-removal-handoff-2026-11-06.json)。這不是螢幕保護／認證的人工測試，也不構成新負載長時間量測。
+首次交接的原宿主／可見視窗檢查通過，但最終兩個 renderer 的 recent 條件未同時通過，未列為成功。後續唯讀查詢確認同一服務中桌布與管理頁回報皆新鮮、原生掛載正常；未重啟或修改設定，重新執行獨立 18 秒交接通過：[交接結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/screensaver-removal-handoff-2026-11-06.json)。這不是螢幕保護／認證的人工測試，也不構成新負載長時間量測。
 
 依使用者保留最新版的要求，確認新安裝版與功能檢查成功後已清理舊版安裝檔，僅保留 0.7.16 與校驗檔。

@@ -24,9 +24,9 @@ Atmos 啟動時讀取本機快取，同一天已有成功資料便沿用；每�
 ## 驗證
 
 - 新增 12 項自動測試：解析、去重／排序、來源白名單、惡意內容、回應上限、預設開啟、跨日與重啟快取、離線重試、CAS、角色與同源權限、畫面文字安全、元件開關及桌布唯讀行為。
-- 完整驗證 469 項通過、5 項平台條件略過；實際結果見 `../../implementation-p4_2_5/evidence/verification.json`。
+- 完整驗證 469 項通過、5 項平台條件略過；實際結果見 `../../frontend/evidence/verification.json`。
 - 12 種尺寸 × 28 元件／主題組合、每組三分頁，額外展開每日元件控制、檢查欄位邊界及兩張五筆卡片的場景邊界；保留重疊負對照。
-- `../../implementation-p4_2_5/evidence/daily-feeds-live-2026-11-05.json`：真實 HTTPS 來源各取得 5 筆，非合成資料。
+- `../../frontend/evidence/daily-feeds-live-2026-11-05.json`：真實 HTTPS 來源各取得 5 筆，非合成資料。
 - `../evidence/daily-feeds-upgrade-2026-11-05.json`：安裝更新、保留設定、實際提供前端、兩來源預設啟用與資料、原生桌布與管理 renderer 回報。
 - `../evidence/daily-feeds-handoff-2026-11-05.json`：測試結束後 App 持續運作。
 

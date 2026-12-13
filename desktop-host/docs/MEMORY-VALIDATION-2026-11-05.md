@@ -20,7 +20,7 @@
 
 `node desktop-host/scripts/test-snapshot-allocation.mjs` 使用各自新建的合成 store 與 Node 子程序，比較 6,000 次快照。舊路徑讀取 live 6,000 次、共 564,906,000 bytes；快取熱窗內讀取零次，耗時由約 10.45 秒降至 2.81 秒。正式快取仍會最遲每五秒重新驗證，並非永久不讀磁碟。
 
-此實驗僅在隔離子程序使用 `--expose-gc`。兩邊強制回收後的 retained heap 差值都很小（約 220 KB 與 110 KB），因此它證明配置壓力下降，不能證明舊版實機的全部記憶體增長原因。證據：[配置 A/B 摘要](../evidence/snapshot-allocation-ab-2026-11-05.json)。
+此實驗僅在隔離子程序使用 `--expose-gc`。兩邊強制回收後的 retained heap 差值都很小（約 220 KB 與 110 KB），因此它證明配置壓力下降，不能證明舊版實機的全部記憶體增長原因。證據：[配置 A/B 摘要](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/snapshot-allocation-ab-2026-11-05.json)。
 
 ## 安裝與自動回歸
 
@@ -33,11 +33,11 @@
 - 1,000 次時鐘／私人文字變動不觸發整頁翻譯；新增控制項仍鎖定、場景幾何仍重算；語言／真實狀態／計時更新正常。原生探測包含失敗、過期、舊回呼及數值驗證測試。
 - 封裝門檻第一次有一個隔離 Chromium 尺寸未產生量測，stderr 為 GPU context／command-buffer 失效，流程正確停止。相同程式重跑完整門檻通過，沒有變更檢查門檻或 timeout，未將缺測判成正常排版。
 - 0.7.11 本機 NSIS SHA-256：`f56ca6553f47b218dfb6e7d99e53b1eeed4698fb3edbcc5cea193dc6e221f4c1`，293,591,595 bytes。
-- [保留設定更新證據](../evidence/memory-upgrade-2026-11-05.json)。
+- [保留設定更新證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/memory-upgrade-2026-11-05.json)。
 
 ## 正式兩小時實測
 
-第一輪為 0.7.9：台北時間 2026-11-05 15:22:39 開始，於 4,995 秒後因 WebView 超過原定增長檢查門檻停止調查；沒有完成兩小時。暖機後開頭／結尾窗口 WebView private bytes 中位數差 +69.74 MiB，Theil–Sen 約 +55.48 MiB／小時。保留 [未通過的診斷摘要](../evidence/memory-diagnostic-run1-2026-11-05.json)，不拼接到下一輪、不降低門檻。含一次不完整程序／GPU 快照，摘要亦保留覆蓋警示。期間依使用者要求透過原生 PrintWindow 擷取自有管理頁及桌布視窗，未操作、移動視窗或更改設定。
+第一輪為 0.7.9：台北時間 2026-11-05 15:22:39 開始，於 4,995 秒後因 WebView 超過原定增長檢查門檻停止調查；沒有完成兩小時。暖機後開頭／結尾窗口 WebView private bytes 中位數差 +69.74 MiB，Theil–Sen 約 +55.48 MiB／小時。保留 [未通過的診斷摘要](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/memory-diagnostic-run1-2026-11-05.json)，不拼接到下一輪、不降低門檻。含一次不完整程序／GPU 快照，摘要亦保留覆蓋警示。期間依使用者要求透過原生 PrintWindow 擷取自有管理頁及桌布視窗，未操作、移動視窗或更改設定。
 
 17:14 的短預檢在約四分半後停止，以補上格式器時區失效條件；不計入正式測量。0.7.10 於台北時間 **17:29:15–19:29:15** 完成連續 7,200.004 秒、481 次採樣。全部 481 次桌布及管理頁回報正常、資訊模式維持、背景動畫 drawCount 沒有增加、原宿主與設定保留；但資源條件未通過，不列為記憶體已解決。以下為暖機五分鐘後，開頭與結尾各五分鐘中位數：
 
@@ -47,7 +47,7 @@
 | Node | 96.57 | 100.18 | +3.61 |
 | WebView | 670.44 | 745.37 | +74.92 |
 
-觸發全部／WebView 兩個原定 private growth review。141／481 筆程序快照不完整，CPU 完整 cohort 覆蓋 48.55% 時間；缺口、部分 CPU 下界與 GPU 排除量均保留。[完整未通過結果](../evidence/memory-diagnostic-full-0.7.10-2026-11-05.json)。
+觸發全部／WebView 兩個原定 private growth review。141／481 筆程序快照不完整，CPU 完整 cohort 覆蓋 48.55% 時間；缺口、部分 CPU 下界與 GPU 排除量均保留。[完整未通過結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/memory-diagnostic-full-0.7.10-2026-11-05.json)。
 
 最終 0.7.11 於 **20:14:20** 另開始連續 7,200 秒實測。保留使用者原本已開啟的資訊省電模式、桌布與管理頁；不強制 GC、不重啟、不變更設定。沿用原增長判讀門檻，加入原生計數至少 95% 有效覆蓋及零無效計數條件，不拼接舊輪次。原始紀錄及設定備份留本機，不提交 Git。**20:14:20–22:14:20 完成 7,200.015 秒、481 次採樣，通過原定檢查**。全部樣本資訊模式與兩個 renderer 實際回報正常，背景 drawCount 增量為零，原宿主持續運作、設定逐位元組保持一致，記憶體增長 review 為零。暖機五分鐘後，開頭／結尾各五分鐘中位數如下（完整程序快照）：
 
@@ -60,9 +60,9 @@
 
 CPU 完整 cohort 平均為單核心 16.76%、56 邏輯核心整機 0.299%；完整 cohort 覆蓋 49.58% 時間，其他區間保留部分程序的下界，不當成零或完整平均。123／481 筆程序快照不完整；GPU 排除對應缺口與暖機後，以 357 筆有效樣本計算：最忙的 Atmos 歸屬引擎中位數 0.157%、P95 0.178%，不是整張 GPU 使用率。專用 GPU accounted allocations 中位數約 103.41 MiB，不等於唯一實體 VRAM。
 
-原生 heap／DOM 計數在暖機後 461 筆樣本有效覆蓋 100%，每個視窗有 115 次獨立讀數，零無效讀數。管理頁 used heap 窗口中位數 4.06→3.41 MiB；桌布 2.31→2.18 MiB。桌布 DOM nodes 全程 1,038、listeners 203；管理頁 DOM 隨一般 GC 起伏（3,392–8,202），窗口差 +889，但 Theil–Sen 為 -258.36 nodes/h。這些是一般 GC 週期的觀測，不是強制回收後 retained heap，不據此保證零洩漏。[完整通過摘要](../evidence/information-memory-soak-2026-11-05.json)。
+原生 heap／DOM 計數在暖機後 461 筆樣本有效覆蓋 100%，每個視窗有 115 次獨立讀數，零無效讀數。管理頁 used heap 窗口中位數 4.06→3.41 MiB；桌布 2.31→2.18 MiB。桌布 DOM nodes 全程 1,038、listeners 203；管理頁 DOM 隨一般 GC 起伏（3,392–8,202），窗口差 +889，但 Theil–Sen 為 -258.36 nodes/h。這些是一般 GC 週期的觀測，不是強制回收後 retained heap，不據此保證零洩漏。[完整通過摘要](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/information-memory-soak-2026-11-05.json)。
 
-長測結束後另執行正常退出與重啟：15 個原有程序全部退出、桌布掛載清除，重啟後資訊省電模式、設定、啟動設定與安裝程式版本保留；[生命週期結果](../evidence/memory-lifecycle-2026-11-05.json)。再由獨立程序確認宿主與實際回報維持 18 秒，[交接結果](../evidence/memory-handoff-2026-11-05.json)。這些驗證不拼入連續兩小時量測。兩小時也未覆蓋每日資訊來源的完整 24 小時更新週期。
+長測結束後另執行正常退出與重啟：15 個原有程序全部退出、桌布掛載清除，重啟後資訊省電模式、設定、啟動設定與安裝程式版本保留；[生命週期結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/memory-lifecycle-2026-11-05.json)。再由獨立程序確認宿主與實際回報維持 18 秒，[交接結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/memory-handoff-2026-11-05.json)。這些驗證不拼入連續兩小時量測。兩小時也未覆蓋每日資訊來源的完整 24 小時更新週期。
 
 
 ## 限制

@@ -1,9 +1,9 @@
 // Build-time Node only. The installed executable embeds these data catalogs.
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {agentHelp,commandSchema} from '../../implementation-p4_2_5/src/agent-contract.mjs';
-import {hostContract} from '../../implementation-p4_2_5/src/host-contract.mjs';
-import {appearanceHelp} from '../../implementation-p4_2_5/src/appearance-cli.mjs';
+import {agentHelp,commandSchema} from '../../frontend/src/agent-contract.mjs';
+import {hostContract} from '../../frontend/src/host-contract.mjs';
+import {appearanceHelp} from '../../frontend/src/appearance-cli.mjs';
 const root=fileURLToPath(new URL('../src/cli-catalogs/',import.meta.url));
 const catalogs={'agent-help':{apiVersion:1,ok:true,guide:agentHelp},'agent-schema':commandSchema,'host-schema':hostContract,'appearance-help':appearanceHelp};
 if(!process.argv.includes('--check'))fs.mkdirSync(root,{recursive:true});

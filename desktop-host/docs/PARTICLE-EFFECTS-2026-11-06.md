@@ -31,10 +31,10 @@
 
 完整 verify 通過：產品 491 項（488 通過、3 項既有跳過）、核心 43 項（41 通過、2 項既有跳過），draft／path／CLI 及 12 種尺寸完整矩陣通過。離線載入遮罩修正後，三項粒子／匯出單元再次通過。
 
-檢查發現離線匯出未攜帶特效腳本及純月曆，且保留了不能自行結束的 Boot Loading；本輪一併補上本機腳本、載入順序與成功後移除遮罩。實際以五個全新隔離 Chromium CLI profile 分別開啟五個離線匯出，確認正確 effect、Canvas draw、純月曆、遮罩移除與零日曆／host API 請求。探針等待離線 report 腳本載入訊號，避免虛擬時間與圖片解碼的競態；缺少訊號有實際十秒上限而非跳過。見 [離線驗證](../evidence/offline-particles-2026-11-06.json)。沒有連接使用者瀏覽器或偽造桌布 ACK。
+檢查發現離線匯出未攜帶特效腳本及純月曆，且保留了不能自行結束的 Boot Loading；本輪一併補上本機腳本、載入順序與成功後移除遮罩。實際以五個全新隔離 Chromium CLI profile 分別開啟五個離線匯出，確認正確 effect、Canvas draw、純月曆、遮罩移除與零日曆／host API 請求。探針等待離線 report 腳本載入訊號，避免虛擬時間與圖片解碼的競態；缺少訊號有實際十秒上限而非跳過。見 [離線驗證](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/offline-particles-2026-11-06.json)。沒有連接使用者瀏覽器或偽造桌布 ACK。
 
 0.7.30 已更新目前安裝 App，10 份設定逐位元保留，開機啟動、資訊省電與原選用 effect 不變；新 particle-client.js 及 UI 實際提供內容與建置完全一致。原生掛載、genuine wallpaper／manager ACK 與獨立 18 秒程序存活檢查通過。安裝版 agent schema 包含五個 effect，逐一只讀 validate-json 通過，desired revision／hash 未變，沒有替使用者切換效果。
 
 首次安裝版只讀驗證曾回傳 exit 4（CLI 契約定義為 STORE_LOCKED、可重試）；初版檢查器未保留 error.code，已改善錯誤碼診斷。未繞過鎖、未自動重試不明提交，後續兩次完整只讀驗證連續通過；原始非成功結果不列為通過，也不宣稱不會再遇到忙碌狀態。
 
-[升級](../evidence/particle-effects-upgrade-2026-11-06.json)、[安裝版 JSON 驗證](../evidence/particle-agent-installed-2026-11-06.json)、[宿主存活](../evidence/particle-effects-handoff-2026-11-06.json)。本機未簽章安裝檔 293,371,254 bytes，SHA-256 `2157d24f8f3eb69c61af9fb322bae5cad35cccdab629af0647700b327f4dbea6`；升級成功後清除舊 0.7.29 安裝檔，保留最新版本。實機 GPU／耗電及新效果的兩小時長測未執行，資訊省電偏好保持原值，沒有人工目視驗證五種桌布。禁止 Computer Use 與使用者瀏覽器／桌面 UI 自動化；安裝檔、私人設定及原始紀錄不提交。
+[升級](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/particle-effects-upgrade-2026-11-06.json)、[安裝版 JSON 驗證](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/particle-agent-installed-2026-11-06.json)、[宿主存活](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/particle-effects-handoff-2026-11-06.json)。本機未簽章安裝檔 293,371,254 bytes，SHA-256 `2157d24f8f3eb69c61af9fb322bae5cad35cccdab629af0647700b327f4dbea6`；升級成功後清除舊 0.7.29 安裝檔，保留最新版本。實機 GPU／耗電及新效果的兩小時長測未執行，資訊省電偏好保持原值，沒有人工目視驗證五種桌布。禁止 Computer Use 與使用者瀏覽器／桌面 UI 自動化；安裝檔、私人設定及原始紀錄不提交。

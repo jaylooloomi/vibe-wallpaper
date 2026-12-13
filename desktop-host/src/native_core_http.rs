@@ -17,25 +17,25 @@ use std::{
 
 pub(crate) const MOMENTS: &[(&str, &str, &[u8])] = include!("moment_art.rs");
 pub(crate) const GALLERY: [(&str, &[u8]); 17] = [
-    ("orbital.png", include_bytes!("../../implementation-p4_2_5/src/gallery/orbital.png")),
-    ("sakura.png", include_bytes!("../../implementation-p4_2_5/src/gallery/sakura.png")),
-    ("lotus.png", include_bytes!("../../implementation-p4_2_5/src/gallery/lotus.png")),
-    ("canyon.png", include_bytes!("../../implementation-p4_2_5/src/gallery/canyon.png")),
-    ("campfire.png", include_bytes!("../../implementation-p4_2_5/src/gallery/campfire.png")),
-    ("cloudsea.png", include_bytes!("../../implementation-p4_2_5/src/gallery/cloudsea.png")),
-    ("lantern.png", include_bytes!("../../implementation-p4_2_5/src/gallery/lantern.png")),
-    ("snowlodge.png", include_bytes!("../../implementation-p4_2_5/src/gallery/snowlodge.png")),
-    ("tide.png", include_bytes!("../../implementation-p4_2_5/src/gallery/tide.png")),
-    ("skycastle.png", include_bytes!("../../implementation-p4_2_5/src/gallery/skycastle.png")),
-    ("bamboo.png", include_bytes!("../../implementation-p4_2_5/src/gallery/bamboo.png")),
+    ("orbital.png", include_bytes!("../../frontend/src/gallery/orbital.png")),
+    ("sakura.png", include_bytes!("../../frontend/src/gallery/sakura.png")),
+    ("lotus.png", include_bytes!("../../frontend/src/gallery/lotus.png")),
+    ("canyon.png", include_bytes!("../../frontend/src/gallery/canyon.png")),
+    ("campfire.png", include_bytes!("../../frontend/src/gallery/campfire.png")),
+    ("cloudsea.png", include_bytes!("../../frontend/src/gallery/cloudsea.png")),
+    ("lantern.png", include_bytes!("../../frontend/src/gallery/lantern.png")),
+    ("snowlodge.png", include_bytes!("../../frontend/src/gallery/snowlodge.png")),
+    ("tide.png", include_bytes!("../../frontend/src/gallery/tide.png")),
+    ("skycastle.png", include_bytes!("../../frontend/src/gallery/skycastle.png")),
+    ("bamboo.png", include_bytes!("../../frontend/src/gallery/bamboo.png")),
 
-    ("whalesong.png", include_bytes!("../../implementation-p4_2_5/src/gallery/whalesong.png")),
-    ("twilight.png", include_bytes!("../../implementation-p4_2_5/src/gallery/twilight.png")),
+    ("whalesong.png", include_bytes!("../../frontend/src/gallery/whalesong.png")),
+    ("twilight.png", include_bytes!("../../frontend/src/gallery/twilight.png")),
 
-    ("pool.png", include_bytes!("../../implementation-p4_2_5/src/gallery/pool.png")),
-    ("street.png", include_bytes!("../../implementation-p4_2_5/src/gallery/street.png")),
-    ("valley.png", include_bytes!("../../implementation-p4_2_5/src/gallery/valley.png")),
-    ("aurora.png", include_bytes!("../../implementation-p4_2_5/src/gallery/aurora.png")),
+    ("pool.png", include_bytes!("../../frontend/src/gallery/pool.png")),
+    ("street.png", include_bytes!("../../frontend/src/gallery/street.png")),
+    ("valley.png", include_bytes!("../../frontend/src/gallery/valley.png")),
+    ("aurora.png", include_bytes!("../../frontend/src/gallery/aurora.png")),
 ];
 const ARTWORK: [&str; 7] = [
     "nature-twilight-clean.png",

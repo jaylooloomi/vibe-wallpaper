@@ -11,8 +11,8 @@ use serde::Deserialize;
 use std::{collections::BTreeMap, fs, path::Path};
 
 const TEMPLATE: &[u8] =
-    include_bytes!("../../implementation-p4_2_5/src/offline-renderer-template.json");
-const VALIDATOR: &str = include_str!("../../implementation-p4_2_5/src/state.mjs");
+    include_bytes!("../../frontend/src/offline-renderer-template.json");
+const VALIDATOR: &str = include_str!("../../frontend/src/state.mjs");
 const MARKER: &str = "<!--BRIDGE_SESSION--><script src=\"bridge-client.js\"></script>";
 const SCRIPTS: &str = concat!(
     "<script src=\"renderer-state.js\"></script><script src=\"verified-artwork.js\"></script>",
@@ -212,7 +212,7 @@ pub(crate) fn export(
     files.get_mut("hifi.css").ok_or("RENDERER_NOT_PREPARED")?
         .extend_from_slice(b"\n/* Offline display: preserve manager DOM for existing handlers, do not expose dead settings. */\nbody[data-render-mode=wallpaper] #widgetManager{display:none!important}\n");
     let validator=VALIDATOR.replace(
-        "import {ControlError} from '../../implementation-p1/src/state.mjs';export {ControlError};",
+        "import {ControlError} from '../../core/src/state.mjs';export {ControlError};",
         "class ControlError extends Error{constructor(code,message){super(message);this.code=code}}")
         .replace("export ","");
     files.insert("state-validator.js".into(),format!(

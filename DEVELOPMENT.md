@@ -2,7 +2,7 @@
 
 ## 日常修改
 
-先確認 HEAD、工作區與 AGENTS.md。編輯維護中的 `implementation-p4_2_5/src/`／scripts，不直接修改 dist，也不改凍結原型。日常工作不自動升版、打包、安裝、變更真實設定、推送或部署。先前習慣性的 release 流程不是新任務的授權。
+先確認 HEAD、工作區與 AGENTS.md。編輯維護中的 `frontend/src/`／scripts，不直接修改 dist，也不改凍結原型。日常工作不自動升版、打包、安裝、變更真實設定、推送或部署。先前習慣性的 release 流程不是新任務的授權。
 
 ### 最新驗證政策（使用者於 2026-11-07 再次調整）
 
@@ -17,7 +17,7 @@
 
 判斷本輪相對起始工作區的實際變更；保留先前已驗證但尚未 commit 的內容，不每次重跑。這不等於跨程序沿用 release 憑證。
 
-小改例（implementation-p4_2_5 目錄）：
+小改例（frontend 目錄）：
 
 ```powershell
 npm run verify:quick -- --widget github --test tests/daily-feeds-client.test.mjs
@@ -31,7 +31,7 @@ verify、layout、builder 都逐階段即時輸出。`verification.json`／`layo
 
 ## Windows HTTP 開發（由操作者明確啟動）
 
-需要本機既有 Node 與 Python/Pillow。先檢查選定 port 未被占用，使用獨立 ATMOS_STORE，不能指向安裝版私人資料。例：在 PowerShell、implementation-p4_2_5 目錄中：
+需要本機既有 Node 與 Python/Pillow。先檢查選定 port 未被占用，使用獨立 ATMOS_STORE，不能指向安裝版私人資料。例：在 PowerShell、frontend 目錄中：
 
 ```powershell
 if (Get-NetTCPConnection -LocalPort 49173 -State Listen -ErrorAction SilentlyContinue) { throw 'Port in use' }
@@ -56,7 +56,7 @@ node src/windows-runtime.mjs --host 127.0.0.1 --port 49173 --strictPort --start-
 優先使用單一入口，避免手動先 verify 再另起 build 重跑：
 
 ```powershell
-# implementation-p4_2_5 目錄；會建置 NSIS，但不安裝、不升版、不 push
+# frontend 目錄；會建置 NSIS，但不安裝、不升版、不 push
 npm run release:windows
 ```
 
@@ -82,8 +82,12 @@ P1 同流程去重、完整 payload manifest 與負向驗收已實作，量測�
 
 正式 Windows 建置預設啟用 `native-runtime`。Node 仍用於開發預覽、前端建置、封裝工具與測試，安裝版以 Rust 提供本機 HTTP 並用內嵌 Python／Pillow 解碼圖片。
 
-發版入口依序執行完整 verify、原生 gate、暫存 payload 及安裝自檢，再建置 NSIS。原生 gate 可從 repo 根目錄執行 `node desktop-host/scripts/verify-native-runtime.mjs`。請先在 `implementation-p4_2_5` 執行 `node scripts/prepare.mjs --assets-only`，並備妥 Rust 建置所需的 `desktop-host/payload` 目錄。gate 會編譯正式預設與 fixture，執行契約差異測試及隱藏 WebView2 驗證。
+發版入口依序執行完整 verify、原生 gate、暫存 payload 及安裝自檢，再建置 NSIS。原生 gate 可從 repo 根目錄執行 `node desktop-host/scripts/verify-native-runtime.mjs`。請先在 `frontend` 執行 `node scripts/prepare.mjs --assets-only`，並備妥 Rust 建置所需的 `desktop-host/payload` 目錄。gate 會編譯正式預設與 fixture，執行契約差異測試及隱藏 WebView2 驗證。
 
 `node desktop-host/scripts/test-native-install-check.mjs` 預設使用 `desktop-host/target/debug/atmos-wallpaper.exe` 與 `desktop-host/payload/runtime/python`。`node desktop-host/scripts/test-library-installed.mjs --install-root <暫存安裝目錄>` 使用旁邊有 payload 的候選執行檔、獨立 store 與 Rust loopback worker。受測執行檔使用空 PATH。
 
 [0.7.36 驗證摘要](desktop-host/docs/NATIVE-RUNTIME-INTEGRATION-PLAN.md) 分開記錄來源驗證、先前安裝驗收及待驗證項目。
+
+## Windows host
+
+The Rust/Tauri crate stays at [desktop-host](./desktop-host) to preserve upgrade paths, resource paths, and the existing Windows validation workflow. App sources are built from that crate, apps/marketplace and runtime. Compile the synthetic service with cargo build --locked --features http-fixture --bin atmos-wallpaper from desktop-host. Never ship this fixture binary.

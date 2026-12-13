@@ -8,4 +8,4 @@
 
 已更新目前安裝的 0.7.32，10 份設定逐位元保持，開機啟動與省電偏好不變；實際提供的 hifi.css 與建置相同，新宿主掛載及 genuine wallpaper／manager ACK 通過。獨立 18 秒宿主存活檢查通過；這不是人工目視或長時間耗用測試。
 
-[升級統計](../evidence/widget-single-row-upgrade-2026-11-06.json)、[宿主存活](../evidence/widget-single-row-handoff-2026-11-06.json)。本機未簽章安裝檔 293,463,456 bytes，SHA-256 `e46bd2f144adfef9fd9043ac79ad971da5ff297b3bff729395b221f193e5a632`；升級成功後清理舊 0.7.31 安裝檔，保留最新版本。無 Computer Use 或使用者瀏覽器／桌面 UI 自動化；安裝檔與私人設定不提交。
+[升級統計](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/widget-single-row-upgrade-2026-11-06.json)、[宿主存活](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/widget-single-row-handoff-2026-11-06.json)。本機未簽章安裝檔 293,463,456 bytes，SHA-256 `e46bd2f144adfef9fd9043ac79ad971da5ff297b3bff729395b221f193e5a632`；升級成功後清理舊 0.7.31 安裝檔，保留最新版本。無 Computer Use 或使用者瀏覽器／桌面 UI 自動化；安裝檔與私人設定不提交。

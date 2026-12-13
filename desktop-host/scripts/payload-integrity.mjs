@@ -1,5 +1,5 @@
-import fs from 'node:fs';import path from 'node:path';import {inventory,digest,fileEntry,frontendInputs} from '../../implementation-p4_2_5/scripts/artifact.mjs';import {assertVerified} from '../../implementation-p4_2_5/scripts/workflow.mjs';import {spawnSync} from 'node:child_process';
-import {atomicJson} from '../../implementation-p4_2_5/scripts/process-runner.mjs';
+import fs from 'node:fs';import path from 'node:path';import {inventory,digest,fileEntry,frontendInputs} from '../../frontend/scripts/artifact.mjs';import {assertVerified} from '../../frontend/scripts/workflow.mjs';import {spawnSync} from 'node:child_process';
+import {atomicJson} from '../../frontend/scripts/process-runner.mjs';
 // Dependency injection creates an isolated test policy, never a production proof.
 export function createPayloadPolicy({assertProof,readInputs,mappings}){
  const seals=new Map();
@@ -20,13 +20,13 @@ export function createPayloadPolicy({assertProof,readInputs,mappings}){
  }catch(e){seals.delete(key);throw e}}
  return {seal,verify,invalidate(payload){seals.delete(path.resolve(payload))}};
 }
-const relativeFiles=['SOURCE-MANIFEST.json','implementation-p4_2_5/package.json','implementation-p4_2_5/package-lock.json','desktop-host/installer/runtime-lock.json','desktop-host/package.json','desktop-host/package-lock.json','desktop-host/Cargo.toml','desktop-host/Cargo.lock','desktop-host/tauri.conf.json','desktop-host/build.rs','.cargo/config','.cargo/config.toml','desktop-host/.cargo/config','desktop-host/.cargo/config.toml','rust-toolchain','rust-toolchain.toml','desktop-host/rust-toolchain','desktop-host/rust-toolchain.toml'];
+const relativeFiles=['SOURCE-MANIFEST.json','frontend/package.json','frontend/package-lock.json','desktop-host/installer/runtime-lock.json','desktop-host/package.json','desktop-host/package-lock.json','desktop-host/Cargo.toml','desktop-host/Cargo.lock','desktop-host/tauri.conf.json','desktop-host/build.rs','.cargo/config','.cargo/config.toml','desktop-host/.cargo/config','desktop-host/.cargo/config.toml','rust-toolchain','rust-toolchain.toml','desktop-host/rust-toolchain','desktop-host/rust-toolchain.toml'];
 function releaseTools(){const result={};for(const name of ['cargo','rustc']){const executable=path.join(process.env.USERPROFILE,'.cargo/bin',name+'.exe'),r=spawnSync(executable,['--version'],{encoding:'utf8',windowsHide:true,timeout:10000});if(r.status!==0)throw Error('RELEASE_TOOL_UNAVAILABLE');result[name]={version:r.stdout.trim(),...fileEntry(executable)}}return result}
 export const payloadPolicy=createPayloadPolicy({
  assertProof:assertVerified,
- readInputs(proof,s){return {schemaVersion:1,artifact:s.identity,nativeResources:{icons:inventory(path.join(s.repo,'desktop-host/icons')),buildEnvironmentHash:digest(Object.fromEntries(['RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','RUSTUP_TOOLCHAIN','RUSTUP_HOME','CARGO_HOME','CC','CXX','CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'].map(k=>[k,s.env[k]||null]))),ignoredOverrides:['TAURI_CONFIG','CARGO_TARGET_DIR','CARGO_BUILD_TARGET']},sourceInputs:frontendInputs(s.repo,{dependencies:false}),dependencies:{product:inventory(path.join(s.repo,'implementation-p4_2_5/node_modules')),desktop:inventory(path.join(s.repo,'desktop-host/node_modules'))},tools:{...s.tools,release:releaseTools()},files:Object.fromEntries(relativeFiles.map(p=>[p,fileEntry(path.join(s.repo,p))]))}},
+ readInputs(proof,s){return {schemaVersion:1,artifact:s.identity,nativeResources:{icons:inventory(path.join(s.repo,'desktop-host/icons')),buildEnvironmentHash:digest(Object.fromEntries(['RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','RUSTUP_TOOLCHAIN','RUSTUP_HOME','CARGO_HOME','CC','CXX','CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'].map(k=>[k,s.env[k]||null]))),ignoredOverrides:['TAURI_CONFIG','CARGO_TARGET_DIR','CARGO_BUILD_TARGET']},sourceInputs:frontendInputs(s.repo,{dependencies:false}),dependencies:{product:inventory(path.join(s.repo,'frontend/node_modules')),desktop:inventory(path.join(s.repo,'desktop-host/node_modules'))},tools:{...s.tools,release:releaseTools()},files:Object.fromEntries(relativeFiles.map(p=>[p,fileEntry(path.join(s.repo,p))]))}},
  mappings(proof,s){
-  const inputs=['implementation-p1/src/decode-image.py','prototype-v8.1-frozen/manifest.json','prototype-v8.1-frozen/assets','SOURCE-MANIFEST.json'];
-  return [...inputs.map(p=>({source:path.join(s.repo,p),target:'app/'+p})),{source:s.artifact.dist,target:'app/implementation-p4_2_5/dist'}];
+  const inputs=['core/src/decode-image.py','prototype-v8.1-frozen/manifest.json','prototype-v8.1-frozen/assets','SOURCE-MANIFEST.json'];
+  return [...inputs.map(p=>({source:path.join(s.repo,p),target:'app/'+p.replace(/^core\//,'implementation-p1/')})),{source:s.artifact.dist,target:'app/implementation-p4_2_5/dist'}];
  }
 });

@@ -1,6 +1,6 @@
 import {WebGLRenderer,Texture} from 'three';
-import {street} from '../../implementation-p4_2_5/src/marketplace/night.js';
-import {landscape} from '../../implementation-p4_2_5/src/marketplace/live.js';
+import {street} from '../../frontend/src/marketplace/night.js';
+import {landscape} from '../../frontend/src/marketplace/live.js';
 
 window.createVibeRenderer=()=>{
  const renderer=new WebGLRenderer({antialias:true,powerPreference:'low-power'});

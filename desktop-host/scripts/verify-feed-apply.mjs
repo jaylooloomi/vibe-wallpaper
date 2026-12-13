@@ -1,8 +1,8 @@
 // Real manager controls + real CAS endpoints in an isolated synthetic store.
 // Never targets the installed host, user browser or desktop, or forges live ACKs.
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';import {spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';
-import {ControlCore} from '../../implementation-p4_2_5/src/portable-core.mjs';import {createBridge} from '../../implementation-p4_2_5/src/router.mjs';import {createDailyFeeds,defaultFeedSettings} from '../../implementation-p4_2_5/src/daily-feeds.mjs';
-const product=fileURLToPath(new URL('../../implementation-p4_2_5/',import.meta.url)),temp=fs.mkdtempSync(path.join(os.tmpdir(),'atmos-feed-apply-')),store=path.join(temp,'store'),core=new ControlCore(store);core.init();
+import {ControlCore} from '../../frontend/src/portable-core.mjs';import {createBridge} from '../../frontend/src/router.mjs';import {createDailyFeeds,defaultFeedSettings} from '../../frontend/src/daily-feeds.mjs';
+const product=fileURLToPath(new URL('../../frontend/',import.meta.url)),temp=fs.mkdtempSync(path.join(os.tmpdir(),'atmos-feed-apply-')),store=path.join(temp,'store'),core=new ControlCore(store);core.init();
 const initial=defaultFeedSettings();initial.cards.github.enabled=false;initial.cards.yahoo.enabled=false;core.store.atomic('daily-feed-settings.json',initial);
 for(const id of ['github','yahoo'])core.store.atomic('daily-feed-'+id+'.json',{schemaVersion:1,fetchedAtMs:Date.now(),items:Array.from({length:5},(_,i)=>({title:'Synthetic '+id+' item '+i,url:id==='github'?'https://github.com/fixture/repo'+i:'https://tw.news.yahoo.com/fixture-'+i+'.html',description:'Synthetic fixture',dailyStars:'',publishedAt:null}))});
 const feeds=createDailyFeeds({root:store,fetcher:async()=>{throw Error('No external fixture requests')},rssFetcher:async()=>'<rss><channel>'+Array.from({length:5},(_,i)=>'<item><title>RSS fixture '+i+'</title><link>https://example.com/story/'+i+'</link></item>').join('')+'</channel></rss>'});

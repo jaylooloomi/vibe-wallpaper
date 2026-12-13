@@ -18,8 +18,8 @@ Inspiration, not imported source code:
 
 - Product verification: 228 Node tests pass, 2 skip; core: 41 pass, 2 skip. Draft/path reviews and CLI-help checks pass. Loader unit suite: 10 pass, included in product count.
 - Isolated Chromium CLI loading fixtures: desktop 1280×800, phone 390×844, compact 320×160, reduced motion, and error all pass. Error content remains visible even when failure happens during entrance animation. Motion checks seek actual CSS keyframes; they are not wall-clock FPS or GPU measurements.
-- Real generated-entry boot fixtures: slow load, two reloads, service failure and stylesheet failure pass. See `implementation-p4_2_5/evidence/animated-loading-boot/report.json`.
-- Design preview and fixture report: `implementation-p4_2_5/evidence/loading-animation/`. The GIF samples the design animation; it does not simulate actual progress. `preview.html` runs the continuous animation locally.
+- Real generated-entry boot fixtures: slow load, two reloads, service failure and stylesheet failure pass. See `frontend/evidence/animated-loading-boot/report.json`.
+- Design preview and fixture report: `frontend/evidence/loading-animation/`. The GIF samples the design animation; it does not simulate actual progress. `preview.html` runs the continuous animation locally.
 - Windows release build includes embedded runtimes; installer is local only, unsigned, 292411350 bytes, SHA-256 `ada635632b1ce6d7a38a9f8490a1801ff641e9b60d1378c9b2b0d3a82a6bb61d`.
 - Installed upgrade results are recorded in `desktop-host/evidence/animated-loading-upgrade.json`: payload and embedded-runtime integrity, unchanged saved settings and startup preference, native WorkerW attachment, genuine wallpaper and manager acknowledgements, installed entry/styles matching the built source.
 

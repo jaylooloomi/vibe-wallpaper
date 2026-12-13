@@ -1,7 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json,os,sys,subprocess,tempfile
-os.chdir(Path(__file__).resolve().parents[1]/'implementation-p4_2_5')
+os.chdir(Path(__file__).resolve().parents[1]/'frontend')
 tmp=tempfile.TemporaryDirectory()
 d=Path(tmp.name)
 cli=Path('../packages/wallpaper-cli/target/debug/vibe.exe').resolve()
@@ -10,7 +10,7 @@ for kind in ['basic-html','css-animation','canvas-particles','shader','threejs']
   subprocess.run([cli,*cmd],check=True,stdout=subprocess.PIPE)
 display={'id':'display-'+'a'*64,'deviceName':'DISPLAY1','name':'DISPLAY1','primary':True,'bounds':dict(x=0,y=0,width=1920,height=1080),'scalePercent':100,'identityConfidence':'fixture','number':1,'selectable':True}
 (d/'displays.json').write_text(json.dumps([display]))
-proc=subprocess.Popen(['../desktop-host/target/debug/atmos-wallpaper.exe','--core-http-fixture',str(d/'native'),str(Path('dist').resolve()),str(Path('../prototype-v8.1-frozen').resolve()),str(d/'displays.json'),sys.executable,str(Path('../implementation-p1/src/decode-image.py').resolve())],stdin=subprocess.PIPE,stdout=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW)
+proc=subprocess.Popen(['../desktop-host/target/debug/atmos-wallpaper.exe','--core-http-fixture',str(d/'native'),str(Path('dist').resolve()),str(Path('../prototype-v8.1-frozen').resolve()),str(d/'displays.json'),sys.executable,str(Path('../core/src/decode-image.py').resolve())],stdin=subprocess.PIPE,stdout=subprocess.PIPE,creationflags=subprocess.CREATE_NO_WINDOW)
 try:
  origin=json.loads(proc.stdout.readline())['origin']
  for name in ['basic-html','css-animation','canvas-particles','shader','threejs']:

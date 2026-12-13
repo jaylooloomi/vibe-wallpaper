@@ -6,7 +6,7 @@
 
 新增單元檢查：初始與切換分頁後皆為桌面分頁第一個節點，且沒有設定寫入。Chromium 矩陣新增相同歸屬／順序斷言，原有等寬條件會隨實際父分頁在 desktop 狀態檢查。
 
-完整 verify 通過：產品 470 pass／3 skip、核心 41 pass／2 skip，共 511 pass／5 個既有平台情境跳過。封裝前第二次完整 gate 亦通過，0.7.18 已更新安裝，10 份設定逐位元組保留，啟動及省電偏好沿用；payload／執行環境及 served UI 資源與建置產物相同，桌布／管理頁實際回報正常：[安裝結果](../evidence/theme-desktop-tab-upgrade-2026-11-06.json)。保留全部尺寸／風格／元件與資訊範本、省電、兩分頁、對比及負控制。只用隔離合成 Chromium、CLI 與唯讀 HTTP，不操作使用者 UI。安裝檔與私人資料不提交。
+完整 verify 通過：產品 470 pass／3 skip、核心 41 pass／2 skip，共 511 pass／5 個既有平台情境跳過。封裝前第二次完整 gate 亦通過，0.7.18 已更新安裝，10 份設定逐位元組保留，啟動及省電偏好沿用；payload／執行環境及 served UI 資源與建置產物相同，桌布／管理頁實際回報正常：[安裝結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/theme-desktop-tab-upgrade-2026-11-06.json)。保留全部尺寸／風格／元件與資訊範本、省電、兩分頁、對比及負控制。只用隔離合成 Chromium、CLI 與唯讀 HTTP，不操作使用者 UI。安裝檔與私人資料不提交。
 
 本機 NSIS：293,449,540 bytes，SHA-256 `727e92e7f1e868cf2138636e3d0b13123590b004604ffc7900abeae4a496e3a1`。
-獨立收尾檢查亦通過：18 秒、6 次唯讀採樣皆維持同一宿主、原生掛載與實際桌布／管理頁回報，見[持續運作結果](../evidence/theme-desktop-tab-handoff-2026-11-06.json)。此短測不代表長時間耗用或人工目視驗證。舊版安裝檔已清理，本機僅保留最新 0.7.18。
+獨立收尾檢查亦通過：18 秒、6 次唯讀採樣皆維持同一宿主、原生掛載與實際桌布／管理頁回報，見[持續運作結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/theme-desktop-tab-handoff-2026-11-06.json)。此短測不代表長時間耗用或人工目視驗證。舊版安裝檔已清理，本機僅保留最新 0.7.18。

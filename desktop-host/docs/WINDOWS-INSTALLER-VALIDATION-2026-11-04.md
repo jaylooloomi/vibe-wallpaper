@@ -49,7 +49,7 @@ GUI 安裝完成頁的「啟動」預設勾選，已核對實際生成的 NSIS s
 - release 宿主另重跑四種原生情境：正常退出與單實例、限時退出、核心故障、強制終止；WebView2、核心與 port 清理、原桌面保留及原桌布前後真實 ack 均通過。
 - 六項安裝整合檢查通過，最後安裝版保留運作。
 - 從 Git index 乾淨匯出來源 ZIP，218 個發佈檔案的 bytes／SHA-256／Git blob SHA 均通過；沒有 target、payload、node_modules、dist 或私人 runtime data。來源 ZIP 以 manifest fallback 重建出與工作版完全相同的 payload manifest，並以既有 crate cache 通過離線 Rust 測試。這不是全新 VM 測試。
-- 自動檢查見 [windows-installer.json](../evidence/windows-installer.json)、[windows-prototype.json](../evidence/windows-prototype.json)、[runtime-compatibility.json](../evidence/runtime-compatibility.json)；目視確認記於本報告，不把 ack 當成 OS 視覺證據。
+- 自動檢查見 [windows-installer.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/windows-installer.json)、[windows-prototype.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/windows-prototype.json)、[runtime-compatibility.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/runtime-compatibility.json)；目視確認記於本報告，不把 ack 當成 OS 視覺證據。
 - 原始診斷、WebView2 profiles、合成 store 與本機路徑留在本機，沒有提交 Git。安裝二進位另提供 SHA256SUMS，不放入來源 manifest。
 
 ## 修正與尚未涵蓋

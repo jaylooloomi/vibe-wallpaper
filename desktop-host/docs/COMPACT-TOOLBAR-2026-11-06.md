@@ -9,12 +9,12 @@
 
 ## 驗證
 
-完整 `implementation-p4_2_5/scripts/verify.mjs` 通過：產品 469 pass／3 skip，核心 41 pass／2 skip。共 510 pass／5 個既有平台條件跳過。另針對省電快捷列的 ready／pending／error 與完整提示補上斷言，8 個相關測試通過。
+完整 `frontend/scripts/verify.mjs` 通過：產品 469 pass／3 skip，核心 41 pass／2 skip。共 510 pass／5 個既有平台條件跳過。另針對省電快捷列的 ready／pending／error 與完整提示補上斷言，8 個相關測試通過。
 
 排版 gate 保留 12 視窗、336 元件／風格、三分頁、1,008 資訊配置、336 資訊省電狀態與重疊負控制。新增寬版單列高度／控制項對齊檢查；並在完整 gate 開啟既有四主題文字／按鈕對比檢查（至少 4.5:1）。不放寬既有邊界、不將缺測列為通過。
 
-測試僅使用隔離合成 Chromium fixture，不操作使用者瀏覽器或桌面，也不偽造 renderer ACK。封裝前第二次相同完整 gate 亦通過。寬版一般狀態工具列 66 px，整個矩陣文字／可用按鈕對比最低 8.23:1：[量測摘要](../evidence/compact-toolbar-layout-2026-11-06.json)。0.7.13 已更新安裝，8 份設定逐位元組保留，登入啟動偏好／資訊省電模式沿用，payload／執行環境／served UI 資源比對及真實桌布／管理頁 ACK 通過：[安裝結果](../evidence/compact-toolbar-upgrade-2026-11-06.json)。幾何檢查不等於所有硬體、人眼或任意長度均已驗證。
+測試僅使用隔離合成 Chromium fixture，不操作使用者瀏覽器或桌面，也不偽造 renderer ACK。封裝前第二次相同完整 gate 亦通過。寬版一般狀態工具列 66 px，整個矩陣文字／可用按鈕對比最低 8.23:1：[量測摘要](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/compact-toolbar-layout-2026-11-06.json)。0.7.13 已更新安裝，8 份設定逐位元組保留，登入啟動偏好／資訊省電模式沿用，payload／執行環境／served UI 資源比對及真實桌布／管理頁 ACK 通過：[安裝結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/compact-toolbar-upgrade-2026-11-06.json)。幾何檢查不等於所有硬體、人眼或任意長度均已驗證。
 
 本機 NSIS 為 293,593,346 bytes，SHA-256 `c2186583650b099e4ddd300280c2609e2a1bf5e88daeacb6fe7936642c83273d`。安裝檔、私人設定及原始瀏覽器輸出不提交。
 
-安裝測試結束後由獨立程序確認原宿主、桌布及管理頁繼續回報 18 秒：[交接檢查](../evidence/compact-toolbar-handoff-2026-11-06.json)。額外以唯讀 HTTP 確認已安裝的省電狀態控制腳本與本次測試來源相同。
+安裝測試結束後由獨立程序確認原宿主、桌布及管理頁繼續回報 18 秒：[交接檢查](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/compact-toolbar-handoff-2026-11-06.json)。額外以唯讀 HTTP 確認已安裝的省電狀態控制腳本與本次測試來源相同。

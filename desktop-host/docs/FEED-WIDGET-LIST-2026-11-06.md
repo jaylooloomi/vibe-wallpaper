@@ -10,8 +10,8 @@ GitHub 每日熱門、Yahoo 最新新聞、我的 RSS 現在位於「桌面元�
 - 保留 RSS、配置預覽取消、外部更新衝突、無服務時隱藏與桌布模式不建立編輯控制的檢查。
 - 完整 verify 通過：產品 470 pass／3 skip、核心 41 pass／2 skip，總共 511 pass／5 個既有平台情境跳過。封裝前第二次完整 gate 亦通過。原 12 視窗、336 元件風格、1,008 資訊範本、336 省電狀態、四風格對比與重疊負控制均保留，新增真實 Chromium 中的共同清單歸屬檢查。
 
-本輪只使用隔離合成 Chromium 與唯讀原生／HTTP 檢查，不使用 Computer Use、不操作使用者 UI、不要求人工測試。0.7.14 已更新安裝：8 份設定逐位元組保留，開機啟動與資訊省電模式沿用，內嵌執行環境、payload 及 served UI 資源與建置產物相符，桌布／管理頁 genuine ACK 通過：[安裝結果](../evidence/feed-widget-list-upgrade-2026-11-06.json)。原始設定備份與安裝檔不提交 Git。
+本輪只使用隔離合成 Chromium 與唯讀原生／HTTP 檢查，不使用 Computer Use、不操作使用者 UI、不要求人工測試。0.7.14 已更新安裝：8 份設定逐位元組保留，開機啟動與資訊省電模式沿用，內嵌執行環境、payload 及 served UI 資源與建置產物相符，桌布／管理頁 genuine ACK 通過：[安裝結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/feed-widget-list-upgrade-2026-11-06.json)。原始設定備份與安裝檔不提交 Git。
 
 本機 NSIS：293,593,573 bytes，SHA-256 `1523d4f24babf5ea6425ac9969c5c3c07fb67ce8db51d7b3a00b8d72f91378cf`。
 
-首次獨立交接的單點讀值未通過新鮮／掛載條件，未列為通過。後續確認安裝時宿主仍持續運作，沒有重啟或更改設定；重新執行獨立 18 秒檢查，原宿主、可見自有視窗與 genuine 桌布／管理頁 ACK 均通過：[交接結果](../evidence/feed-widget-list-handoff-2026-11-06.json)。未將初次失敗解讀為畫面正常，亦未據此修改與本次 UI 無關的原生程式。
+首次獨立交接的單點讀值未通過新鮮／掛載條件，未列為通過。後續確認安裝時宿主仍持續運作，沒有重啟或更改設定；重新執行獨立 18 秒檢查，原宿主、可見自有視窗與 genuine 桌布／管理頁 ACK 均通過：[交接結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/feed-widget-list-handoff-2026-11-06.json)。未將初次失敗解讀為畫面正常，亦未據此修改與本次 UI 無關的原生程式。

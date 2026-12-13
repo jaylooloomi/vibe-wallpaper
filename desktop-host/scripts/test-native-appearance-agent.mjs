@@ -2,15 +2,15 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {spawn,spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
-import {runAgent,agentError} from '../../implementation-p4_2_5/src/agent-cli.mjs';
-import {ControlCore} from '../../implementation-p4_2_5/src/portable-core.mjs';
-import {Store as BaseStore} from '../../implementation-p1/src/store.mjs';
-import {initialDesired as v1} from '../../implementation-p1/src/state.mjs';
-import {initialDesired as v2} from '../../implementation-p4_2_5/src/state-v2.mjs';
-import {initialDesired as v3} from '../../implementation-p4_2_5/src/state-v3.mjs';
-import {hash} from '../../implementation-p4_2_5/src/contract.mjs';
+import {runAgent,agentError} from '../../frontend/src/agent-cli.mjs';
+import {ControlCore} from '../../frontend/src/portable-core.mjs';
+import {Store as BaseStore} from '../../core/src/store.mjs';
+import {initialDesired as v1} from '../../core/src/state.mjs';
+import {initialDesired as v2} from '../../frontend/src/state-v2.mjs';
+import {initialDesired as v3} from '../../frontend/src/state-v3.mjs';
+import {hash} from '../../frontend/src/contract.mjs';
 const repo=fileURLToPath(new URL('../../',import.meta.url)),exe=process.env.ATMOS_NATIVE_CANDIDATE||path.join(repo,'desktop-host/target/debug/atmos-wallpaper.exe');
-const legacy=path.join(repo,'implementation-p4_2_5/src/agent-cli.mjs'),a='display-'+'a'.repeat(64),b='display-'+'b'.repeat(64);
+const legacy=path.join(repo,'frontend/src/agent-cli.mjs'),a='display-'+'a'.repeat(64),b='display-'+'b'.repeat(64);
 assert.equal(process.platform,'win32');assert.ok(fs.existsSync(exe));assert.equal(fs.existsSync(path.join(path.dirname(exe),'payload')),false);
 const env={...process.env,PATH:'',NODE_OPTIONS:'--invalid-node-option',NODE_PATH:'Z:/missing-runtime'};
 function native(args){const r=spawnSync(exe,args,{encoding:'utf8',windowsHide:true,env,timeout:10000,maxBuffer:1048576});assert.ifError(r.error);assert.equal(r.stderr,'');return{exit:r.status,value:JSON.parse(r.stdout)};}

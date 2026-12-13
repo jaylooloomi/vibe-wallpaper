@@ -17,14 +17,14 @@
 
 完整 Node 驗證：產品 221 passed／2 skipped、共用核心 41 passed／2 skipped；prepare、獨立 draft／path review、CLI help 通過。共 262 passed、4 skipped、0 failed。本次沒有 Rust 行為變更，只有安裝版本更新。
 
-隔離 Chromium CLI 使用 warm 主題、future 場景、rain 與非預設時鐘位置／字型，測試慢速資源、同一頁連續重新整理、核心圖片失敗與必要樣式失敗。重新整理案例包含前後兩次初始化；所有正常案例第一次可見時設定、圖片、字型與新版版面已就緒，載入期間沒有觀測到露出的中間 UI；失敗案例保持遮蔽並顯示重新載入提示。此為合成 fixture 的時間採樣與圖片證據，不是使用者瀏覽器／桌面操作，也不宣稱逐一覆蓋所有 GPU 呈現 frame。[載入證據](../../implementation-p4_2_5/evidence/reload-boot/report.json)。
+隔離 Chromium CLI 使用 warm 主題、future 場景、rain 與非預設時鐘位置／字型，測試慢速資源、同一頁連續重新整理、核心圖片失敗與必要樣式失敗。重新整理案例包含前後兩次初始化；所有正常案例第一次可見時設定、圖片、字型與新版版面已就緒，載入期間沒有觀測到露出的中間 UI；失敗案例保持遮蔽並顯示重新載入提示。此為合成 fixture 的時間採樣與圖片證據，不是使用者瀏覽器／桌面操作，也不宣稱逐一覆蓋所有 GPU 呈現 frame。[載入證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/implementation-p4_2_5/evidence/reload-boot/report.json)。
 
-另以 320×160、320×844、390×844、1280×900 合成頁面確認載入完成後的版面、單排預覽設定、元件寬度與浮動工具列 12px 留白／按鈕 hit test 均正常。[版面證據](../../implementation-p4_2_5/evidence/reload-layout/report.json)。等待預算依字型及完整初始化調整，不以原本啟動一半的頁面作為已就緒。
+另以 320×160、320×844、390×844、1280×900 合成頁面確認載入完成後的版面、單排預覽設定、元件寬度與浮動工具列 12px 留白／按鈕 hit test 均正常。[版面證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/implementation-p4_2_5/evidence/reload-layout/report.json)。等待預算依字型及完整初始化調整，不以原本啟動一半的頁面作為已就緒。
 
 沒有 Computer Use 或使用者瀏覽器／桌面 UI 自動化；未重跑開機、睡眠、卸載、多螢幕、GPU 或長時間耗用。
 
 ## 本機更新
 
-0.3.2 → 0.3.3 靜默升級後，已儲存設定 bytes 與登入啟動偏好相同。payload／內嵌執行環境自檢通過，已安裝 index.html、bridge-client.js 及樣式與本次生成結果一致；WorkerW 原生掛載、真正桌布與管理頁近期 ack 皆通過。實機 ack 發生於初始顯示閘門解除之後，但不將其當成實際畫面無閃爍的目視證據。本次沒有新的人工 F5 確認；重整時間序列使用上述隔離 fixture 驗證。[升級證據](../evidence/reload-boot-upgrade.json)。
+0.3.2 → 0.3.3 靜默升級後，已儲存設定 bytes 與登入啟動偏好相同。payload／內嵌執行環境自檢通過，已安裝 index.html、bridge-client.js 及樣式與本次生成結果一致；WorkerW 原生掛載、真正桌布與管理頁近期 ack 皆通過。實機 ack 發生於初始顯示閘門解除之後，但不將其當成實際畫面無閃爍的目視證據。本次沒有新的人工 F5 確認；重整時間序列使用上述隔離 fixture 驗證。[升級證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/reload-boot-upgrade.json)。
 
 安裝檔 Atmos Wallpaper_0.3.3_x64-setup.exe：292,189,739 bytes；SHA-256：`a117e8bc4a1e1dc05ceace51a0e7be23d195133d9cbfac712560138575fde8b4`。自有安裝包未簽章。

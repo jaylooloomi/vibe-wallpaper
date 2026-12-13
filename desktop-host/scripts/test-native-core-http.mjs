@@ -7,23 +7,23 @@ import path from 'node:path';
 import os from 'node:os';
 import test, { describe } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { createHostBridge } from '../../implementation-p4_2_5/src/host-router.mjs';
-import { createDisplayService } from '../../implementation-p4_2_5/src/display-service.mjs';
-import { createLayoutService } from '../../implementation-p4_2_5/src/layout-service.mjs';
-import { createStartupService } from '../../implementation-p4_2_5/src/startup-service.mjs';
-import { createAudioService } from '../../implementation-p4_2_5/src/audio-service.mjs';
-import { createPerformanceService } from '../../implementation-p4_2_5/src/performance-service.mjs';
-import { createLibraryService } from '../../implementation-p4_2_5/src/library-service.mjs';
-import { createProvidersService } from '../../implementation-p4_2_5/src/providers-service.mjs';
-import { createDailyFeeds } from '../../implementation-p4_2_5/src/daily-feeds.mjs';
-import { createCalendarService } from '../../implementation-p4_2_5/src/calendar-service.mjs';
-import { Store } from '../../implementation-p4_2_5/src/portable-store.mjs';
-import { LibraryManager } from '../../implementation-p4_2_5/src/library-core.mjs';
-import { hash } from '../../implementation-p4_2_5/src/contract.mjs';
-import { exportRenderer } from '../../implementation-p4_2_5/src/export-renderer.mjs';
+import { createHostBridge } from '../../frontend/src/host-router.mjs';
+import { createDisplayService } from '../../frontend/src/display-service.mjs';
+import { createLayoutService } from '../../frontend/src/layout-service.mjs';
+import { createStartupService } from '../../frontend/src/startup-service.mjs';
+import { createAudioService } from '../../frontend/src/audio-service.mjs';
+import { createPerformanceService } from '../../frontend/src/performance-service.mjs';
+import { createLibraryService } from '../../frontend/src/library-service.mjs';
+import { createProvidersService } from '../../frontend/src/providers-service.mjs';
+import { createDailyFeeds } from '../../frontend/src/daily-feeds.mjs';
+import { createCalendarService } from '../../frontend/src/calendar-service.mjs';
+import { Store } from '../../frontend/src/portable-store.mjs';
+import { LibraryManager } from '../../frontend/src/library-core.mjs';
+import { hash } from '../../frontend/src/contract.mjs';
+import { exportRenderer } from '../../frontend/src/export-renderer.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
-const app = path.join(repo, 'implementation-p4_2_5');
+const app = path.join(repo, 'frontend');
 const prototype = path.join(repo, 'prototype-v8.1-frozen');
 const exe = process.env.ATMOS_CORE_HTTP_CANDIDATE ||
     path.join(repo, 'desktop-host/target/debug/atmos-wallpaper.exe');
@@ -190,7 +190,7 @@ test('native host worker starts without Node and is reaped on exit or process te
     let previousSession;
     for (const mode of ['normal', 'kill-host', 'kill-worker']) {
         const child = spawn(exe, ['--native-runtime-host-fixture', store, path.join(app, 'dist'),
-            prototype, path.join(tmp, 'displays.json'), python, path.join(repo, 'implementation-p1/src/decode-image.py')], {
+            prototype, path.join(tmp, 'displays.json'), python, path.join(repo, 'core/src/decode-image.py')], {
             windowsHide: true,
             env: { ...process.env, PATH: '', NODE_OPTIONS: '--invalid-fixture-option' },
             stdio: ['pipe', 'pipe', 'pipe'],
@@ -270,7 +270,7 @@ async function fixture(t, referenceServices) {
     });
     async function start() {
         child = spawn(exe, ['--core-http-fixture', root, path.join(app, 'dist'), prototype, path.join(tmp, 'displays.json'),
-            python, path.join(repo,'implementation-p1/src/decode-image.py')], {
+            python, path.join(repo,'core/src/decode-image.py')], {
             windowsHide: true,
             env: { ...process.env, PATH: '', NODE_OPTIONS: '--invalid-fixture-option' },
             stdio: ['pipe', 'pipe', 'pipe'],

@@ -34,7 +34,7 @@
 
 ## 使用入口
 
-在 implementation-p4_2_5 目錄中：
+在 frontend 目錄中：
 
 - 小改：npm run verify:quick -- --widget github --test tests/daily-feeds-client.test.mjs（換成真正受影響元件／測試；--test 可重複）。
 - 共用／高風險：npm run verify。

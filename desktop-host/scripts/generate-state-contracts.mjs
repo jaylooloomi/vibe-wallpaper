@@ -2,12 +2,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {initialDesired as v1} from '../../implementation-p1/src/state.mjs';
-import {initialDesired as v2} from '../../implementation-p4_2_5/src/state-v2.mjs';
-import {initialDesired as v3} from '../../implementation-p4_2_5/src/state-v3.mjs';
-import {initialDesired as v4,capabilities,canonical} from '../../implementation-p4_2_5/src/state.mjs';
-import {validateSupportedDesired,normalizeLegacyDesired} from '../../implementation-p4_2_5/src/legacy-config.mjs';
-import {Store} from '../../implementation-p4_2_5/src/portable-store.mjs';
+import {initialDesired as v1} from '../../core/src/state.mjs';
+import {initialDesired as v2} from '../../frontend/src/state-v2.mjs';
+import {initialDesired as v3} from '../../frontend/src/state-v3.mjs';
+import {initialDesired as v4,capabilities,canonical} from '../../frontend/src/state.mjs';
+import {validateSupportedDesired,normalizeLegacyDesired} from '../../frontend/src/legacy-config.mjs';
+import {Store} from '../../frontend/src/portable-store.mjs';
 const defaults={'1':v1(),'2':v2(),'3':v3(),'4':v4(),capabilities};
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'atmos-state-contract-'));
 try{

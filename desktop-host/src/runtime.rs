@@ -53,7 +53,7 @@ impl Runtime {
             &app.join("prototype-v8.1-frozen"),
             &crate::backup_image::Decoder {
                 python: options.python.clone(),
-                script: app.join("implementation-p1/src/decode-image.py"),
+                script: app.join(if options.runtime_root.ends_with("frontend") { "core/src/decode-image.py" } else { "implementation-p1/src/decode-image.py" }),
             },
             None,
         )

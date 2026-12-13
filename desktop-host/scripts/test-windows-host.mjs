@@ -24,7 +24,7 @@ function profileProcesses(folder){
 async function until(fn,label,ms=45000){const start=Date.now();while(Date.now()-start<ms){const result=fn();if(result)return result;await sleep(200)}throw Error('Timed out: '+label)}
 const read=file=>{try{return JSON.parse(fs.readFileSync(file))}catch{return null}};
 const event=(file,kind)=>read(file)?.events.find(x=>x.kind===kind);
-const args=(folder,seconds=90)=>['--runtime-root',path.join(repo,'implementation-p4_2_5'),'--node',process.execPath,'--python',python,'--store',path.join(folder,'store'),'--status',path.join(folder,'status.json'),'--run-seconds',String(seconds)];
+const args=(folder,seconds=90)=>['--runtime-root',path.join(repo,'frontend'),'--node',process.execPath,'--python',python,'--store',path.join(folder,'store'),'--status',path.join(folder,'status.json'),'--run-seconds',String(seconds)];
 const baseline=inspect();
 const originalHandles=baseline.windows.filter(w=>w.visible).map(w=>w.handle);
 const checks=[];

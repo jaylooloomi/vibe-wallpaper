@@ -8,10 +8,10 @@
 
 測試包含原表單與草稿保留、切換只顯示一區、無元件收合控制及每日資訊獨立儲存。Chromium gate 走訪三分頁、12 種尺寸、所有元件／風格組合，並增加每尺寸 84 次資訊元件選取（總計 1008）；量測欄數、等寬卡片、開關間距、下方設定區全寬與位置、控制溢出。原有資訊範本、省電、對比與刻意重疊負控制保留。
 
-完整 verify 通過：產品 471 pass／3 skip、核心 41 pass／2 skip，共 512 pass／5 個既有情境跳過；之後新增的鍵盤／開關分離測試也單獨通過（settings-tabs 9 項）。Chromium 12 種尺寸全數通過，新增 1008 次資訊元件選取覆蓋，負控制正確拒絕重疊。0.7.20 安裝更新通過：10 份設定逐位元組保留，兩次升級前備份皆與目前設定一致；開機啟動與資訊省電偏好沿用，安裝／HTTP 資源與建置相同，桌布及管理頁真實 ACK 正常。見[升級結果](../evidence/widget-grid-upgrade-2026-11-06.json)。不使用 Computer Use 或使用者瀏覽器／桌面 UI 自動化。合成幾何驗證不代表每一個像素或所有硬體均已驗證。
+完整 verify 通過：產品 471 pass／3 skip、核心 41 pass／2 skip，共 512 pass／5 個既有情境跳過；之後新增的鍵盤／開關分離測試也單獨通過（settings-tabs 9 項）。Chromium 12 種尺寸全數通過，新增 1008 次資訊元件選取覆蓋，負控制正確拒絕重疊。0.7.20 安裝更新通過：10 份設定逐位元組保留，兩次升級前備份皆與目前設定一致；開機啟動與資訊省電偏好沿用，安裝／HTTP 資源與建置相同，桌布及管理頁真實 ACK 正常。見[升級結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/widget-grid-upgrade-2026-11-06.json)。不使用 Computer Use 或使用者瀏覽器／桌面 UI 自動化。合成幾何驗證不代表每一個像素或所有硬體均已驗證。
 
 第一次升級驗證因新增檢查錯找獨立 `settings-tabs.css` 而中止；prepare 實際將該檔及 `daily-feeds.css` 合併至 `hifi.css`。已修正腳本：先確認合併檔包含兩份目前來源，再逐位元組比對安裝及 HTTP 回應的合併檔，重新執行升級驗證。
 
-獨立 18 秒／6 次採樣維持同一宿主、原生桌布掛載與真實桌布／管理頁回報：[收尾結果](../evidence/widget-grid-handoff-2026-11-06.json)。此短測不代表長測或目視證明。舊安裝檔已清理，僅保留 0.7.20；安裝檔不提交。
+獨立 18 秒／6 次採樣維持同一宿主、原生桌布掛載與真實桌布／管理頁回報：[收尾結果](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/widget-grid-handoff-2026-11-06.json)。此短測不代表長測或目視證明。舊安裝檔已清理，僅保留 0.7.20；安裝檔不提交。
 
 本機 NSIS：293,449,397 bytes，SHA-256 `931fe50e5409e84fe92d7e1a765067a9f2c7ca06681f48c868a7e195bb304418`。

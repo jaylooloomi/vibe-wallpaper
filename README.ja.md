@@ -20,7 +20,9 @@
 
 <p align="center"><strong>暮らしてみたい世界を言葉に。あとはエージェントが Windows の動く壁紙に。</strong></p>
 
-日が暮れると明かりがともる街を選んだり、雨の夜の街角を自分で作ったり。アプリ内で動きを確かめてから適用でき、いつでも元の壁紙に戻せます。
+**Vibe Wallpaper は Windows 用のライブ壁紙アプリです。** HTML アニメーションやリアルタイム 3D シーンをプレビューして、デスクトップの背景に設定できます。Rust と Tauri を使い、WebView2 でローカル描画します。
+
+**自分で壁紙を作るには？** AI コーディングエージェントに風景を伝えるか、[5 種類のテンプレート](wallpaper-kit/templates)を選びます。HTML、CSS、JavaScript、Three.js で制作し、Rust CLI で `.vibe` にまとめられます。
 
 ![ララと空飛ぶ街 · 3D プレビュー](docs/screenshots/ja-preview.jpg)
 
@@ -73,6 +75,6 @@ $vibe = (Resolve-Path packages/wallpaper-cli/target/debug/vibe.exe).Path
 
 ## クレジットと開発
 
-- [Mossmere 4.5.0 · Ethan Mollick](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) · [MIT](implementation-p4_2_5/src/mossmere/LICENSE) · [Three.js](implementation-p4_2_5/src/mossmere/LICENSE-three) · [Lucide](implementation-p4_2_5/src/mossmere/LICENSE-lucide)
-- ビジュアルの参考 — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](implementation-p4_2_5/src/marketplace/NOTICE.txt)
-- [Catalog](wallpapers/catalog.json) · [Architecture](docs/vibe-platform.md) · [Development](DEVELOPMENT.md) · [Atmos history & licenses](README.history.md)
+- [Mossmere 4.5.0 · Ethan Mollick](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) · [MIT](frontend/src/mossmere/LICENSE) · [Three.js](frontend/src/mossmere/LICENSE-three) · [Lucide](frontend/src/mossmere/LICENSE-lucide)
+- ビジュアルの参考 — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](frontend/src/marketplace/NOTICE.txt)
+- [Catalog](wallpapers/catalog.json) · [Architecture](docs/vibe-platform.md) · [Development](DEVELOPMENT.md) · [Atmos history & licenses](docs/history/README.md)

@@ -20,7 +20,9 @@
 
 <p align="center"><strong>살고 싶은 세계를 말로 그려 보세요. 에이전트가 움직이는 Windows 배경화면으로 만들어 줍니다.</strong></p>
 
-해가 지면 불이 켜지는 마을을 고르거나 비 오는 밤의 거리를 직접 만들어 보세요. 앱에서 움직임을 확인한 뒤 적용하고 언제든 원래 배경으로 돌아갈 수 있습니다.
+**Vibe Wallpaper는 Windows용 라이브 배경화면 앱입니다.** HTML 애니메이션과 실시간 3D 장면을 미리 보고 바탕 화면에 적용할 수 있습니다. Rust와 Tauri 기반 앱이 WebView2로 로컬에서 렌더링합니다.
+
+**직접 만들고 싶으세요?** AI 코딩 에이전트에게 원하는 장면을 설명하거나 [템플릿 5종](wallpaper-kit/templates) 중 하나를 선택하세요. HTML, CSS, JavaScript 또는 Three.js로 제작한 뒤 Rust CLI로 `.vibe` 파일을 만드세요.
 
 ![라라와 하늘 도시 · 실시간 3D 미리보기](docs/screenshots/ko-preview.jpg)
 
@@ -73,6 +75,6 @@ $vibe = (Resolve-Path packages/wallpaper-cli/target/debug/vibe.exe).Path
 
 ## 출처 및 개발
 
-- [Mossmere 4.5.0 · Ethan Mollick](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) · [MIT](implementation-p4_2_5/src/mossmere/LICENSE) · [Three.js](implementation-p4_2_5/src/mossmere/LICENSE-three) · [Lucide](implementation-p4_2_5/src/mossmere/LICENSE-lucide)
-- 디자인 참고 — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](implementation-p4_2_5/src/marketplace/NOTICE.txt)
-- [Catalog](wallpapers/catalog.json) · [Architecture](docs/vibe-platform.md) · [Development](DEVELOPMENT.md) · [Atmos history & licenses](README.history.md)
+- [Mossmere 4.5.0 · Ethan Mollick](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) · [MIT](frontend/src/mossmere/LICENSE) · [Three.js](frontend/src/mossmere/LICENSE-three) · [Lucide](frontend/src/mossmere/LICENSE-lucide)
+- 디자인 참고 — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](frontend/src/marketplace/NOTICE.txt)
+- [Catalog](wallpapers/catalog.json) · [Architecture](docs/vibe-platform.md) · [Development](DEVELOPMENT.md) · [Atmos history & licenses](docs/history/README.md)

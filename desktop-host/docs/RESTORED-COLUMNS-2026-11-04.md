@@ -14,7 +14,7 @@
 - Chromium 虛擬時間預算避免超過既有 ack 時間容許範圍，未變更正式伺服器驗證、不偽造 ack；版面與載入證據不等同實機呈現證明。歷史 0.3.3 載入證據保留，本次輸出另存新目錄。
 - 完整 Node 檢查：產品 221 passed／2 skipped、共用核心 41 passed／2 skipped；prepare、獨立 draft／path review、CLI help 通過，共 262 passed、4 skipped、0 failed。本次只有前端版面與安裝版本變更，沒有 Rust 行為變更。
 
-證據：[restored-columns-layout/report.json](../../implementation-p4_2_5/evidence/restored-columns-layout/report.json)、[restored-columns-boot/report.json](../../implementation-p4_2_5/evidence/restored-columns-boot/report.json)。
+證據：[restored-columns-layout/report.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/implementation-p4_2_5/evidence/restored-columns-layout/report.json)、[restored-columns-boot/report.json](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/implementation-p4_2_5/evidence/restored-columns-boot/report.json)。
 
 ## 提交限制
 
@@ -22,6 +22,6 @@
 
 ## 本機更新
 
-已從 0.3.3 靜默升級到 0.3.4，已儲存設定 bytes 與登入啟動偏好相同。payload／內嵌執行環境自檢、安裝內容與來源生成結果比對、WorkerW 掛載，以及真正桌布／管理頁近期 ack 皆通過；沒有新的人工目視確認。[升級證據](../evidence/restored-columns-upgrade.json)。
+已從 0.3.3 靜默升級到 0.3.4，已儲存設定 bytes 與登入啟動偏好相同。payload／內嵌執行環境自檢、安裝內容與來源生成結果比對、WorkerW 掛載，以及真正桌布／管理頁近期 ack 皆通過；沒有新的人工目視確認。[升級證據](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/restored-columns-upgrade.json)。
 
 安裝包僅留本機：Atmos Wallpaper_0.3.4_x64-setup.exe，292,189,070 bytes，SHA-256：`55e57dc9289be7699c57881267a6f5fda83bd049a6f40e5187e0532ec81e17e6`。自有安裝包未簽章。

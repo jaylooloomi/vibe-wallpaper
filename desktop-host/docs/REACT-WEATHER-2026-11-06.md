@@ -23,14 +23,14 @@
 
 單元涵蓋所有 WMO 分類、日夜／未知資料、溫度計界限、靜態與過期狀態、文字跳脫、選用 SVG 和鎖版套件原始 bytes 一致、SVG 不含 script／外部 URL，靜態版本不含動畫，完整授權隨包發布。Provider 測試驗證 is_day 請求／驗證與保留 opt-in、快取；停用不再退回 demo。
 
-真實 production React bundle 在兩個獨立 Chromium CLI profile（正常、強制低動態）檢查六種條件／日夜圖示、所有圖片可解碼、省電後仍更新溫度及溫度計、恢復／隱藏靜態、80 次 root 替換後清到零，沒有 API 請求。這些是合成資料測試，不是桌面實機天氣或 renderer ACK。見 [瀏覽器統計](../evidence/weather-react-browser-2026-11-06.json)。
+真實 production React bundle 在兩個獨立 Chromium CLI profile（正常、強制低動態）檢查六種條件／日夜圖示、所有圖片可解碼、省電後仍更新溫度及溫度計、恢復／隱藏靜態、80 次 root 替換後清到零，沒有 API 請求。這些是合成資料測試，不是桌面實機天氣或 renderer ACK。見 [瀏覽器統計](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/weather-react-browser-2026-11-06.json)。
 
 保留原本 12 種 viewport／336 元件風格／三分頁／資訊模板／省電／YouTube 空白 frame 及重疊負控制；新增每 viewport 60 天氣條件／寬度／主題案例，共 720 案例，每案驗證一般圖示、靜態時資料更新、React root 清理與原本 S 卡片高度不裁切。首次更嚴格高度檢查抓到極窄卡片 footer 擠出，已緊湊排列並保留完整時間提示，沒有放寬高度門檻。
 
 最終完整 verify 通過：產品 495 項（492 通過、3 項既有跳過），核心 43 項（41 通過、2 項既有跳過），draft／path／CLI 與完整排版矩陣通過；React 文字 ownership 保護標記補上後，三項天氣卡片測試及兩種 Chromium profile 再通過。正式打包前也重跑同一完整排版門檻，720 天氣案例均無裁切／溢出／root 遺留，負控制保留且有效。
 
-五個隔離離線匯出另啟用天氣卡片，確認 React 及本機 SVG 可載入，離線天氣是靜態 unavailable、沒有虛構數字，也沒有 API 請求；見 [離線統計](../evidence/weather-react-offline-2026-11-06.json)。
+五個隔離離線匯出另啟用天氣卡片，確認 React 及本機 SVG 可載入，離線天氣是靜態 unavailable、沒有虛構數字，也沒有 API 請求；見 [離線統計](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/weather-react-offline-2026-11-06.json)。
 
 已更新目前安裝的 0.7.31，10 份設定逐位元保持、開機啟動與資訊省電偏好不變。實際提供的 weather-react.js 與測過的 bundle 一致；26 張 SVG 位元組與 MIME 正確，13 張靜態檔均無動畫，五份完整第三方授權存在。透過安裝版認證 API 取得真實可用天氣、布林日夜欄位與可識別 WMO 分類，沒有改城市或 opt-in；只輸出檢查布林值，不公開使用者城市或原始天氣回應。新宿主掛載、genuine wallpaper／manager ACK 與獨立 18 秒存活檢查通過。
 
-[升級](../evidence/weather-react-upgrade-2026-11-06.json)、[安裝版資料／資源驗證](../evidence/weather-react-installed-2026-11-06.json)、[宿主存活](../evidence/weather-react-handoff-2026-11-06.json)。本機未簽章安裝檔 293,463,771 bytes，SHA-256 `5ff75f0803929e79ba95ebee34dddb32138a2c59ba713e1d0a7f886546cd416e`；成功更新後清理舊 0.7.30 安裝檔，保留最新版本。SVG 正常模式的時序由 WebView2 處理，並非由 Canvas FPS 限制節流；省電／暫停／低動態則使用無動畫檔。沒有 Computer Use 或使用者瀏覽器／桌面 UI 自動化；安裝檔、私人設定、原始紀錄與測試 profile 不提交。圖示靜態及元件清理測試不是 GPU／耗電基準或兩小時長測。
+[升級](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/weather-react-upgrade-2026-11-06.json)、[安裝版資料／資源驗證](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/weather-react-installed-2026-11-06.json)、[宿主存活](https://github.com/jaylooloomi/vibe-wallpaper/blob/209cd48/desktop-host/evidence/weather-react-handoff-2026-11-06.json)。本機未簽章安裝檔 293,463,771 bytes，SHA-256 `5ff75f0803929e79ba95ebee34dddb32138a2c59ba713e1d0a7f886546cd416e`；成功更新後清理舊 0.7.30 安裝檔，保留最新版本。SVG 正常模式的時序由 WebView2 處理，並非由 Canvas FPS 限制節流；省電／暫停／低動態則使用無動畫檔。沒有 Computer Use 或使用者瀏覽器／桌面 UI 自動化；安裝檔、私人設定、原始紀錄與測試 profile 不提交。圖示靜態及元件清理測試不是 GPU／耗電基準或兩小時長測。

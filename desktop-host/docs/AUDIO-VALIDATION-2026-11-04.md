@@ -49,7 +49,7 @@ HTTP `/api/host/audio` 與 `/api/host/audio/test` 沿用同源、session 及管�
 - 原本套件版本更新誤改相依鎖定版本已修復；新增指定 Atmos package 的版本工具與回歸測試，禁止整個 Cargo.lock 全域替換。
 - 原畫面、素材庫位置、螢幕與啟動偏好維持；音訊測試後保留使用者選擇。
 
-證據：desktop-host/evidence/audio-{upgrade,installed,lifecycle,handoff,human-confirmation,output-diagnosis}.json 與 implementation-p4_2_5/evidence/audio-controls/。
+證據：desktop-host/evidence/audio-{upgrade,installed,lifecycle,handoff,human-confirmation,output-diagnosis}.json 與 frontend/evidence/audio-controls/。
 
 未宣稱已測：實體拔除／重新接回、藍牙重連、新一輪音訊鎖屏、重新登入、真正睡眠、GPU／耗電或長時間播放；這些保留於 HOST-03。本機韌體不支援真正睡眠。沒有 Computer Use、使用者瀏覽器或桌面 UI 自動化，沒有麥克風／桌面音訊錄製。
 

@@ -38,8 +38,8 @@ function copyTree(dir, relative) {
 try {
     fs.copyFileSync(candidate, exe);
     copyTree(python, 'runtime/python');
-    put(staticIndex, fs.readFileSync(path.join(source, 'implementation-p4_2_5/dist/index.html')));
-    put('app/implementation-p1/src/decode-image.py', fs.readFileSync(path.join(source, 'implementation-p1/src/decode-image.py')));
+    put(staticIndex, fs.readFileSync(path.join(source, 'frontend/dist/index.html')));
+    put('app/implementation-p1/src/decode-image.py', fs.readFileSync(path.join(source, 'core/src/decode-image.py')));
     put('app/prototype-v8.1-frozen/manifest.json', fs.readFileSync(path.join(source, 'prototype-v8.1-frozen/manifest.json')));
     fs.writeFileSync(path.join(payload, 'payload-manifest.json'), JSON.stringify({
         schemaVersion: 1, architecture: 'x86_64', versions: { python: 'embedded', pillow: 'embedded' }, files,
