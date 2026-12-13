@@ -1751,9 +1751,9 @@
     },
     {
       "path": "desktop-host/scripts/test-native-core-http.mjs",
-      "bytes": 59974,
-      "sha256": "84edf920df905740dcf5bfbab649c7098aaa60a470f7699141e9d41d6c602ffe",
-      "git_blob_sha": "cae4a6498605888b678b28e45d69e5c9b3ff931b"
+      "bytes": 60127,
+      "sha256": "9c63b3cafa799f1b282fa8f195ac3dde5d5ada0215212dfcd260048d013f5ff1",
+      "git_blob_sha": "b8c84186677c7b50b82aac92d8a4448024a84fee"
     },
     {
       "path": "desktop-host/scripts/test-native-focus-policy.mjs",

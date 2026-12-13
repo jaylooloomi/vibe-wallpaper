@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import os from 'node:os';
-import test from 'node:test';
+import test, { describe } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createHostBridge } from '../../implementation-p4_2_5/src/host-router.mjs';
 import { createDisplayService } from '../../implementation-p4_2_5/src/display-service.mjs';
@@ -46,6 +46,8 @@ const command = (requestId, expectedRevision, background) => ({
     schemaVersion: 1, type: 'settings.update', requestId, expectedRevision, changes: { visual: { background } },
 });
 
+// Every fixture owns its HTTP port, data directory and renderer profile.
+describe('isolated native HTTP', { concurrency: 3 }, () => {
 test('native host controls enforce roles, shape, CAS and display freshness over HTTP', async t => {
     const f = await fixture(t);
     const host = (name, options) => f.call('/api/host/' + name, options);
@@ -954,4 +956,5 @@ test('custom backup bytes are normalized before import and offline export matche
     assert.equal((await result(await f.call('/api/health'))).allTargetsAcknowledged,false);
     fs.appendFileSync(exported.entry,'<!-- corrupt fixture -->');
     assert.equal((await result(await f.call('/api/core/export',{body:{}}),503)).error.code,'EXPORT_CORRUPT');
+});
 });
