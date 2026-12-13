@@ -26,7 +26,7 @@ export const payloadPolicy=createPayloadPolicy({
  assertProof:assertVerified,
  readInputs(proof,s){return {schemaVersion:1,artifact:s.identity,nativeResources:{icons:inventory(path.join(s.repo,'desktop-host/icons')),buildEnvironmentHash:digest(Object.fromEntries(['RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','RUSTUP_TOOLCHAIN','RUSTUP_HOME','CARGO_HOME','CC','CXX','CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER'].map(k=>[k,s.env[k]||null]))),ignoredOverrides:['TAURI_CONFIG','CARGO_TARGET_DIR','CARGO_BUILD_TARGET']},sourceInputs:frontendInputs(s.repo,{dependencies:false}),dependencies:{product:inventory(path.join(s.repo,'frontend/node_modules')),desktop:inventory(path.join(s.repo,'desktop-host/node_modules'))},tools:{...s.tools,release:releaseTools()},files:Object.fromEntries(relativeFiles.map(p=>[p,fileEntry(path.join(s.repo,p))]))}},
  mappings(proof,s){
-  const inputs=['core/src/decode-image.py','prototype-v8.1-frozen/manifest.json','prototype-v8.1-frozen/assets','SOURCE-MANIFEST.json'];
-  return [...inputs.map(p=>({source:path.join(s.repo,p),target:'app/'+p.replace(/^core\//,'implementation-p1/')})),{source:s.artifact.dist,target:'app/implementation-p4_2_5/dist'}];
+  const inputs=['core/src/decode-image.py','runtime/artwork/manifest.json','runtime/artwork/assets','SOURCE-MANIFEST.json'];
+  return [...inputs.map(p=>({source:path.join(s.repo,p),target:'app/'+p.replace(/^core\//,'implementation-p1/').replace(/^runtime\/artwork\//,'prototype-v8.1-frozen/')})),{source:s.artifact.dist,target:'app/implementation-p4_2_5/dist'}];
  }
 });

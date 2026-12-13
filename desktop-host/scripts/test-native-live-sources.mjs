@@ -19,7 +19,7 @@ const rss = 'https://feeds.bbci.co.uk/news/rss.xml';
 const started = Date.now();
 const child = spawn(exe, [
     '--native-runtime-worker', store, path.join(repo, 'frontend/dist'),
-    path.join(repo, 'prototype-v8.1-frozen'), process.env.ATMOS_PYTHON || 'C:/Python314/python.exe',
+    path.join(repo, 'runtime/artwork'), process.env.ATMOS_PYTHON || 'C:/Python314/python.exe',
     path.join(repo, 'core/src/decode-image.py'), process.pid + '-' + started,
 ], {
     windowsHide: true,

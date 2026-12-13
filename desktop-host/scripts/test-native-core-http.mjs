@@ -24,7 +24,7 @@ import { exportRenderer } from '../../frontend/src/export-renderer.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 const app = path.join(repo, 'frontend');
-const prototype = path.join(repo, 'prototype-v8.1-frozen');
+const prototype = path.join(repo, 'runtime/artwork');
 const exe = process.env.ATMOS_CORE_HTTP_CANDIDATE ||
     path.join(repo, 'desktop-host/target/debug/atmos-wallpaper.exe');
 const python = process.env.ATMOS_PYTHON || 'C:/Python314/python.exe';

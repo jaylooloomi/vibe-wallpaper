@@ -4,7 +4,19 @@ import {buildSync} from 'esbuild';
 import {weatherSlugs} from '../src/weather-model.mjs';
 import {upgradeStormRenderer} from '../src/storm-renderer.mjs';
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {ControlCore} from '../src/portable-core.mjs';import {hash} from '../../core/src/contract.mjs';
-const root=fileURLToPath(new URL('../',import.meta.url)),prototype=path.resolve(root,'../prototype-v8.1-frozen'),dist=path.join(root,'dist');fs.mkdirSync(dist,{recursive:true});const manifest=JSON.parse(fs.readFileSync(path.join(prototype,'manifest.json')));for(const f of manifest.files.filter(f=>['index.html','app.js','hifi.css','widgets.js','widgets.css'].includes(f.path)||f.path.startsWith('assets/'))){const data=fs.readFileSync(path.join(prototype,f.path));if(hash(data)!==f.sha256)throw Error('Frozen baseline changed');fs.mkdirSync(path.dirname(path.join(dist,f.path)),{recursive:true});fs.writeFileSync(path.join(dist,f.path),data)}
+const root=fileURLToPath(new URL('../',import.meta.url)),prototype=path.resolve(root,'../prototype-v8.1-frozen'),dist=path.join(root,'dist');fs.mkdirSync(dist,{recursive:true});const artwork=path.resolve(root,'../runtime/artwork');
+const templates=['index.html','app.js','hifi.css','widgets.js','widgets.css'];
+for(const [source,isArtwork] of [[prototype,false],[artwork,true]]){
+ const manifest=JSON.parse(fs.readFileSync(path.join(source,'manifest.json')));
+ const entries=manifest.files.filter(f=>isArtwork ? /^assets\/[\w.-]+$/.test(f.path) : templates.includes(f.path));
+ if(isArtwork && (!entries.length || entries.length!==manifest.files.length))throw Error('Invalid artwork manifest');
+ for(const f of entries){
+  const data=fs.readFileSync(path.join(source,f.path));
+  if(hash(data)!==f.sha256)throw Error(isArtwork?'Artwork changed: '+f.path:'Frozen baseline changed');
+  fs.mkdirSync(path.dirname(path.join(dist,f.path)),{recursive:true});
+  fs.writeFileSync(path.join(dist,f.path),data);
+ }
+}
 let app=fs.readFileSync(path.join(dist,'app.js'),'utf8');app=app.replace('if(reviewMode)return;try{localStorage.setItem',"if(window.atmosBridgeCurrent){window.atmosBridgeChanged?.('visual');return}if(reviewMode)return;try{localStorage.setItem");app=app.replace('restoreSettings();',"state={...defaults,...window.atmosBridgeCurrent.snapshot.desired.visual};themeMessage='本機控制面板；修改先為草稿，套用後才寫入核心。';");app=app.replace('function artworkFor(theme,scene){',"function artworkFor(theme,scene){if(window.atmosBridgeCurrent&&scene===window.atmosBridgeCurrent.snapshot.desired.visual.background&&theme===window.atmosBridgeCurrent.snapshot.desired.visual.theme)return window.atmosBridgeCurrent.url;");app+=`\nwindow.atmosBridgeApp={stopInteraction:()=>endDrag(),getState:()=>JSON.parse(JSON.stringify(state)),apply:(visual,url)=>{endDrag();editingPositions=false;artworkRequest++;artworkPending='';artworkCurrent=url;const layer=document.querySelector('.landscape');layer.style.backgroundImage='url("'+url+'")';layer.dataset.loaded='true';$('scenery').hidden=true;state={...defaults,...visual};render();}};\n`;app=app.replace("if(state.layout==='A'){const k=positionKeys();","if(state.layout==='A'&&document.body.dataset.renderMode!=='wallpaper'){const k=positionKeys();");const clockLogic=fs.readFileSync(path.join(root,'src/clock-logic.mjs'),'utf8').replace(/\bexport /g,'');
 app=clockLogic+'\n'+app;
 const tickStart=app.indexOf('function tick(){'),tickEnd=app.indexOf('tick();setInterval(tick,1000);',tickStart)+'tick();setInterval(tick,1000);'.length;

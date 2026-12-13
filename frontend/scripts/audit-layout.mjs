@@ -37,7 +37,7 @@ async function close(){
  await new Promise(resolve=>server.close(resolve));
 }
 try{
- bridge=createBridge({store,staticRoot:frontend,prototypeRoot:path.resolve(root,'../prototype-v8.1-frozen'),origin,...(process.argv.includes('--host-controls')?layoutHostFixtures():{})});
+ bridge=createBridge({store,staticRoot:frontend,prototypeRoot:path.resolve(root,'../runtime/artwork'),origin,...(process.argv.includes('--host-controls')?layoutHostFixtures():{})});
  return {origin,close};
 }catch(error){
  await close();

@@ -102,7 +102,7 @@ test('concurrent native and JS Agent transactions produce one CAS commit',async 
 
 test('custom PNG bytes and relocated library ownership survive native edits; offline never falls back',async t=>{
  const f=fixture(t);await equal(args(f));
- const bytes=fs.readFileSync(path.join(repo,'prototype-v8.1-frozen/assets/nature-twilight-clean.png')),id=hash(bytes),library=path.join(f.base,'library'),uuid='12345678-1234-1234-1234-123456789abc';
+ const bytes=fs.readFileSync(path.join(repo,'runtime/artwork/assets/nature-twilight-clean.png')),id=hash(bytes),library=path.join(f.base,'library'),uuid='12345678-1234-1234-1234-123456789abc';
  fs.mkdirSync(path.join(library,'assets'),{recursive:true});
  fs.writeFileSync(path.join(library,'.atmos-library.json'),JSON.stringify({schemaVersion:1,id:uuid,storeKey:hash(fs.realpathSync(f.root).toLowerCase())}));
  fs.writeFileSync(path.join(f.root,'library-config.json'),JSON.stringify({schemaVersion:1,revision:1,root:library,id:uuid}));

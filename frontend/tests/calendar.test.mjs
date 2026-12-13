@@ -79,7 +79,7 @@ test('concurrent first reads after restart await the same parse instead of repor
 });
 test('calendar HTTP routes enforce origin and manager writes; wallpaper can only read normalized events',async t=>{
  const dir=temp(t),root=fileURLToPath(new URL('../',import.meta.url)),origin='http://127.0.0.1:4173';new ControlCore(dir).init();
- const bridge=createBridge({store:dir,staticRoot:path.join(root,'dist'),prototypeRoot:path.resolve(root,'../prototype-v8.1-frozen'),origin});
+ const bridge=createBridge({store:dir,staticRoot:path.join(root,'dist'),prototypeRoot:path.resolve(root,'../runtime/artwork'),origin});
  const call=(route,body,wallpaper=false,extra={})=>bridge.handle(new Request(origin+route,{method:body?'POST':'GET',headers:{Host:'127.0.0.1:4173',Origin:origin,'Sec-Fetch-Site':'same-origin','Content-Type':'application/json','X-Atmos-Session':wallpaper?bridge.wallpaperSessionToken:bridge.sessionToken,...extra},...(body?{body:JSON.stringify(body)}:{})}));
  assert.equal((await call('/api/calendar/import',{text:ics(event())},true)).status,403);
  assert.equal((await call('/api/calendar/import',{text:ics(event())},false,{Origin:'https://attacker.example'})).status,403);

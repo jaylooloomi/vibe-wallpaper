@@ -49,10 +49,10 @@ extract(archives.python,path.join(payload,'runtime/python'));
 extract(archives.pillow,path.join(payload,'runtime/python/site-packages'));
 fs.writeFileSync(path.join(payload,'runtime/python/python314._pth'),'python314.zip\n.\nsite-packages\n');
 const product=path.join(payload,'app/implementation-p4_2_5');
-for(const file of ['core/src/decode-image.py','prototype-v8.1-frozen/manifest.json','SOURCE-MANIFEST.json']){
- copy(path.join(repo,file),path.join(payload,'app',file.replace(/^core\//,'implementation-p1/')));
+for(const file of ['core/src/decode-image.py','runtime/artwork/manifest.json','SOURCE-MANIFEST.json']){
+ copy(path.join(repo,file),path.join(payload,'app',file.replace(/^core\//,'implementation-p1/').replace(/^runtime\/artwork\//,'prototype-v8.1-frozen/')));
 }
-fs.cpSync(path.join(repo,'prototype-v8.1-frozen/assets'),path.join(payload,'app/prototype-v8.1-frozen/assets'),{recursive:true});
+fs.cpSync(path.join(repo,'runtime/artwork/assets'),path.join(payload,'app/prototype-v8.1-frozen/assets'),{recursive:true});
 fs.cpSync(verified.artifact.dist,path.join(product,'dist'),{recursive:true});
 for(const file of walk(path.join(product,'dist')))fs.chmodSync(path.join(product,'dist',file),0o644);
 // Isolated embedded Python must be able to import its bundled Pillow codecs.

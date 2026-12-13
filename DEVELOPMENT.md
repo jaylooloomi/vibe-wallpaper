@@ -91,3 +91,9 @@ P1 同流程去重、完整 payload manifest 與負向驗收已實作，量測�
 ## Windows host
 
 The Rust/Tauri crate stays at [desktop-host](./desktop-host) to preserve upgrade paths, resource paths, and the existing Windows validation workflow. App sources are built from that crate, apps/marketplace and runtime. Compile the synthetic service with cargo build --locked --features http-fixture --bin atmos-wallpaper from desktop-host. Never ship this fixture binary.
+
+## Runtime artwork
+
+Edit [runtime/artwork/assets](runtime/artwork/assets) and update the byte sizes and SHA-256 hashes in [manifest.json](runtime/artwork/manifest.json). Keep the flat assets/ URLs for saved wallpapers, CSS and offline exports. Include the font license. Run node scripts/prepare.mjs from frontend before testing.
+
+Keep prototype-v8.1-frozen unchanged. The legacy core exporter uses that snapshot. Frontend preparation reads five template files from it and loads artwork only from the runtime directory. Windows packaging maps runtime/artwork to app/prototype-v8.1-frozen for compatibility.

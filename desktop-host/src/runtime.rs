@@ -50,7 +50,7 @@ impl Runtime {
         Self::start_native(
             &options.store,
             &options.runtime_root.join("dist"),
-            &app.join("prototype-v8.1-frozen"),
+            &app.join(if options.runtime_root.ends_with("frontend") { "runtime/artwork" } else { "prototype-v8.1-frozen" }),
             &crate::backup_image::Decoder {
                 python: options.python.clone(),
                 script: app.join(if options.runtime_root.ends_with("frontend") { "core/src/decode-image.py" } else { "implementation-p1/src/decode-image.py" }),

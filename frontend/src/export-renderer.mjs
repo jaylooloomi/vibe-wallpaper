@@ -1,7 +1,7 @@
 import {momentKeys} from './mossmere/keys.mjs';
 // P4.2.4 offline display-only export; no HTTP bridge/session or host claim.
 import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';import {hash,validateDesired,fail} from './contract.mjs';
-const defaultPrototype=fileURLToPath(new URL('../../prototype-v8.1-frozen/',import.meta.url));
+const defaultPrototype=fileURLToPath(new URL('../../runtime/artwork/',import.meta.url));
 const shared=fileURLToPath(new URL('./state.mjs',import.meta.url));
 const preparedRoot=fileURLToPath(new URL('../dist/',import.meta.url));
 const templateBytes=fs.readFileSync(new URL('./offline-renderer-template.json',import.meta.url));

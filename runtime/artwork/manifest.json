@@ -1,0 +1,60 @@
+{
+  "version": "v8.1-inline-controls-optional-widgets",
+  "files": [
+    {
+      "path": "assets/FONT-LICENSE.txt",
+      "bytes": 12547,
+      "sha256": "9599e4cd85c1901a0b71f8a893a4a8e862e2a5bafee1c469759283389d11d976"
+    },
+    {
+      "path": "assets/alpine-dawn.png",
+      "bytes": 2478933,
+      "sha256": "93695c25dbd56f60cd9c36ebbcf8daa3da39b60c5b2c47585769ac3dc5861cae"
+    },
+    {
+      "path": "assets/clock-light.woff",
+      "bytes": 3960,
+      "sha256": "ec0b782e9823a25d5d671824fb351582ef77c297bc76562d6a29369b14e3daf9"
+    },
+    {
+      "path": "assets/clock-warm.woff",
+      "bytes": 3968,
+      "sha256": "e3576bbbe77200da44f376cb5f00f0c91c1e05bd8433e0669d9a6fd63be95434"
+    },
+    {
+      "path": "assets/coastal-bay.png",
+      "bytes": 2927105,
+      "sha256": "29aff59ab35aa21e98a4c5b48fa4329ab499118462f917323faf8a875b12db38"
+    },
+    {
+      "path": "assets/desert-milky-way.png",
+      "bytes": 2392787,
+      "sha256": "920b163f8835b33f0cfe0a5110ff1de59bb44e1e63c530401ef0da923854ddbf"
+    },
+    {
+      "path": "assets/future-neon-clean.png",
+      "bytes": 2729825,
+      "sha256": "b97e9481b5a1c2740d15b35d497d6e4bb809e930cb098fc596c73c7bd115ff60"
+    },
+    {
+      "path": "assets/modern-city.png",
+      "bytes": 2494616,
+      "sha256": "0761600a466d5fa889a192fb1a507fa4bdb4cf8eee6ef84d6c8c695c7e2f4610"
+    },
+    {
+      "path": "assets/nature-twilight-clean.png",
+      "bytes": 2521860,
+      "sha256": "41d433c5a80072c281c82c6966ca1f50b63f1666cbf5b5176689d666d60ef541"
+    },
+    {
+      "path": "assets/warm-header.svg",
+      "bytes": 381,
+      "sha256": "7385bab259a1d01473a84296cbe09c1a20cc402c0f67984184bd58928a2e88de"
+    },
+    {
+      "path": "assets/warm-illustration-clean.png",
+      "bytes": 2908961,
+      "sha256": "79061a85e5883168493dd6ec43178d2ee07c50ab7cc66107f901bda280c7b4a3"
+    }
+  ]
+}

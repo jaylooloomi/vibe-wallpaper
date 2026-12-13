@@ -65,7 +65,7 @@ test('real bridge over HTTP retains authentication, role isolation, CAS and rece
  const store=fs.mkdtempSync(path.join(os.tmpdir(),'atmos-http-contract-'));
  t.after(()=>fs.rmSync(store,{recursive:true,force:true}));
  const app=fileURLToPath(new URL('../',import.meta.url)),origin='http://127.0.0.1:12345';
- const bridge=createHostBridge({store,origin,staticRoot:path.join(app,'dist'),prototypeRoot:path.resolve(app,'../prototype-v8.1-frozen'),hostSessionId:'fixture-only'});
+ const bridge=createHostBridge({store,origin,staticRoot:path.join(app,'dist'),prototypeRoot:path.resolve(app,'../runtime/artwork'),hostSessionId:'fixture-only'});
  const send=await fixture(t,(...args)=>bridge.handle(...args));
  const headers={Host:'127.0.0.1:12345',Origin:origin,'Sec-Fetch-Site':'same-origin','Content-Type':'application/json','X-Atmos-Session':bridge.sessionToken};
  const command={schemaVersion:1,type:'settings.update',requestId:'http.fixture.1',expectedRevision:0,changes:{visual:{effect:'rain'}}};
