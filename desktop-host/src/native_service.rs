@@ -216,7 +216,24 @@ pub(crate) fn webview_fixture(args: &[OsString]) -> Result<(), String> {
                     .devtools(false)
                     .on_navigation(move |url| *url == expected);
                 if label == "manager" {
-                    view.initialization_script("window.__ATMOS_NATIVE_MANAGER__ = true;")
+                    view.on_document_title_changed(|_, title| {
+                        if title == "vibe-fixture-gallery-ready" {
+                            eprintln!("VIBE_GALLERY_RENDERED");
+                        }
+                    })
+                    .initialization_script(r#"
+                        window.__ATMOS_NATIVE_MANAGER__ = true;
+                        const checkGallery = setInterval(() => {
+                            const root = document.querySelector('main')?.shadowRoot;
+                            const art = root?.querySelector('#art');
+                            if (!art?.complete || !art.naturalWidth || !art.clientWidth ||
+                                !root.querySelector('h1')?.textContent.trim() ||
+                                !root.querySelector('nav button')?.clientWidth ||
+                                !root.querySelector('#apply')?.clientWidth) return;
+                            clearInterval(checkGallery);
+                            document.title = 'vibe-fixture-gallery-ready';
+                        }, 100);
+                    "#)
                         .build()?;
                 } else {
                     view.build()?;

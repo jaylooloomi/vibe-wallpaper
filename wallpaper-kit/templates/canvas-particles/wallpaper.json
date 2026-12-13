@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 2,
+  "id": "canvas-particles",
+  "name": "canvas-particles",
+  "entry": "index.html",
+  "type": "canvas-particles",
+  "version": "1.0.0",
+  "preview": "preview.png"
+}

@@ -1,12 +1,6 @@
 import * as T from 'three';
-import image from './night-store.png';
-
-async function midnight(){
-  const tex=await new T.TextureLoader().loadAsync(image);
+export function street(tex){
   tex.colorSpace=T.SRGBColorSpace;
-  const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
-  const canvas=renderer.domElement;
-  document.querySelector('#world').append(canvas);
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(48,16/9,.1,80);
   camera.position.y=1.65;
@@ -124,27 +118,5 @@ async function midnight(){
   }));
   rain.frustumCulled=false;
   scene.add(rain);
-  let ready=false;
-  function draw(now){
-    const scale=Math.min(1,1920/innerWidth);
-    const w=Math.round(innerWidth*scale),h=Math.round(innerHeight*scale);
-    if(canvas.width!==w||canvas.height!==h){
-      renderer.setSize(w,h,false);
-      camera.aspect=w/h;
-      camera.zoom=Math.max(1,camera.aspect/(16/9));
-      camera.updateProjectionMatrix();
-    }
-    time.value=now*.001;
-    renderer.render(scene,camera);
-    if(!ready){
-      const gl=renderer.getContext();
-      if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR||renderer.info.programs.some(p=>p.diagnostics?.runnable===false))throw Error('Street rendering failed');
-      ready=true;
-      parent.postMessage({rendered:window.sceneKey},'*');
-    }
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
+  return {scene,camera,time};
 }
-midnight().catch(()=>parent.postMessage({failed:window.sceneKey},'*'));
-

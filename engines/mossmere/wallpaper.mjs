@@ -1,0 +1,18 @@
+// Pinned Mossmere 4.5.0. Keep simulation and sound cues, drop hidden HUD and replay saves.
+export function wallpaperWorld(source){
+ const edits=[
+  // Normal wallpaper snapshots have no interactive HUD. Keep it for time lapses.
+  ['ja=new p9(Do,wn);','ja=$g?new p9(Do,wn):null;'],
+  ['ja.project(),!Ul','ja?.project(),!Ul'],
+  ['Do.frame(.01,0);','Do.frame(.01,0);if(Do.renderer.info.render.calls){window.shown=true;requestAnimationFrame(()=>parent.postMessage({rendered:window.sceneKey},"*"))}'],
+  ['ja.update(),ja.watch.tick(l),',''],
+  ['pm.tick(),ja.project();','pm.tick();'],
+  ['n+=l,(n>5&&wn.speed||d.length)&&(wn.save(),n=0)}wn.save(),','void 0}'],
+  ['document.hidden&&wn.save()}),window.addEventListener("pagehide",()=>wn.save()),','void 0}),']
+ ];
+ for(const [from,to] of edits){
+  if(source.split(from).length!==2)throw Error('Review Mossmere adapter: '+from);
+  source=source.replace(from,()=>to);
+ }
+ return source;
+}

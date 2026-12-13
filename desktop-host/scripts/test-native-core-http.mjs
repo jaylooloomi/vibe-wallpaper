@@ -358,13 +358,13 @@ test('hidden WebView2 runs the real manager and wallpaper renderers', async t =>
             assert.equal(child.exitCode, null, errors);
             health = await result(await f.call('/api/health'));
             if (health.rendererRecentlyAcknowledged &&
-                health.renderers.some(r => r.role === 'manager' && r.recent)) break;
+                errors.includes('VIBE_GALLERY_RENDERED')) break;
             await new Promise(resolve => setTimeout(resolve, 200));
         }
         assert.equal(health.rendererRecentlyAcknowledged, true, JSON.stringify(health));
-        assert.ok(health.renderers.some(r => r.role === 'manager' && r.recent));
+        assert.ok(errors.includes('VIBE_GALLERY_RENDERED'));
         assert.equal(health.nativeAllAttached, false);
-        t.diagnostic('Both WebView2 renderers acknowledged the candidate; desktop attachment was not exercised.');
+        t.diagnostic('WebView2 decoded Marketplace artwork and laid out controls, wallpaper renderer acknowledged the candidate; desktop attachment was not exercised.');
     } finally {
         child.stdin.end();
         const timeout = setTimeout(() => child.kill(), 5000);

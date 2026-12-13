@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 2,
+  "id": "basic-html",
+  "name": "basic-html",
+  "entry": "index.html",
+  "type": "basic-html",
+  "version": "1.0.0",
+  "preview": "preview.png"
+}

@@ -1,0 +1,22 @@
+pub const FILES: [(&str, &str); 5] = [
+    (
+        include_str!("../../../wallpaper-kit/templates/basic-html/index.html"),
+        include_str!("../../../wallpaper-kit/templates/basic-html/main.js"),
+    ),
+    (
+        include_str!("../../../wallpaper-kit/templates/css-animation/index.html"),
+        include_str!("../../../wallpaper-kit/templates/css-animation/main.js"),
+    ),
+    (
+        include_str!("../../../wallpaper-kit/templates/canvas-particles/index.html"),
+        include_str!("../../../wallpaper-kit/templates/canvas-particles/main.js"),
+    ),
+    (
+        include_str!("../../../wallpaper-kit/templates/threejs/index.html"),
+        include_str!("../../../wallpaper-kit/templates/threejs/main.js"),
+    ),
+    (
+        include_str!("../../../wallpaper-kit/templates/shader/index.html"),
+        include_str!("../../../wallpaper-kit/templates/shader/main.js"),
+    ),
+];

@@ -1,3 +1,21 @@
+  const previews=new Map();
+  const versions=new Map();
+  function addLocal(entry){
+    const id=entry.manifest?.id;
+    if(id){
+      const previous=versions.get(id);
+      if(previous&&String(previous.manifest.version).localeCompare(String(entry.manifest.version),'en',{numeric:true})>0)return;
+      versions.set(id,entry);
+      if(previous){
+        const index=items.findIndex(row=>row[0]===previous.key);
+        if(index>=0)items[index]=[entry.key,entry.name,'clear'];
+        previews.delete(previous.key);
+      }
+    }
+    if(typeof entry.preview==='string'&&entry.preview.startsWith('data:image/png;base64,'))previews.set(entry.key,entry.preview);
+    if(!items.some(row=>row[0]===entry.key))items.push([entry.key,entry.name,'clear']);
+    installed.add(entry.key);
+  }
   const installed=new Set();
   const needsInstall=()=>items[current][3]==='pack'&&!installed.has(items[current][0]);
   function refreshAction(){
@@ -9,16 +27,8 @@
   const recent=JSON.parse(localStorage.getItem('recent')||'[]');
   let series='全部', current=0, playing=false, list=[],filter='全部';
   const tabs=['全部','3D 場景','氛圍風景'];
-  const themes={
-    冒險:'whalesong moss-cloudwake moss-pack04 skycastle campfire canyon sakura',
-    生活:'moss-panorama moss-dawn moss-pack01 moss-pack03 moss-garden moss-winter pool street snowlodge valley lantern orbital sakura',
-    奇幻:'whalesong moss-orrery moss-ivorybell moss-petals moss-firelight moss-miststair lotus skycastle tide',
-    自然:'moss-lilies moss-pack08 moss-winter moss-garden tide bamboo coast alpine forestlake warmlake cloudsea canyon valley lotus aurora',
-    城市:'city future street moss-pack03 moss-panorama moss-pack04 lantern',
-    星空:'desert orbital campfire aurora moss-pack02 moss-pack07 moss-orrery'
-  };
-  const categories=Object.keys(themes);
-  const tags=new Map(categories.map(name=>[name,new Set(themes[name].split(' '))]));
+  const categories=['冒險','生活','奇幻','自然','城市','星空'];
+  const tags=new Map(categories.map(name=>[name,new Set(items.filter(row=>row[4]?.includes(name)).map(row=>row[0]))]));
   let hiddenKeys=new Set(['moss-petals','moss-garden','moss-orrery','moss-lilies','moss-ivorybell','moss-miststair']);
   const allIndices=()=>items.map((_,i)=>i);
   const visible=i=>!hiddenKeys.has(items[i][0]);
@@ -61,10 +71,10 @@
     const b=button('',()=>{drawer.hidden=true;select(i)});
     b.title=title;b.setAttribute('aria-label',title);
     b.setAttribute('aria-pressed',i===current);
-    if(!key.startsWith('local-')){
+    if(previews.has(key)){const img=new Image();img.alt=title;img.src=previews.get(key);b.append(img)}else if(!key.startsWith('local-')){
       const image=new Image();image.alt=title;image.loading='lazy';image.decoding='async';image.src='assets/'+key+(scenery.includes(key)?(["forestlake", "city", "future", "coast", "alpine", "desert", "warmlake"].includes(key)?'.png':'-small.webp'):'.webp');b.append(image);
     }
-    if(details||key.startsWith('local-'))b.append(document.createTextNode(title));
+    if(details||(key.startsWith('local-')&&!previews.has(key)))b.append(document.createTextNode(title));
     if(details&&items[i][3]==='pack'&&!installed.has(key)){
       const badge=document.createElement('small');
       badge.textContent=t('安裝');
@@ -184,7 +194,7 @@
     msg.textContent='';
     stopPreview();
     play.hidden=group(key)!=='3D 場景';
-    if(!play.hidden&&!document.hidden&&!/^moss-pack(03|07|08)$/.test(key)){window.prepareMossmere()}
+    if(!play.hidden&&!document.hidden)window.prepareMossmere(key,root);
     window.localWallpaper(key,root,headers).catch(e=>msg.textContent=e.message);
     Array.from(q('nav').children).forEach((b,j)=>{
       b.setAttribute('aria-pressed',list[j]===i);
@@ -203,7 +213,8 @@
       try{
         const payload=await window.readWallpaper([...input.files]);
         const entry=await request('/api/marketplace/import',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify(payload)});
-        if(!items.some(row=>row[0]===entry.key))items.push([entry.key,entry.name,'clear']);
+        addLocal({...entry,manifest:payload.manifest,preview:payload.preview});
+        if(!items.some(row=>row[0]===entry.key))throw Error('A newer version is installed');
         drawer.hidden=true;strip('全部');select(items.findIndex(row=>row[0]===entry.key));
       }catch(e){q('#hint').textContent=e.message}finally{input.value=''}
     };

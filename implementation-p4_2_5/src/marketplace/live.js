@@ -1,13 +1,7 @@
 import * as T from 'three';
-import sky from 'skyTexture';
-async function landscape(){
-const lunar=window.sceneKey==='pack07';
+export function landscape(bg,lunar){
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(52,16/9,.05,500);
-const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'low-power'});
-const canvas=renderer.domElement;
-document.querySelector('#world').append(canvas);
 const clock={value:0};
-const bg=await new T.TextureLoader().loadAsync(sky);
 const uniforms={t:clock,art:{value:bg}};
 const noise=`
 float hash(vec2 p){vec3 v=fract(p.xyx*vec3(.1031,.103,.0973));v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
@@ -132,22 +126,5 @@ if(lunar){
  gl_FragColor=vec4(c,1.);
  }`,{side:T.DoubleSide});
 }
-function draw(ms){
- const w=Math.min(1920,innerWidth),h=Math.round(innerHeight*w/innerWidth);
- if(canvas.width!==w||canvas.height!==h){
- renderer.setSize(w,h,false);
- cam.aspect=w/h;cam.zoom=Math.max(1,cam.aspect/(16/9));cam.updateProjectionMatrix();
- }
- clock.value=ms*.001;
- renderer.render(scene,cam);
- if(!ready){
- const gl=renderer.getContext();
- if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR||renderer.info.programs.some(p=>p.diagnostics?.runnable===false))throw Error('WebGL failed');
- ready=true;parent.postMessage({rendered:window.sceneKey},'*');
- }
- requestAnimationFrame(draw);
+return {scene,camera:cam,time:clock};
 }
-let ready=false;
-requestAnimationFrame(draw);
-}
-landscape().catch(()=>parent.postMessage({failed:window.sceneKey},'*'));

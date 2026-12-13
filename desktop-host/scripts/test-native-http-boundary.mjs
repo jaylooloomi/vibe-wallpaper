@@ -57,5 +57,12 @@ test('native static boundary serves current prepared manager assets exactly, wit
    assert.ok(doc.headers['content-security-policy'].includes("frame-src 'self';"));
    assert.ok(!doc.headers['content-security-policy'].includes('youtube'));
  }
- for(const name of['gallery.js','bridge-client.js','night-store.js','hifi.css','settings-tabs.js','widgets.js','timer-clock.js','providers-client.js'])assert.deepEqual((await request('GET','/'+name,null,{},candidate.origin)).body,fs.readFileSync(path.join(dist,name)))}finally{candidate.child.stdin.end()}});
+ const fingerprints=fs.readdirSync(dist).filter(n=>/^vibe-[a-f0-9]{64}\.(js|webp)$/.test(n));
+ assert.equal(fingerprints.length,7);
+ for(const name of fingerprints){
+   const res=await request('GET','/'+name,null,{},candidate.origin);
+   assert.equal(res.headers['cache-control'],'private, max-age=31536000, immutable');
+   assert.deepEqual(res.body,fs.readFileSync(path.join(dist,name)));
+ }
+ for(const name of['gallery.js','bridge-client.js','hifi.css','settings-tabs.js','widgets.js','timer-clock.js','providers-client.js'])assert.deepEqual((await request('GET','/'+name,null,{},candidate.origin)).body,fs.readFileSync(path.join(dist,name)))}finally{candidate.child.stdin.end()}});
 test('a paused response consumer leaves the service responsive and closes cleanly',async()=>{const pressureRoot=path.join(base,'pressure-assets');fs.mkdirSync(pressureRoot);fs.writeFileSync(path.join(pressureRoot,'index.html'),html);const bytes=16*1048576;fs.writeFileSync(path.join(pressureRoot,'pressure.png'),Buffer.alloc(bytes,7));const candidate=await start(pressureRoot),u=new URL(candidate.origin);try{const socket=net.connect({host:'127.0.0.1',port:Number(u.port)});await new Promise((resolve,reject)=>{socket.once('error',reject);socket.once('connect',()=>{socket.write(`GET /pressure.png HTTP/1.1\r\nHost: ${u.host}\r\n\r\n`,resolve);socket.pause()})});await new Promise(r=>setTimeout(r,900));assert.equal((await request('GET','/manager',null,navigation,candidate.origin)).status,200);let received=0;await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{socket.destroy();reject(Error('Write deadline did not close connection'))},2000);socket.on('data',b=>received+=b.length);socket.on('error',e=>{if(e.code!=='ECONNRESET')reject(e)});socket.on('close',()=>{clearTimeout(timeout);resolve()});socket.resume()});assert.ok(received>0&&received<bytes+4096,'Response outside bounded payload/header size');assert.equal((await request('GET','/manager',null,navigation,candidate.origin)).status,200)}finally{candidate.child.stdin.end()}});

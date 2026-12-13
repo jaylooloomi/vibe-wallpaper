@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 2,
+  "id": "shader",
+  "name": "shader",
+  "entry": "index.html",
+  "type": "shader",
+  "version": "1.0.0",
+  "preview": "preview.png"
+}

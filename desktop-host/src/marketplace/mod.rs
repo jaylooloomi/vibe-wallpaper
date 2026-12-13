@@ -69,7 +69,7 @@ pub fn handle(store: &Path, route: &str, body: &[u8]) -> Result<Value, String> {
         for entry in fs::read_dir(&root).map_err(|_| "PACKAGE_STORE")?.flatten() {
             let key = entry.file_name().to_string_lossy().into_owned();
             if let Some(v) = read(&root, &key) {
-                items.push(json!({"key":key,"name":v["name"]}));
+                items.push(json!({"key":key,"name":v["name"],"manifest":v["manifest"],"preview":v["preview"]}));
             }
         }
         let packs: Vec<_> = PACKS.iter().filter(|k|installed(&root,k)).collect();
@@ -99,7 +99,17 @@ pub fn handle(store: &Path, route: &str, body: &[u8]) -> Result<Value, String> {
         .as_str()
         .filter(|s| !s.trim().is_empty())
         .ok_or("INVALID_HTML")?;
-    let bytes = serde_json::to_vec(&json!({"name":name,"html":html})).unwrap();
+    let package = if data["manifest"]["schemaVersion"]==2 {
+        let id=data["manifest"]["id"].as_str().unwrap_or("");
+        let version=data["manifest"]["version"].as_str().unwrap_or("");
+        if version.split('.').count()!=3 || version.split('.').any(|n| n.is_empty()|| !n.bytes().all(|c|c.is_ascii_digit()))
+          || !matches!(data["manifest"]["type"].as_str(),Some("basic-html"|"css-animation"|"canvas-particles"|"threejs"|"shader"))
+          || id.is_empty() || id.len()>64 || !id.bytes().all(|b|b.is_ascii_lowercase()||b.is_ascii_digit()||b==b'-')
+          || data["manifest"]["entry"]!="index.html" || !data["js"].is_string() {return Err("INVALID_MANIFEST".into())}
+        json!({"name":name,"html":html,"js":data["js"],"preview":data["preview"],"manifest":data["manifest"]})
+    }else{json!({"name":name,"html":html})};
+    let bytes=serde_json::to_vec(&package).map_err(|_|"INVALID_PACKAGE")?;
+    if bytes.len()>2*1048576{return Err("INVALID_PACKAGE".into())}
     let key = format!("local-{}", hash_bytes(&bytes));
     if read(&root, &key).is_none() {
         let staging = root.join(format!(".{}-{}.tmp",key,std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_nanos()));

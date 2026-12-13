@@ -448,6 +448,13 @@ impl Security {
         };
         let asset = assets.files.get(route).ok_or(fail(404, "NOT_FOUND"))?;
         let mut out = Response::bytes(200, &asset.mime, asset.bytes.clone());
+        if let Some(file) = route.strip_prefix("/vibe-") {
+            if let Some((digest, "js" | "webp")) = file.split_once('.') {
+                if digest.len()==64 && digest.bytes().all(|b| b.is_ascii_hexdigit()) {
+                    out.headers.insert("Cache-Control".into(),"private, max-age=31536000, immutable".into());
+                }
+            }
+        }
         if asset.mime.starts_with("text/html") {
             if !page {
                 return Err(fail(404, "NOT_FOUND"));
@@ -486,7 +493,7 @@ impl Security {
             } else {
                 "https://www.youtube-nocookie.com/embed/"
             };
-            out.headers.insert("Content-Security-Policy".into(),format!("default-src 'self'; script-src 'self' 'nonce-{nonce}'{youtube}; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-src {frame}; frame-ancestors 'self'"));
+            out.headers.insert("Content-Security-Policy".into(),format!("default-src 'self'; script-src 'self' 'nonce-{nonce}'{youtube}; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-src {frame}; frame-ancestors 'self'"));
         }
         Ok(out)
     }

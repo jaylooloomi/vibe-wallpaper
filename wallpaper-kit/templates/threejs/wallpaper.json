@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 2,
+  "id": "threejs",
+  "name": "threejs",
+  "entry": "index.html",
+  "type": "threejs",
+  "version": "1.0.0",
+  "preview": "preview.png"
+}

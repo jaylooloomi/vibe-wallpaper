@@ -107,9 +107,9 @@ function galleryStart(items) {
   <div><output></output><div class="caption"><h1></h1><button hidden id="play">▷ 播放 3D</button></div><div id="tabs"></div><footer><button id="menu" aria-label="桌布總覽">⠿</button><div id="rail"><nav></nav><button hidden id="backPage" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button hidden id="nextPage" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><button id="apply"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M12 18v3m-5 0h10"/></svg><span id="applyLabel">套用</span></button></footer></div></section>
   <div id="drawer" hidden><header><span id="drawerTitle">桌布庫</span><button id="close" aria-label="關閉">×</button></header>
   <div id="drawerBody"><input id="search" type="search" placeholder="搜尋桌布" aria-label="搜尋桌布"><div id="filters"></div>
-  <div id="imports"><button id="pick-file">匯入 HTML</button><button id="pick-folder">匯入資料夾</button></div>
-  <input hidden id="file" type="file" accept=".html,.htm"><input hidden id="folder" type="file" webkitdirectory multiple>
-  <p id="hint">支援 HTML、CSS 動畫與圖片，暫不支援自訂 JavaScript。</p><div id="visibilityError" role="status"></div><div id="results"></div></div></div>`;
+  <div id="imports"><button id="pick-file">匯入檔案</button><button id="pick-folder">匯入資料夾</button></div>
+  <input hidden id="file" type="file" accept=".html,.htm,.vibe"><input hidden id="folder" type="file" webkitdirectory multiple>
+  <p id="hint">支援 HTML、.vibe 和 SDK 資料夾。僅匯入可信任的作品。</p><div id="visibilityError" role="status"></div><div id="results"></div></div></div>`;
   if(window.__ATMOS_NATIVE_MANAGER__){
     const bar=document.createElement('div');
     bar.id='caption';
@@ -193,13 +193,13 @@ function galleryStart(items) {
   Promise.all([request('/api/snapshot'),request('/api/marketplace').catch(()=>({items:[]}))]).then(([data,catalog])=>{
     for(const key of catalog.installed||[])installed.add(key);
     refreshAction();
-    for(const entry of catalog.items)items.push([entry.key,entry.name,'clear']);
+    for(const entry of catalog.items)addLocal(entry);
     if(Array.isArray(catalog.hidden))hiddenKeys=new Set(catalog.hidden);
     rebuildGallery();
     if(snapshot || apply.disabled)return;
     snapshot=data;
   }).catch(()=>{msg.textContent=t('無法讀取設定，套用時將重試')});
-  const canvas=q('canvas'),ctx=canvas.getContext('2d');
+  const canvas=q('canvas:not([data-vibe])'),ctx=canvas.getContext('2d');
   const particles=Array.from({length:110},()=>[Math.random(),Math.random(),Math.random()+.4]);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   function draw(){

@@ -1,6 +1,21 @@
-# vibe-wallpaper
+<h1 align="center">Vibe Wallpaper</h1>
 
-Windows 動態桌布工具，支援在 Marketplace 預覽及套用本機 3D 場景與氛圍風景。沿用 Atmos 的本機設定及啟動識別碼。
+<p align="center"><b>說出你想住進的世界，讓 Agent 把它放到桌面上。</b><br>
+用 HTML、CSS 或 Three.js 創作一張會動的 Windows 桌布，在 Marketplace 預覽，喜歡再套用。</p>
+
+## 交給 Agent 的第一張桌布
+
+複製下面這段，把第一行換成你想看的風景。需要本分支的 SDK、Rust CLI 和新版測試宿主。
+
+> 幫我做一張 1920 × 1080 的雨夜街角桌布。街燈映在積水上，細雨往左下落，左側留給桌面圖示。<br>
+> 先讀 wallpaper-kit/AGENTS.md。用 vibe create rainy-corner --template threejs 建立獨立專案，沿用 Vibe SDK 的幀率和暫停事件。素材全部離線，不用品牌或外部服務。<br>
+> 執行 validate、screenshot，檢查首幀、動態、裁切與省電恢復，有問題修好再驗。用 pack 產生 .vibe，交付可編輯原始檔和預覽圖。只安裝到我指定的測試資料夾，等我確認後才套用。
+
+[創作指南與 CLI](wallpaper-kit/README.md) · [Agent 技能](.agents/skills/vibe-wallpaper/SKILL.md) · [五個範本](wallpaper-kit/templates) · [桌布目錄](wallpapers/catalog.json) · [架構與驗收](docs/vibe-platform.md)
+
+**創作者只需要交付作品。** App 處理桌布選擇、顯示與還原。作品以本機快照保存，更新時保留舊內容。使用者可以隱藏不想看的桌布。內建 3D 場景共用程式碼，每張保有自己的名稱、預覽與設定識別碼。
+
+**執行環境**　Windows 宿主與創作者 CLI 使用 Rust，桌布由 WebView2 繪製。開發主程式時仍使用 Node.js 和 esbuild。SDK v2 目前在開發分支，舊版安裝檔只支援原本的格式。請只匯入可信任的作品。
 
 ## Marketplace 桌布來源與授權
 

@@ -1,3 +1,4 @@
+import {wallpaperWorld} from '../../engines/mossmere/wallpaper.mjs';
 import {createHash as coverHash} from 'node:crypto';
 import {buildSync} from 'esbuild';
 import {weatherSlugs} from '../src/weather-model.mjs';
@@ -183,53 +184,35 @@ mediaSource=mediaSource.slice(0,mediaStart)+"return '<p>YouTube 音樂</p><small
 mediaSource=mediaSource.replace("['todo','timer'].includes(id)?'本機':'示範／未連線'","id==='media'?'YouTube':['todo','timer'].includes(id)?'本機':'示範／未連線'");
 fs.writeFileSync(mediaFile,mediaSource);
 fs.copyFileSync(path.join(root,'../desktop-host/icons/atmos.png'),path.join(dist,'assets/vibe-icon.png'));
-const marketSource=name=>fs.readFileSync(path.join(root,'src/marketplace',name),'utf8');
-buildSync({entryPoints:[path.join(root,'src/marketplace/night.js')],bundle:true,format:'iife',minify:true,legalComments:'inline',loader:{'.png':'dataurl'},outfile:path.join(dist,'night-store.js')});
-fs.copyFileSync(path.join(root,'node_modules/three/LICENSE'),path.join(dist,'licenses/three-night.txt'));
-for(const name of ['moon','sunset']){
-  buildSync({entryPoints:[path.join(root,'src/marketplace/live.js')],alias:{skyTexture:path.join(root,'src/marketplace',name+'.png')},bundle:true,format:'iife',minify:true,legalComments:'inline',loader:{'.png':'dataurl'},outfile:path.join(dist,name+'.js')});
+const marketSource=name=>fs.readFileSync(path.join(root,name==='local.js'?'../runtime/sandbox':'../apps/marketplace',name),'utf8');
+const cacheAsset=(bytes,ext)=>{
+ const name='vibe-'+coverHash('sha256').update(bytes).digest('hex')+'.'+ext;
+ fs.writeFileSync(path.join(dist,name),bytes);
+ return '/'+name;
+};
+const buildEngine=entry=>buildSync({entryPoints:[path.join(root,entry)],bundle:true,format:'iife',minify:true,legalComments:'inline',write:false,nodePaths:[path.join(root,'node_modules')]}).outputFiles[0].contents;
+const textures=Object.fromEntries(['night-store','moon','sunset'].map(name=>[name,cacheAsset(fs.readFileSync(path.join(root,'src/marketplace',name+'.webp')),'webp')]));
+const engine=cacheAsset(buildEngine('../engines/three/index.js'),'js');
+const worker=cacheAsset(fs.readFileSync(path.join(root,'../runtime/cache/decode.js')),'js');
+const world=cacheAsset(wallpaperWorld(fs.readFileSync(path.join(root,'src/mossmere/world.js'),'utf8')),'js');
+const resources={textures,engine,world,worker};
+const threeSDK=cacheAsset(fs.readFileSync(path.join(root,'../packages/wallpaper-sdk/three.min.js')),'js');
+const used=new Set([engine,world,worker,threeSDK,...Object.values(textures)]);
+for(const name of fs.readdirSync(dist)){
+ if((/^vibe-[a-f0-9]{64}\.(js|webp)$/.test(name)&&!used.has('/'+name))||['night-store.js','moon.js','sunset.js','moss-world.js'].includes(name))fs.unlinkSync(path.join(dist,name));
 }
-const player=fs.readFileSync(path.join(root,'src/mossmere/player.js'),'utf8')+marketSource('local.js');
-fs.copyFileSync(path.join(root,'src/mossmere/world.js'),path.join(dist,'moss-world.js'));
+fs.copyFileSync(path.join(root,'node_modules/three/LICENSE'),path.join(dist,'licenses/three-night.txt'));
+const sdk=fs.readFileSync(path.join(root,'../packages/wallpaper-sdk/vibe.js'),'utf8');
+const player=';(()=>{const resources='+JSON.stringify(resources)+';'+fs.readFileSync(path.join(root,'../runtime/renderer/resident.js'),'utf8')+fs.readFileSync(path.join(root,'../runtime/preview/player.js'),'utf8')+'})();'+marketSource('local.js').replace("'__VIBE_SDK__'",()=>JSON.stringify(sdk)).replace("'__VIBE_THREE__'",()=>JSON.stringify(threeSDK));
 fs.copyFileSync(path.join(root,'src/mossmere/LICENSE'),path.join(dist,'licenses/Mossmere.txt'));
 for(const name of ['three','lucide'])fs.copyFileSync(path.join(root,'src/mossmere/LICENSE-'+name),path.join(dist,'licenses/Mossmere-'+name+'.txt'));
 const bridgePathMoss=path.join(dist,'bridge-client.js');
 fs.writeFileSync(bridgePathMoss,player+fs.readFileSync(bridgePathMoss,'utf8'));
 const moments=JSON.parse(fs.readFileSync(path.join(root,'src/mossmere/moments.json'),'utf8'));
-const packs=new Map([["moss-pack01", "橋下河燈"], ["moss-pack02", "極光雪鎮"], ["moss-pack03", "雨夜便利店"], ["moss-pack04", "帆船進港"], ["moss-pack07", "月夜雲海"], ["moss-pack08", "海面反光"]]);
-const featured=["moss-panorama", "whalesong", "moss-pack02", "moss-orrery", "moss-cloudwake", "moss-ivorybell", "moss-pack01", "moss-pack04", "moss-petals", "moss-garden", "moss-firelight", "moss-winter", "moss-miststair", "moss-lilies", "moss-dawn", "moss-pack07", "moss-pack08", "moss-pack03"];
-const gallery = [
-  ...featured.map(key=>{
-    if(packs.has(key))return [key,packs.get(key),'clear','pack'];
-    const scene=moments.find(m=>m.key===key);
-    const title=({whalesong:'拉拉與飛行城','moss-panorama':'晨昏小鎮全景'})[key]||scene.title;
-    return [key,title,'clear',scene.category];
-  }),
-  ...[
-    ["lotus", "幻光蓮池", "firefly"],
-    ["sakura", "櫻花列車", "sakura"],
-    ["orbital", "星環臥室", "galaxy"],
-    ["skycastle", "雲端王城", "firefly"],
-    ["tide", "藍光潮汐", "galaxy"],
-    ["aurora", "極光山湖", "snow"],
-    ["lantern", "水鄉天燈", "firefly"],
-    ["snowlodge", "雪夜木屋", "snow"],
-    ["street", "雨夜街角", "rain"],
-    ["pool", "夕照泳池", "firefly"],
-    ["valley", "溪谷小鎮", "sakura"],
-    ["campfire", "星野營火", "firefly"],
-    ["bamboo", "竹林幽徑", "firefly"],
-    ["cloudsea", "晴空風車", "firefly"],
-    ["canyon", "落日峽谷", "firefly"],
-    ["future", "霓虹未來城", "rain"],
-    ["desert", "沙漠銀河", "meteor"],
-    ["alpine", "雪山晨曦", "snow"],
-    ["forestlake", "暮色森林", "firefly"],
-    ["coast", "蔚藍海灣", "galaxy"],
-    ["city", "城市夜景", "galaxy"],
-    ["warmlake", "湖畔夕照", "firefly"]
-  ].map(row=>[...row,'scenery'])
-];
+const catalog=JSON.parse(fs.readFileSync(path.join(root,'../wallpapers/catalog.json'),'utf8'));
+const gallery=catalog.map(({id,name,effect,category,tags})=>[id,name,effect,category,tags]);
+const packs=gallery.filter(row=>row[3]==='pack');
+if(new Set(gallery.map(row=>row[0])).size!==gallery.length)throw Error('Duplicate wallpaper id');
 // Keep existing desktop configurations and exports readable for retired scenes.
 const momentIds=new Set(moments.map(m=>m.key));
 const legacyArt={"forestlake": "nature-twilight-clean.png", "city": "modern-city.png", "future": "future-neon-clean.png", "coast": "coastal-bay.png", "alpine": "alpine-dawn.png", "desert": "desert-milky-way.png", "warmlake": "warm-illustration-clean.png"};
@@ -255,5 +238,5 @@ for(const [key] of gallery){
   }
 }
 
-fs.copyFileSync(path.join(root,'src/marketplace.html'),path.join(dist,'marketplace.html'));
-fs.writeFileSync(path.join(dist,'gallery.js'),fs.readFileSync(path.join(dist,'particle-client.js'),'utf8')+'\n'+player+marketSource('import.js')+'('+fs.readFileSync(path.join(root,'src/gallery.js'),'utf8').replace('/* LIBRARY */',()=>marketSource('library.js').replace('/* LOCALE */',()=>marketSource('locale.js'))).replace('/* GALLERY_CSS */',()=>marketSource('gallery.css'))+')('+JSON.stringify(gallery)+');');
+fs.copyFileSync(path.join(root,'../apps/marketplace/index.html'),path.join(dist,'marketplace.html'));
+fs.writeFileSync(path.join(dist,'gallery.js'),fs.readFileSync(path.join(dist,'particle-client.js'),'utf8')+'\n'+player+marketSource('import.js')+'('+fs.readFileSync(path.join(root,'../apps/marketplace/gallery.js'),'utf8').replace('/* LIBRARY */',()=>marketSource('library.js').replace('/* LOCALE */',()=>marketSource('locale.js'))).replace('/* GALLERY_CSS */',()=>marketSource('gallery.css'))+')('+JSON.stringify(gallery)+');');

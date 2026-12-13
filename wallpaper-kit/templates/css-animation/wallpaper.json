@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 2,
+  "id": "css-animation",
+  "name": "css-animation",
+  "entry": "index.html",
+  "type": "css-animation",
+  "version": "1.0.0",
+  "preview": "preview.png"
+}
