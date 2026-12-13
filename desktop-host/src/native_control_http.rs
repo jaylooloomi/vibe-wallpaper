@@ -205,7 +205,7 @@ impl Control {
         displays: &[Display],
     ) -> Option<Response> {
         let limit = match req.target.as_str() {
-            "/api/host/startup" | "/api/host/audio/test" => 1024,
+            "/api/host/scene-sound" | "/api/host/startup" | "/api/host/audio/test" => 1024,
             "/api/host/layout" => 4096,
             "/api/host/displays"
             | "/api/host/audio"
@@ -261,6 +261,20 @@ impl Control {
     ) -> Result<Value, String> {
         let root = &store.root;
         match route {
+            "/api/host/scene-sound" => {
+                const FILE: &str = "scene-sound.json";
+                let path = store.path(FILE)?;
+                if let Some(v) = body {
+                    #[derive(Deserialize)]
+                    #[serde(deny_unknown_fields)]
+                    struct Sound { enabled: bool }
+                    let sound: Sound = input(v, "SCENE_SOUND_INVALID")?;
+                    host_settings::atomic(root, FILE, &json!({"enabled":sound.enabled}))?;
+                }
+                let enabled = policy_store::read_optional(&path, 256)?
+                    .and_then(|v|v["enabled"].as_bool()).unwrap_or(false);
+                Ok(json!({"enabled":enabled}))
+            }
             "/api/host/displays" => {
                 store.path("host-settings.json")?;
                 let settings = match body {
@@ -529,6 +543,7 @@ fn policy(settings: impl serde::Serialize, result: Option<Value>) -> Value {
 
 fn control_error(route: &str, read: bool, code: &str) -> Response {
     let (invalid, failed, conflicts): (&str, &str, &[&str]) = match route {
+        "/api/host/scene-sound" => ("SCENE_SOUND_INVALID", "SCENE_SOUND_FAILED", &[]),
         "/api/host/displays" => (
             "HOST_SETTINGS_INVALID",
             "HOST_OPERATION_FAILED",

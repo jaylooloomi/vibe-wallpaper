@@ -15,6 +15,28 @@ use std::{
     sync::Mutex,
 };
 
+pub(crate) const MOMENTS: &[(&str, &str, &[u8])] = include!("moment_art.rs");
+pub(crate) const GALLERY: [(&str, &[u8]); 17] = [
+    ("orbital.png", include_bytes!("../../implementation-p4_2_5/src/gallery/orbital.png")),
+    ("sakura.png", include_bytes!("../../implementation-p4_2_5/src/gallery/sakura.png")),
+    ("lotus.png", include_bytes!("../../implementation-p4_2_5/src/gallery/lotus.png")),
+    ("canyon.png", include_bytes!("../../implementation-p4_2_5/src/gallery/canyon.png")),
+    ("campfire.png", include_bytes!("../../implementation-p4_2_5/src/gallery/campfire.png")),
+    ("cloudsea.png", include_bytes!("../../implementation-p4_2_5/src/gallery/cloudsea.png")),
+    ("lantern.png", include_bytes!("../../implementation-p4_2_5/src/gallery/lantern.png")),
+    ("snowlodge.png", include_bytes!("../../implementation-p4_2_5/src/gallery/snowlodge.png")),
+    ("tide.png", include_bytes!("../../implementation-p4_2_5/src/gallery/tide.png")),
+    ("skycastle.png", include_bytes!("../../implementation-p4_2_5/src/gallery/skycastle.png")),
+    ("bamboo.png", include_bytes!("../../implementation-p4_2_5/src/gallery/bamboo.png")),
+
+    ("whalesong.png", include_bytes!("../../implementation-p4_2_5/src/gallery/whalesong.png")),
+    ("twilight.png", include_bytes!("../../implementation-p4_2_5/src/gallery/twilight.png")),
+
+    ("pool.png", include_bytes!("../../implementation-p4_2_5/src/gallery/pool.png")),
+    ("street.png", include_bytes!("../../implementation-p4_2_5/src/gallery/street.png")),
+    ("valley.png", include_bytes!("../../implementation-p4_2_5/src/gallery/valley.png")),
+    ("aurora.png", include_bytes!("../../implementation-p4_2_5/src/gallery/aurora.png")),
+];
 const ARTWORK: [&str; 7] = [
     "nature-twilight-clean.png",
     "warm-illustration-clean.png",
@@ -213,6 +235,13 @@ impl Bridge {
                 return Err("BASELINE_CHANGED".into());
             }
             artwork.insert(name, (hash, bytes));
+        }
+        for &(key, name, bytes) in MOMENTS {
+            debug_assert!(key.starts_with("moss-"));
+            artwork.insert(name, (hash_bytes(bytes), bytes.to_vec()));
+        }
+        for (name, bytes) in GALLERY {
+            artwork.insert(name, (hash_bytes(bytes), bytes.to_vec()));
         }
         let owner = Core::open(root)?;
         if let Err(error) = owner.init() {
@@ -454,6 +483,11 @@ impl Bridge {
             "schemaVersion":1,"projection":projection,"projectionId":projection_id,"runtimePolicy":runtime_policy,
             "artworkIsFallback":fallback,"artwork":{"sha256":asset,"url":format!("/api/artwork/{asset}"),"mimeType":"image/png"},
             "source":"local-bridge","hostVisibility":"unknown","controlMode":if role==Role::Manager{"local-controls"}else{"wallpaper-readonly"},
+            "sceneSound":role != Role::Manager &&
+                view.target.map_or(true, |id| context.layout.layout.mode=="single" ||
+                    context.layout.layout.targets.first().is_some_and(|first|first==id)) &&
+                bounded_record(&self.owner.store,"scene-sound.json",256)
+                    .is_some_and(|v|v["enabled"]==true),
             "monitor":monitor
         }).to_string().as_bytes())?;
         for field in ["revision", "desiredHash", "desired"] {
@@ -521,6 +555,10 @@ impl Bridge {
             return self.calendar_request(security, &req, action);
         }
         let policy = match req.target.as_str() {
+            "/api/marketplace/install" | "/api/marketplace/visibility" => ApiPolicy::manager_json(512),
+            "/api/marketplace/import" => ApiPolicy::manager_json(2*1048576),
+            "/api/marketplace" => ApiPolicy{manager_only:true,..ApiPolicy::read()},
+            p if p.starts_with("/api/marketplace/package/") => ApiPolicy::read(),
             "/api/presets" | "/api/schedule" if req.method == "GET" => ApiPolicy {
                 manager_only: true,
                 ..ApiPolicy::read()
@@ -563,6 +601,12 @@ impl Bridge {
         };
         if view.target.is_some() && req.header("x-atmos-scope") != Some(view.scope) {
             return reply_error(401, "SCOPE_CHANGED");
+        }
+        if req.target.starts_with("/api/marketplace"){
+            return match crate::marketplace::handle(&self.owner.store.root,&req.target,&req.body){
+                Ok(v)=>Response::json(200,v),
+                Err(code)=>reply_error(400,&code),
+            };
         }
         if req.target == "/api/providers/system" {
             return self.control.system();
@@ -1044,11 +1088,32 @@ impl Bridge {
 pub(crate) fn artwork_name(desired: &js_json::Value) -> &'static str {
     match desired["visual"]["background"].as_str() {
         Some("forest") if desired["visual"]["theme"].as_str() == Some("warm") => ARTWORK[1],
+        Some("forestlake") => ARTWORK[0],
+        Some("warmlake") => ARTWORK[1],
         Some("city") => ARTWORK[2],
         Some("future") => ARTWORK[3],
         Some("coast") => ARTWORK[4],
         Some("alpine") => ARTWORK[5],
         Some("desert") => ARTWORK[6],
+        Some(key) if key.starts_with("moss-") => MOMENTS.iter().find(|m| m.0==key).map(|m|m.1).unwrap_or(ARTWORK[0]),
+        Some("whalesong") => "whalesong.png",
+        Some("twilight") => "twilight.png",
+        Some("pool") => "pool.png",
+        Some("street") => "street.png",
+        Some("valley") => "valley.png",
+        Some("orbital") => "orbital.png",
+        Some("sakura") => "sakura.png",
+        Some("lotus") => "lotus.png",
+        Some("canyon") => "canyon.png",
+        Some("campfire") => "campfire.png",
+        Some("cloudsea") => "cloudsea.png",
+        Some("lantern") => "lantern.png",
+        Some("snowlodge") => "snowlodge.png",
+        Some("tide") => "tide.png",
+        Some("skycastle") => "skycastle.png",
+        Some("bamboo") => "bamboo.png",
+        Some("aurora") => "aurora.png",
+
         _ => ARTWORK[0],
     }
 }

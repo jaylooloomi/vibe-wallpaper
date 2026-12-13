@@ -5,6 +5,6 @@ export function upgradeStormRenderer(app){
  if(!app.includes("function draw(t){"))throw Error("Weather clock hook missing");
  const particleHook="const f=state.effect;";
  if(!app.includes(particleHook))throw Error('Particle drawing hook missing');
- app=app.replace(particleHook,particleHook+"if(['meteor','firefly','sakura','fireworks','galaxy'].includes(f)){window.AtmosParticles?.draw(ctx,{width:w,height:h,effect:f,intensity:state.intensity,paused:state.paused,reducedMotion:state.reduced,elapsedMs:Date.now()-(window.AtmosAnimationEpoch||0)});return}");
+ app=app.replace(particleHook,particleHook+"if(['meteor','firefly','sakura','fireworks','galaxy'].includes(f)||(f==='rain'&&state.background==='future')){window.AtmosParticles?.draw(ctx,{background:state.background,width:w,height:h,effect:f,intensity:state.intensity,paused:state.paused,reducedMotion:state.reduced,elapsedMs:state.background==='city'?Date.now():Date.now()-(window.AtmosAnimationEpoch||0)});return}");
  return app.replace("function draw(t){","function draw(t){t=Date.now()-(window.AtmosAnimationEpoch||0);").replace(old,"window.AtmosLightning?.draw(ctx,{width:w,height:h,effect:f,intensity:state.intensity,paused:state.paused,reducedMotion:state.reduced,elapsedMs:Date.now()-(window.AtmosAnimationEpoch||0)});");
 }

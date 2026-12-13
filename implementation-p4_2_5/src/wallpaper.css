@@ -10,3 +10,8 @@ body[data-render-mode=wallpaper] .wallpaper-connection-status{opacity:.85;font-s
 body[data-render-mode=wallpaper] main>section:first-child:has(.widget-mobile-host:not([hidden])) .scene{height:max(400px,calc(100vh - var(--host-tray-height,300px)))!important}
 
 body[data-render-mode=wallpaper] .below-preview{display:none!important;margin:0!important}
+
+/* Marketplace scenes own the entire desktop, including during WebGL startup. */
+html[data-marketplace] body[data-render-mode=wallpaper] :is(#clock,#calendar,.daily-feed-card){
+  display:none!important;
+}

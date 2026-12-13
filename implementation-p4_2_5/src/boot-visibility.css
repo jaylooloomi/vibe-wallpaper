@@ -51,3 +51,7 @@ html[data-atmos-loading] #atmosBootNotice,html[data-atmos-loading] #atmosBootNot
 @media(max-height:480px){#atmosBootNotice{padding:12px}#atmosBootNotice .boot-content{padding:8px;gap:8px}#atmosBootNotice .boot-emblem{width:134px;height:134px;margin:0}#atmosBootNotice .boot-core{inset:27px;border-radius:20px}#atmosBootNotice .boot-wordmark{font-size:24px}#atmosBootNotice .boot-steps{display:none}#atmosBootNotice a{margin-top:0}}
 @media(max-height:260px){#atmosBootNotice .boot-emblem,#atmosBootNotice .boot-caption{display:none}#atmosBootNotice .boot-wordmark{font-size:20px}#atmosBootNotice .boot-content{gap:6px}#atmosBootNotice .boot-track{width:130px}}
 @media(prefers-reduced-motion:reduce){#atmosBootNotice *,#atmosBootNotice *::before,#atmosBootNotice *::after{animation:none !important;transition:none !important}#atmosBootNotice .boot-track span{left:28%;transform:none}}
+
+html[data-wallpaper-start] #atmosBootNotice:not([data-state="error"]){display:none!important}
+html[data-wallpaper-start] #atmosBootNotice .boot-emblem{display:none}
+html #atmosBootNotice .boot-wordmark{font:500 clamp(18px,5vw,38px)/1.2 system-ui;letter-spacing:.05em}

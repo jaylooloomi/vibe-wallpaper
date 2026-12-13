@@ -56,3 +56,7 @@ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Network
 [profile.release]
 lto = "thin"
 strip = true
+
+# Hash the bundled scene assets within the native startup budget in debug builds.
+[profile.dev.package.sha2]
+opt-level = 3

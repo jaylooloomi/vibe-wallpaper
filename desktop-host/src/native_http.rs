@@ -214,7 +214,7 @@ fn read_request(stream: &mut TcpStream, limits: Limits) -> Result<Request> {
     if transfer.is_some() && length.is_some() {
         return Err(fail(400, "AMBIGUOUS_FRAMING"));
     }
-    let cap = if target == "/api/calendar/import" {
+    let cap = if matches!(target.as_str(),"/api/calendar/import"|"/api/marketplace/import") {
         CALENDAR_LIMIT
     } else {
         BODY_LIMIT
@@ -439,7 +439,13 @@ impl Security {
                 Err(fail(403, "NAVIGATION_REQUIRED"))
             };
         }
-        let route = if page { "/index.html" } else { &req.target };
+        let route = if page && !wallpaper && assets.files.contains_key("/marketplace.html") {
+            "/marketplace.html"
+        } else if page {
+            "/index.html"
+        } else {
+            &req.target
+        };
         let asset = assets.files.get(route).ok_or(fail(404, "NOT_FOUND"))?;
         let mut out = Response::bytes(200, &asset.mime, asset.bytes.clone());
         if asset.mime.starts_with("text/html") {
@@ -460,13 +466,22 @@ impl Security {
             let routing = routing.to_string().replace('<', "\\u003c");
             let script=format!("<script nonce=\"{nonce}\">window.atmosBridgeSession=\"{token}\";window.atmosBridgeMode=\"{role}\";window.atmosBridgeRouting={routing};</script>");
             html = rewrite_links(&html).replace("<!--BRIDGE_SESSION-->", &script);
+            if wallpaper {
+                html = html.replacen("<html ", "<html data-wallpaper-start ", 1);
+                if assets.files.contains_key("/marketplace.html") {
+                    html = html.replacen("<html ", "<html data-marketplace ", 1);
+                }
+            }
             out.body = html.into_bytes();
-            let youtube = if wallpaper {
+            let marketplace = assets.files.contains_key("/marketplace.html");
+            let youtube = if wallpaper || marketplace {
                 ""
             } else {
                 " https://www.youtube.com/iframe_api https://www.youtube.com/s/player/"
             };
-            let frame = if wallpaper {
+            let frame = if marketplace {
+                "'self'"
+            } else if wallpaper {
                 "'none'"
             } else {
                 "https://www.youtube-nocookie.com/embed/"
@@ -646,6 +661,7 @@ impl Assets {
                         "js" => "text/javascript; charset=utf-8",
                         "css" => "text/css; charset=utf-8",
                         "png" => "image/png",
+                        "webp" => "image/webp",
                         "svg" => "image/svg+xml",
                         "woff" => "font/woff",
                         _ => "application/octet-stream",

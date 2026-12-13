@@ -159,10 +159,13 @@ pub fn validate(d: &Value) -> Result<(), String> {
     } {
         number(&v[key], min, max)?;
     }
+    const MOMENTS: &[&str] = include!("moment_keys.rs");
+    if !crate::marketplace::valid(v["background"].as_str().unwrap_or("")) && !MOMENTS.contains(&v["background"].as_str().unwrap_or("")) {
     choice(
         &v["background"],
-        &["forest", "city", "future", "coast", "alpine", "desert"],
+        &["forest", "city", "future", "coast", "alpine", "desert", "pool", "street", "valley", "aurora", "orbital", "sakura", "lotus", "canyon", "campfire", "cloudsea", "lantern", "snowlodge", "tide", "skycastle", "bamboo", "forestlake", "warmlake", "whalesong", "twilight"],
     )?;
+    }
     if version >= 2 && v["effect"].as_str() == Some("tornado") {
         return Err("EFFECT_REMOVED".into());
     }

@@ -115,6 +115,12 @@ pub(crate) fn export(
     if custom_path.is_some() {
         files.insert(art_path.clone(), core.asset(asset_id)?.1);
     }
+    if let Some((_, bytes)) = crate::native_core_http::GALLERY.iter().find(|(name, _)| art_path == format!("assets/{name}")) {
+        files.insert(art_path.clone(), bytes.to_vec());
+    }
+    if let Some(m) = crate::native_core_http::MOMENTS.iter().find(|m| art_path==format!("assets/{}",m.1)) {
+        files.insert(art_path.clone(), m.2.to_vec());
+    }
     let artwork = files.get(&art_path).ok_or("BASELINE_CHANGED")?;
     let art_hash = hash_bytes(artwork);
     let encoded = STANDARD.encode(artwork);

@@ -119,7 +119,7 @@ pub fn synchronize(
                         .map_err(|_| "VIEW_URL")?,
                 ),
             )
-            .title("Atmos Wallpaper")
+            .title("Vibe Wallpaper")
             .visible(false)
             .decorations(false)
             .resizable(false)

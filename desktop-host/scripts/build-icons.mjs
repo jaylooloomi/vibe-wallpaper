@@ -1,4 +1,4 @@
-// Original code-native SVG artwork -> deterministic raster/ICO exports.
+// Vibe Star artwork in an SVG container -> deterministic raster/ICO exports.
 // Uses an isolated Chromium CLI render, never the user's browser or desktop UI.
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';import {spawnSync} from 'node:child_process';
 const root=fileURLToPath(new URL('../',import.meta.url)),icons=path.join(root,'icons'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'atmos-icons-'));
@@ -33,7 +33,7 @@ for s in sizes:
  assert len(set(frame.getdata()))>32, 'A solid placeholder is not a usable icon'
 sheet=Image.new('RGB',(1040,570),'#EAF0EF'); draw=ImageDraw.Draw(sheet)
 font=ImageFont.truetype('C:/Windows/Fonts/segoeui.ttf',18)
-draw.text((28,20),'ATMOS / app icon',(26,49,62),font=font)
+draw.text((28,20),'Vibe Wallpaper / Star V',(26,49,62),font=font)
 sheet.paste(master,(18,48),master)
 for row,(bg,ink) in enumerate([('#F7FAF8','#243747'),('#101B29','#E7F5EF')]):
  y=78+row*224;draw.rounded_rectangle((554,y,1012,y+196),radius=18,fill=bg)
@@ -43,6 +43,6 @@ for row,(bg,ink) in enumerate([('#F7FAF8','#243747'),('#101B29','#E7F5EF')]):
   image=check.ico.getimage((s,s)).convert('RGBA');sheet.paste(image,(x,y+78+(64-s)//2),image)
   draw.text((x,y+154),str(s),fill=ink,font=font);x+=s+20
 sheet.save(dest/'preview.png')
-print(json.dumps({'source':'original SVG','png':[512,512],'icoSizes':sizes,'transparentCorners':True}))
+print(json.dumps({'source':'Vibe Star','png':[512,512],'icoSizes':sizes,'transparentCorners':True}))
 `,master,icons]);
 console.log(JSON.stringify({iconsBuilt:true,source:'icons/atmos.svg',outputs:['icons/atmos.png','icons/icon.ico','icons/preview.png']}));

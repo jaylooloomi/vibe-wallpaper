@@ -21,7 +21,8 @@
   "dependencies": {
     "ical.js": "2.2.1",
     "linkedom": "0.18.12",
-    "luxon": "3.7.2"
+    "luxon": "3.7.2",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "@meteocons/svg": "0.1.0",

@@ -314,3 +314,29 @@ mod tests {
         assert!(s.snapshot()["views"].as_array().unwrap().is_empty());
     }
 }
+
+// Debug-only, opt-in: capture only our own wallpaper WebView, never the desktop or manager.
+#[cfg(debug_assertions)]
+pub(crate) fn scene_evidence(window: WebviewWindow, root: &std::path::Path) {
+    use base64::Engine;
+    let request = root.join("scene-frame.request");
+    if !request.is_file() || std::fs::remove_file(request).is_err() {return}
+    let path=root.join("scene-frame.png");
+    if crate::policy_store::safe_path(&path).is_err(){return}
+    let _=window.with_webview(move |view|{
+        let Ok(core)=(unsafe{view.controller().CoreWebView2()}) else{return};
+        let callback=CallDevToolsProtocolMethodCompletedHandler::create(Box::new(move |result,body|{
+            if result.is_ok(){
+                if let Ok(v)=serde_json::from_str::<Value>(&body){
+                    if let Some(data)=v["data"].as_str(){
+                        if let Ok(bytes)=base64::engine::general_purpose::STANDARD.decode(data){
+                            let _=crate::portable_store::atomic_file(&path,&bytes);
+                        }
+                    }
+                }
+            }
+            Ok(())
+        }));
+        let _=unsafe{core.CallDevToolsProtocolMethod(w!("Page.captureScreenshot"),w!("{}"),&callback)};
+    });
+}

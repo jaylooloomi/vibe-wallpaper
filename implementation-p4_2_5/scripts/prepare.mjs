@@ -1,3 +1,4 @@
+import {createHash as coverHash} from 'node:crypto';
 import {buildSync} from 'esbuild';
 import {weatherSlugs} from '../src/weather-model.mjs';
 import {upgradeStormRenderer} from '../src/storm-renderer.mjs';
@@ -50,7 +51,7 @@ const timerOld='<div class="widget-big" data-timer-value></div><small data-timer
 if(widgets.split(timerOld).length!==2||widgets.split(timerCall).length!==2)throw Error('Timer clock source anchors changed');
 widgets=widgets.replace(timerOld,fs.readFileSync(path.join(root,'src/timer-clock.html'),'utf8')).replace(timerCall,timerCall+"window.AtmosTimerClock?.update(e,data.timer,p.remaining);");
 fs.writeFileSync(path.join(dist,'widgets.js'),widgets);
-const shared=fs.readFileSync(path.join(root,'src/state.mjs'),'utf8').replace("import {ControlError} from '../../implementation-p1/src/state.mjs';export {ControlError};","class ControlError extends Error{constructor(code,message){super(message);this.code=code}}");fs.writeFileSync(path.join(dist,'state-validator.js'),'(()=>{'+shared.replace(/\bexport /g,'')+';window.atmosBridgeValidate=validateDesired;window.atmosBridgeCanonical=canonical;})();');fs.copyFileSync(path.join(root,'src/bridge-client.js'),path.join(dist,'bridge-client.js'));const draft=fs.readFileSync(path.join(root,'src/draft-state.mjs'),'utf8');fs.writeFileSync(path.join(dist,'draft-state.js'),'(()=>{'+draft.replace(/\bexport /g,'')+';window.AtmosDraftState=DraftState;})();');
+const shared=fs.readFileSync(path.join(root,'src/state.mjs'),'utf8').replace("import {momentKeys} from './mossmere/keys.mjs';",fs.readFileSync(path.join(root,'src/mossmere/keys.mjs'),'utf8')).replace("import {ControlError} from '../../implementation-p1/src/state.mjs';export {ControlError};","class ControlError extends Error{constructor(code,message){super(message);this.code=code}}");fs.writeFileSync(path.join(dist,'state-validator.js'),'(()=>{'+shared.replace(/\bexport /g,'')+';window.atmosBridgeValidate=validateDesired;window.atmosBridgeCanonical=canonical;})();');fs.copyFileSync(path.join(root,'src/bridge-client.js'),path.join(dist,'bridge-client.js'));const draft=fs.readFileSync(path.join(root,'src/draft-state.mjs'),'utf8');fs.writeFileSync(path.join(dist,'draft-state.js'),'(()=>{'+draft.replace(/\bexport /g,'')+';window.AtmosDraftState=DraftState;})();');
 let html=fs.readFileSync(path.join(dist,'index.html'),'utf8');html=html.replace('<script src="app.js"></script><script src="widgets.js"></script>','<!--BRIDGE_SESSION--><script src="bridge-client.js"></script>');html=html.replace('設定僅保存在此瀏覽器，不同步系統桌布。','本機雙向控制：修改先為未提交草稿；按套用才寫核心。同環境同store；host仍未知。');html=html.replace('<button id="positionTool">','<button id="positionTool" title="顯示時鐘、日曆與所有已啟用元件的拖曳手柄">');html=html.replace(/<div class="motion-row">.*?<\/div>/,'').replace(/<button id="dockToggle"[^>]*>.*?<\/button>/,'').replace('<option value="tornado">龍捲風</option>','');fs.writeFileSync(path.join(dist,'index.html'),html);
 fs.writeFileSync(path.join(dist,'review.html'),'<!doctype html><meta charset="utf-8"><title>P4 viewport</title><style>body{margin:0;background:#ddd;font:14px system-ui}header{padding:10px}#stage{position:relative;margin:auto}iframe{position:absolute;border:0;transform-origin:top left}</style><header>真iframe viewport <select id="viewport"><option value="1672,941">1672×941</option><option value="390,844">390×844</option></select> <span id="scale"></span></header><div id="stage"><iframe id="frame" src="/" title="Local controls renderer"></iframe></div><script src="review.js"></script>');fs.writeFileSync(path.join(dist,'review.js'),"const box=document.getElementById('stage'),frame=document.getElementById('frame'),select=document.getElementById('viewport');function size(){const[w,h]=select.value.split(',').map(Number),s=Math.min(1,(innerWidth-24)/w);frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform='scale('+s+')';box.style.width=w*s+'px';box.style.height=h*s+'px';document.getElementById('scale').textContent='外層倍率 '+s.toFixed(3)}select.onchange=size;addEventListener('resize',size);size();");
 fs.appendFileSync(path.join(dist,'hifi.css'),fs.readFileSync(path.join(root,'src/wallpaper.css'),'utf8')+fs.readFileSync(path.join(root,'src/clock.css'),'utf8')+fs.readFileSync(path.join(root,'src/banner.css'),'utf8'));fs.writeFileSync(path.join(dist,'review-wallpaper.html'),fs.readFileSync(path.join(dist,'review.html'),'utf8').replace('src="/"','src="/wallpaper"'));const store=path.join(root,'demo-store');if(!process.argv.includes('--assets-only')&&!fs.existsSync(path.join(store,'live.json'))){const c=new ControlCore(store);c.init();}console.log(JSON.stringify({dist,store,prepared:true,serverStarted:false}));
@@ -81,7 +82,7 @@ let bootHtml=fs.readFileSync(path.join(dist,'index.html'),'utf8');
 if(!bootHtml.includes('<html lang="zh-Hant">')||!bootHtml.includes('<header>'))throw Error('Initial visibility hooks missing');
 bootHtml=bootHtml.replace('<html lang="zh-Hant">','<html lang="zh-Hant" data-atmos-loading="true">');
 bootHtml=bootHtml.replace('<style>','<style>'+fs.readFileSync(path.join(root,'src/boot-visibility.css'),'utf8')+'</style><style>');
-bootHtml=bootHtml.replace('<header>',fs.readFileSync(path.join(root,'src/boot-loader.html'),'utf8')+'<header>');
+bootHtml=bootHtml.replace('<header>',fs.readFileSync(path.join(root,'src/boot-loader.html'),'utf8').replace('__VIBE_ICON__',fs.readFileSync(path.join(root,'../desktop-host/icons/atmos.png'),'base64'))+'<header>');
 fs.writeFileSync(path.join(dist,'index.html'),bootHtml);
 fs.writeFileSync(path.join(dist,'bridge-client.js'),fs.readFileSync(path.join(root,'src/boot-visibility.js'),'utf8')+'\n'+fs.readFileSync(path.join(dist,'bridge-client.js'),'utf8'));
 
@@ -181,3 +182,78 @@ if(mediaStart<0||!mediaTail.endsWith('}'))throw Error('Legacy media presentation
 mediaSource=mediaSource.slice(0,mediaStart)+"return '<p>YouTube 音樂</p><small>在管理頁貼上 YouTube 連結播放</small>'}"+mediaSource.slice(mediaLineEnd);
 mediaSource=mediaSource.replace("['todo','timer'].includes(id)?'本機':'示範／未連線'","id==='media'?'YouTube':['todo','timer'].includes(id)?'本機':'示範／未連線'");
 fs.writeFileSync(mediaFile,mediaSource);
+fs.copyFileSync(path.join(root,'../desktop-host/icons/atmos.png'),path.join(dist,'assets/vibe-icon.png'));
+const marketSource=name=>fs.readFileSync(path.join(root,'src/marketplace',name),'utf8');
+buildSync({entryPoints:[path.join(root,'src/marketplace/night.js')],bundle:true,format:'iife',minify:true,legalComments:'inline',loader:{'.png':'dataurl'},outfile:path.join(dist,'night-store.js')});
+fs.copyFileSync(path.join(root,'node_modules/three/LICENSE'),path.join(dist,'licenses/three-night.txt'));
+for(const name of ['moon','sunset']){
+  buildSync({entryPoints:[path.join(root,'src/marketplace/live.js')],alias:{skyTexture:path.join(root,'src/marketplace',name+'.png')},bundle:true,format:'iife',minify:true,legalComments:'inline',loader:{'.png':'dataurl'},outfile:path.join(dist,name+'.js')});
+}
+const player=fs.readFileSync(path.join(root,'src/mossmere/player.js'),'utf8')+marketSource('local.js');
+fs.copyFileSync(path.join(root,'src/mossmere/world.js'),path.join(dist,'moss-world.js'));
+fs.copyFileSync(path.join(root,'src/mossmere/LICENSE'),path.join(dist,'licenses/Mossmere.txt'));
+for(const name of ['three','lucide'])fs.copyFileSync(path.join(root,'src/mossmere/LICENSE-'+name),path.join(dist,'licenses/Mossmere-'+name+'.txt'));
+const bridgePathMoss=path.join(dist,'bridge-client.js');
+fs.writeFileSync(bridgePathMoss,player+fs.readFileSync(bridgePathMoss,'utf8'));
+const moments=JSON.parse(fs.readFileSync(path.join(root,'src/mossmere/moments.json'),'utf8'));
+const packs=new Map([["moss-pack01", "橋下河燈"], ["moss-pack02", "極光雪鎮"], ["moss-pack03", "雨夜便利店"], ["moss-pack04", "帆船進港"], ["moss-pack07", "月夜雲海"], ["moss-pack08", "海面反光"]]);
+const featured=["moss-panorama", "whalesong", "moss-pack02", "moss-orrery", "moss-cloudwake", "moss-ivorybell", "moss-pack01", "moss-pack04", "moss-petals", "moss-garden", "moss-firelight", "moss-winter", "moss-miststair", "moss-lilies", "moss-dawn", "moss-pack07", "moss-pack08", "moss-pack03"];
+const gallery = [
+  ...featured.map(key=>{
+    if(packs.has(key))return [key,packs.get(key),'clear','pack'];
+    const scene=moments.find(m=>m.key===key);
+    const title=({whalesong:'拉拉與飛行城','moss-panorama':'晨昏小鎮全景'})[key]||scene.title;
+    return [key,title,'clear',scene.category];
+  }),
+  ...[
+    ["lotus", "幻光蓮池", "firefly"],
+    ["sakura", "櫻花列車", "sakura"],
+    ["orbital", "星環臥室", "galaxy"],
+    ["skycastle", "雲端王城", "firefly"],
+    ["tide", "藍光潮汐", "galaxy"],
+    ["aurora", "極光山湖", "snow"],
+    ["lantern", "水鄉天燈", "firefly"],
+    ["snowlodge", "雪夜木屋", "snow"],
+    ["street", "雨夜街角", "rain"],
+    ["pool", "夕照泳池", "firefly"],
+    ["valley", "溪谷小鎮", "sakura"],
+    ["campfire", "星野營火", "firefly"],
+    ["bamboo", "竹林幽徑", "firefly"],
+    ["cloudsea", "晴空風車", "firefly"],
+    ["canyon", "落日峽谷", "firefly"],
+    ["future", "霓虹未來城", "rain"],
+    ["desert", "沙漠銀河", "meteor"],
+    ["alpine", "雪山晨曦", "snow"],
+    ["forestlake", "暮色森林", "firefly"],
+    ["coast", "蔚藍海灣", "galaxy"],
+    ["city", "城市夜景", "galaxy"],
+    ["warmlake", "湖畔夕照", "firefly"]
+  ].map(row=>[...row,'scenery'])
+];
+// Keep existing desktop configurations and exports readable for retired scenes.
+const momentIds=new Set(moments.map(m=>m.key));
+const legacyArt={"forestlake": "nature-twilight-clean.png", "city": "modern-city.png", "future": "future-neon-clean.png", "coast": "coastal-bay.png", "alpine": "alpine-dawn.png", "desert": "desert-milky-way.png", "warmlake": "warm-illustration-clean.png"};
+for(const key of new Set([...momentIds,...gallery.map(row=>row[0])]))
+  fs.copyFileSync(legacyArt[key]?path.join(dist,'assets',legacyArt[key]):path.join(root,'src/gallery',key+'.png'),path.join(dist,'assets',key+'.png'));
+for(const [key] of packs)momentIds.add(key);
+fs.copyFileSync(path.join(root,'src/marketplace/NOTICE.txt'),path.join(dist,'licenses/Marketplace-NOTICE.txt'));
+const coverHashes=new Map();
+for(const [key] of gallery){
+  for(const [suffix,w,h] of [['-small.webp',768,432],['.webp',1920,1080]]){
+    if(legacyArt[key])continue;
+    if(suffix==='.webp'&&!momentIds.has(key))continue;
+    const name=key+suffix;
+    const bytes=fs.readFileSync(path.join(root,'src/marketplace/covers',name));
+    // Validate the WebP extended canvas before staging either display size.
+    if(bytes.toString('ascii',0,4)!=='RIFF'||bytes.toString('ascii',8,16)!=='WEBPVP8X'||
+       bytes.readUInt32LE(4)+8!==bytes.length||bytes.readUIntLE(24,3)+1!==w||bytes.readUIntLE(27,3)+1!==h)
+      throw Error('Invalid Marketplace cover: '+name);
+    const digest=coverHash('sha256').update(bytes).digest('hex');
+    if(coverHashes.has(digest)&&coverHashes.get(digest)!==({'moss-lanterns':'moss-pack01','moss-borealis':'moss-pack02'})[key])throw Error('Duplicate Marketplace cover: '+name);
+    coverHashes.set(digest,key);
+    fs.writeFileSync(path.join(dist,'assets',name),bytes);
+  }
+}
+
+fs.copyFileSync(path.join(root,'src/marketplace.html'),path.join(dist,'marketplace.html'));
+fs.writeFileSync(path.join(dist,'gallery.js'),fs.readFileSync(path.join(dist,'particle-client.js'),'utf8')+'\n'+player+marketSource('import.js')+'('+fs.readFileSync(path.join(root,'src/gallery.js'),'utf8').replace('/* LIBRARY */',()=>marketSource('library.js').replace('/* LOCALE */',()=>marketSource('locale.js'))).replace('/* GALLERY_CSS */',()=>marketSource('gallery.css'))+')('+JSON.stringify(gallery)+');');

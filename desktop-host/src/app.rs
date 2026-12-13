@@ -35,18 +35,38 @@ fn open_manager(app: &tauri::AppHandle, port: u16, store: &Path) -> Result<(), S
     }
     let origin = format!("http://127.0.0.1:{port}");
     let expected = origin.clone();
+    let handle = app.clone();
     WebviewWindowBuilder::new(
         app,
         "manager",
         WebviewUrl::External(format!("{origin}/manager").parse().unwrap()),
     )
-    .title("Atmos — 個人資訊桌面")
+    .title("Vibe Wallpaper")
     // Cosmetic host marker only; it grants no native capabilities or permissions.
     .initialization_script("window.__ATMOS_NATIVE_MANAGER__ = true;")
-    .inner_size(1100.0, 800.0)
+    .decorations(false)
+    .inner_size(1100.0, 834.0)
+    .resizable(false)
+    .maximizable(false)
     .data_directory(store.join("manager-webview2"))
     .devtools(false)
+    .on_new_window(|_, _| tauri::webview::NewWindowResponse::Deny)
     .on_navigation(move |u| {
+        // Intercept only this manager's local window controls. Never navigate to them.
+        if u.origin().ascii_serialization() == expected && u.path() == "/manager-window" {
+            if let Some(window) = handle.get_webview_window("manager") {
+                let action = u.query().unwrap_or_default().to_owned();
+                let _ = handle.run_on_main_thread(move || {
+                    match action.as_str() {
+                        "drag" => { let _ = window.start_dragging(); }
+                        "minimize" => { let _ = window.minimize(); }
+                        "close" => { let _ = window.close(); }
+                        _ => {}
+                    }
+                });
+            }
+            return false;
+        }
         u.origin().ascii_serialization() == expected
             && (["/manager", "/"].contains(&u.path())
                 || u.path().strip_prefix("/manager/").is_some_and(|id| {
@@ -64,103 +84,19 @@ fn open_manager(app: &tauri::AppHandle, port: u16, store: &Path) -> Result<(), S
 }
 
 fn setup_tray(app: &tauri::App, port: u16, store: PathBuf, state: Arc<State>) -> tauri::Result<()> {
-    let open = MenuItem::with_id(
-        app,
-        "manager",
-        "開啟管理頁 / Open manager",
-        true,
-        None::<&str>,
-    )?;
-    let exit = MenuItem::with_id(app, "exit", "退出並還原桌布 / Exit", true, None::<&str>)?;
-    let next = MenuItem::with_id(
-        app,
-        "next-preset",
-        "主螢幕下一個外觀 / Next primary preset",
-        true,
-        None::<&str>,
-    )?;
-    let normal = MenuItem::with_id(app, "focus-normal", "正常顯示 / Normal", true, None::<&str>)?;
-    let focus = MenuItem::with_id(
-        app,
-        "focus-private",
-        "專注：隱藏私人資訊 / Focus",
-        true,
-        None::<&str>,
-    )?;
-    let showcase = MenuItem::with_id(
-        app,
-        "focus-showcase",
-        "展示：只顯示背景 / Showcase",
-        true,
-        None::<&str>,
-    )?;
-    let menu = Menu::with_items(app, &[&open, &next, &normal, &focus, &showcase, &exit])?;
+    let open = MenuItem::with_id(app, "manager", "開啟", true, None::<&str>)?;
+    let exit = MenuItem::with_id(app, "exit", "退出", true, None::<&str>)?;
+    let menu = Menu::with_items(app, &[&open, &exit])?;
     let icon = app
         .default_window_icon()
         .cloned()
         .ok_or_else(|| tauri::Error::AssetNotFound("application icon".into()))?;
     TrayIconBuilder::new()
         .icon(icon)
-        .tooltip("Atmos Wallpaper")
+        .tooltip("Vibe Wallpaper")
         .menu(&menu)
         .on_menu_event(move |app, event| match event.id().as_ref() {
             "exit" => app.exit(0),
-            "next-preset" | "focus-normal" | "focus-private" | "focus-showcase" => {
-                let action = match event.id().as_ref() {
-                    "next-preset" => "next-preset",
-                    "focus-private" => "focus",
-                    "focus-showcase" => "showcase",
-                    _ => "normal",
-                };
-                let target = (|| -> Result<String, String> {
-                    if action != "next-preset" {
-                        return Ok("shared".into());
-                    }
-                    let layout = crate::layout::read(&store)?;
-                    if layout.layout.mode != "independent" {
-                        return Ok("shared".into());
-                    }
-                    let displays = crate::displays::enumerate()?;
-                    let primary = displays
-                        .iter()
-                        .find(|d| d.primary)
-                        .ok_or("TARGET_PRIMARY_UNAVAILABLE")?;
-                    let views = state.views.lock().map_err(|_| "VIEWS_BUSY")?;
-                    views
-                        .values()
-                        .find(|v| v.plan.id == primary.id)
-                        .map(|v| v.plan.scope.clone())
-                        .ok_or("TARGET_PRIMARY_NOT_SELECTED".into())
-                })();
-                match target {
-                    Ok(target) => {
-                        let session = state
-                            .runtime
-                            .lock()
-                            .ok()
-                            .and_then(|r| r.as_ref().map(|r| r.session_id.clone()));
-                        if let Some(session) = session {
-                            let store = store.clone();
-                            let state = state.clone();
-                            std::thread::spawn(move || {
-                                match tray_quick_action(action, &store, &target, &session) {
-                                    Ok(()) => state.journal.event(
-                                        "quick-action-committed",
-                                        json!({"action":action,"rendererAcknowledged":false}),
-                                    ),
-                                    Err(e) => state.journal.event(
-                                        "quick-action-failed",
-                                        json!({"action":action,"error":e}),
-                                    ),
-                                }
-                            });
-                        }
-                    }
-                    Err(e) => state
-                        .journal
-                        .event("quick-action-failed", json!({"action":action,"error":e})),
-                }
-            }
             "manager" => {
                 if let Err(e) = open_manager(app, port, &store) {
                     state.journal.event("manager-failed", json!({"error":e}));
@@ -170,19 +106,6 @@ fn setup_tray(app: &tauri::App, port: u16, store: PathBuf, state: Arc<State>) ->
         })
         .build(app)?;
     Ok(())
-}
-
-fn tray_quick_action(
-    action: &str,
-    store: &Path,
-    target: &str,
-    session: &str,
-) -> Result<(), String> {
-    if action == "next-preset" {
-        crate::presets::next(store, target)
-    } else {
-        crate::focus::quick_action(action, store, session)
-    }
 }
 
 fn watch(
@@ -250,6 +173,14 @@ fn watch(
                 if !desired.is_empty()&&!s.renderer_ready.load(Ordering::SeqCst)&&elapsed>45{s.journal.event("renderer-timeout",json!({"action":"exit-and-restore"}));app2.exit(2);}
                 let configured=layout.as_ref().ok().map(|l|if l.layout.mode=="single"{desired.len()}else{l.layout.targets.len()}).unwrap_or(0);
                 let attached=!targets.is_empty()&&targets.len()==configured&&targets.iter().all(|v|v["nativeAttached"]==true);
+                #[cfg(debug_assertions)]
+                if std::env::var_os("ATMOS_TEST_RENDER_EVIDENCE").is_some() {
+                    if let Some(plan)=desired.first(){
+                        if let Some(w)=app2.get_webview_window(&plan.label){
+                            crate::renderer_memory::scene_evidence(w,&root);
+                        }
+                    }
+                }
                 let mut memory_views=desired.iter().map(|p|(p.label.clone(),"wallpaper".to_string())).collect::<Vec<_>>();memory_views.push(("manager".into(),"manager".into()));s.memory.poll(&app2,memory_views);
                 let _=host_settings::atomic(&root,"host-status.json",&json!({"schemaVersion":1,"pid":std::process::id(),"capturedAtMs":crate::journal::now_ms(),"hostSessionId":session,"settingsRevision":host.as_ref().ok().map(|h|h.revision),"layoutRevision":layout.as_ref().ok().map(|l|l.revision),"targetId":desired.first().map(|p|&p.id),"bounds":desired.first().map(|p|p.bounds),"nativeAttached":attached,"targets":targets,"rendererMemory":s.memory.snapshot(),"configuredTargetCount":configured,"presentation":"unknown","state":if attached{"attached"}else if host.as_ref().is_ok_and(|h|!h.placement.enabled){"cleared"}else{"pending-or-offline"}}));
             });

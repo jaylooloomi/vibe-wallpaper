@@ -313,7 +313,7 @@ pub fn show_error(message: &str) {
                 "Atmos 無法啟動。請重新安裝或查看本機診斷紀錄。\n\n{message}"
             ))
             .as_ptr(),
-            wide("Atmos Wallpaper").as_ptr(),
+            wide("Vibe Wallpaper").as_ptr(),
             MB_OK | MB_ICONERROR,
         );
     }

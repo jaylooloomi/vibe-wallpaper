@@ -1,6 +1,19 @@
-# Atmos — 你的個人資訊桌面
+# vibe-wallpaper
 
-Atmos 是可客製化的個人資訊桌面（Personal Dashboard）：把關心的資訊、生活安排與系統狀態，放進自己設計的動態桌布。動態桌布提供氛圍，元件匯集資料，JSON／Agent 介面負責自動化。採本機優先架構，保留既有桌布、日曆及管理能力。
+Windows 動態桌布工具，支援在 Marketplace 預覽及套用本機 3D 場景與氛圍風景。沿用 Atmos 的本機設定及啟動識別碼。
+
+## Marketplace 桌布來源與授權
+
+即時場景套件 1.0.0 的 01 橋下河燈、02 極光雪鎮與 04 帆船進港分別使用 Mossmere 的 lanterns、borealis 與 harbour。03 雨夜便利店、07 月夜雲海與 08 海面反光為本機 WebGL 原創場景，視覺分別參考 StarSharkk/konbini-town-3d、WeebLabs/Nightscape 和 VictorZakharov/beautiful-water，沒有引入這三個專案的程式或素材。詳見[版本及授權紀錄](implementation-p4_2_5/src/marketplace/NOTICE.txt)。
+
+以下 Mossmere 桌布改編自 Ethan Mollick 的 [Mossmere 4.5.0](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91)（[MIT 授權](implementation-p4_2_5/src/mossmere/LICENSE)）。Atmos 使用原作的 3D 場景和封面，隱藏遊戲介面，調整播放節奏並移除片段結束時的暫停。
+
+| Atmos 桌布 | 原作案例 | 原作場景 |
+| --- | --- | --- |
+| 拉拉與飛行城 | Lara and the flying city | [whalesong](https://emollick.github.io/mossmere/?scene=whalesong) |
+| 金兔酒館之夜 | An evening at the Gilded Hare | [twilight](https://emollick.github.io/mossmere/?scene=twilight) |
+
+場景使用 [Three.js](https://github.com/mrdoob/three.js) 0.180.0（[MIT](implementation-p4_2_5/src/mossmere/LICENSE-three)）及 [Lucide](https://github.com/lucide-icons/lucide) 1.89.0（[授權全文](implementation-p4_2_5/src/mossmere/LICENSE-lucide)）。[本機建置與改編說明](implementation-p4_2_5/src/mossmere/README.md)記錄來源版本和檔案位置。
 
 ## 開發入口
 

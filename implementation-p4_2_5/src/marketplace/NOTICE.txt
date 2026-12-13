@@ -1,0 +1,12 @@
+Atmos live collection 1.0.0
+01, 02, 04 — Mossmere 4.5.0 by Ethan Mollick, MIT. Local scene adapter, engine and rendered covers.
+https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91
+See Mossmere.txt, Mossmere-three.txt and Mossmere-lucide.txt in this directory.
+
+03, 07, 08 — original Atmos procedural WebGL scenes and rendered covers. No external code, textures, logos or audio from the following visual references are distributed.
+03 Rainy midnight, StarSharkk/konbini-town-3d (no reuse license identified)
+https://github.com/StarSharkk/konbini-town-3d/tree/db7cc7d55025703ace4f3c7a2a969b433d57b43f
+07 WeebLabs/Nightscape (MIT project, no lunar texture imported)
+https://github.com/WeebLabs/Nightscape/tree/b02686524bcf75b5c03baf20d8cf7256ef933f21
+08 VictorZakharov/beautiful-water (MIT project)
+https://github.com/VictorZakharov/beautiful-water/tree/830c7f3eee800e84517fdd7341eb62813d2e7ac9

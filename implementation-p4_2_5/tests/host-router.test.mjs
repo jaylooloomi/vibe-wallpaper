@@ -12,3 +12,26 @@ test('runtime policy enters ETag only for fresh matching native host session',as
 test('projection changes reject stale acknowledgement with unchanged desired revision and invalidate aggregate health',async t=>{let width=1920;const f=setup(t,{displayService:{latest:()=>({settings:{revision:0,placement:{enabled:true,target:'primary'}},displays:[{id:a,primary:true,selectable:true,bounds:{x:0,y:0,width,height:1080},scalePercent:100},{id:b,primary:false,selectable:true,bounds:{x:-1920,y:0,width:1920,height:1080},scalePercent:100}]})}});f.layout('duplicate');const s=await(await f.call('/api/snapshot',{target:a,scope:'shared'})).json();await acknowledge(f,a);await acknowledge(f,b);assert.equal((await(await f.call('/api/health')).json()).allTargetsAcknowledged,true);width=2560;const body={schemaVersion:1,revision:s.revision,desiredHash:s.desiredHash,assetSha256:s.artwork.sha256,projectionId:s.projectionId,rendererId:'projection-fixture',renderedAt:new Date().toISOString(),stateApplied:true};assert.equal((await f.call('/api/ack',{target:a,scope:'shared',role:'wallpaper',body})).status,409);assert.equal((await(await f.call('/api/health')).json()).allTargetsAcknowledged,false);const next=await(await f.call('/api/snapshot',{target:a,scope:'shared'})).json();assert.equal(next.revision,s.revision);assert.notEqual(next.projectionId,s.projectionId);await acknowledge(f,a);assert.equal((await(await f.call('/api/health')).json()).allTargetsAcknowledged,true)});
 
 test('nested target routes bootstrap root-relative static resources',async t=>{const f=setup(t);f.layout('independent');const html=await(await f.call('/wallpaper/'+a)).text();assert.ok(html.includes('src="/bridge-client.js"'));assert.ok(!html.includes('src="bridge-client.js"'));assert.equal((await f.call('/bridge-client.js')).status,200)});
+
+test('gallery commits reach the read-only wallpaper with the exact artwork and unchanged widgets',async t=>{
+  const f=setup(t);
+  f.layout('independent');
+  const wallpaper={target:a,role:'wallpaper'};
+  const snapshot=async()=> (await f.call('/api/snapshot',wallpaper)).json();
+  const before=await snapshot();
+  for(const [background,effect] of Object.entries({pool:'firefly',street:'rain',valley:'sakura',aurora:'snow'})){
+    const prior=await snapshot();
+    const response=await f.call('/api/commands',{target:a,body:{
+      schemaVersion:1,type:'settings.update',requestId:'gallery-'+background,
+      expectedRevision:prior.revision,changes:{visual:{background,effect,lockScene:true}}
+    }});
+    assert.equal(response.status,200,await response.text());
+    const after=await snapshot();
+    assert.equal(after.desired.visual.background,background);
+    assert.equal(after.desired.visual.effect,effect);
+    assert.deepEqual(after.desired.widgets,before.desired.widgets);
+    const art=await f.call(after.artwork.url,wallpaper);
+    assert.equal(art.status,200);
+    assert.ok(Buffer.from(await art.arrayBuffer()).equals(fs.readFileSync(path.join(app,'src/gallery',background+'.png'))));
+  }
+});
