@@ -35,9 +35,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 21029,
-      "sha256": "c2dc165a52de6569483eca3d1697949a1627820316fe26319f294a9809aed55d",
-      "git_blob_sha": "6a39307be6f94dd6b69849e25776758f1c9ea780"
+      "bytes": 21144,
+      "sha256": "809d90e6c657ec715583101a9bdd72fc23a04546837bdc075c27648c3e9a6de6",
+      "git_blob_sha": "e2351b9d0d2448a704fe441224ef7053ad456d24"
     },
     {
       "path": "TODO.md",
@@ -2399,9 +2399,9 @@
     },
     {
       "path": "docs/vibe-platform.md",
-      "bytes": 2807,
-      "sha256": "4e6e73a69d2cab18b7aa8a402b2fa200a46aa3cd1664a174026fc8c53fc948c5",
-      "git_blob_sha": "986b19bb64e35ab075527ff6929f7b8ecc7df083"
+      "bytes": 4362,
+      "sha256": "90e494a53c1d3342cb67af43e60911178713009fd9b497bb045e0e8d76d8c5ff",
+      "git_blob_sha": "8b45c53e41bebf832e1501ed58bfc40257dc32e3"
     },
     {
       "path": "engines/mossmere/wallpaper.mjs",
