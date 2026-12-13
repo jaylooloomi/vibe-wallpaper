@@ -194,7 +194,10 @@ const buildEngine=entry=>buildSync({entryPoints:[path.join(root,entry)],bundle:t
 const textures=Object.fromEntries(['night-store','moon','sunset'].map(name=>[name,cacheAsset(fs.readFileSync(path.join(root,'src/marketplace',name+'.webp')),'webp')]));
 const engine=cacheAsset(buildEngine('../engines/three/index.js'),'js');
 const worker=cacheAsset(fs.readFileSync(path.join(root,'../runtime/cache/decode.js')),'js');
-const world=cacheAsset(wallpaperWorld(fs.readFileSync(path.join(root,'src/mossmere/world.js'),'utf8')),'js');
+const worldShell=fs.readFileSync(path.join(root,'../runtime/preview/world-worker.js'),'utf8');
+const worldSource=wallpaperWorld(fs.readFileSync(path.join(root,'src/mossmere/world.js'),'utf8'));
+if(worldShell.split('/* WORLD */').length!==2)throw Error('Invalid Mossmere worker template');
+const world=cacheAsset(worldShell.replace('/* WORLD */',()=>worldSource),'js');
 const resources={textures,engine,world,worker};
 const threeSDK=cacheAsset(fs.readFileSync(path.join(root,'../packages/wallpaper-sdk/three.min.js')),'js');
 const used=new Set([engine,world,worker,threeSDK,...Object.values(textures)]);

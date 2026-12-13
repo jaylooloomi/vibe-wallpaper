@@ -34,3 +34,52 @@ test('v2 templates import as isolated programs, not executable manager HTML',asy
  }
  await assert.rejects(window.readWallpaper([{name:'bad.vibe',size:2097153}]),/2 MiB/);
 });
+
+test('Mossmere preloads only a settled selection and releases cancelled previews',async()=>{
+ const workers=[],timers=new Map(),events={};
+ const window={addEventListener:(name,fn)=>{events[name]=fn}};
+ const root={append(){}};
+ const document={
+  body:{},querySelector(){},addEventListener(){},
+  createElement(tag){
+   assert.equal(tag,'canvas');
+   return {style:{},dataset:{},transferControlToOffscreen:()=>({}),remove(){}};
+  }
+ };
+ class Worker {
+  constructor(){workers.push(this)}
+  postMessage(message){this.message=message}
+  terminate(){this.terminated=true}
+ }
+ vm.runInNewContext(read('runtime/preview/player.js'),{
+  window,document,Worker,programs:{},resources:{world:'local'},sleepRenderer(){},
+  innerWidth:1100,innerHeight:766,devicePixelRatio:1,
+  setTimeout(fn,delay){timers.set(fn,delay);return fn},clearTimeout:fn=>timers.delete(fn)
+ });
+ function settle(){
+  for(const [fn,delay] of timers)if(delay===350){timers.delete(fn);fn()}
+ }
+ window.prepareMossmere('moss-pack01',root);
+ window.prepareMossmere('moss-pack02',root);
+ settle();
+ assert.equal(workers.length,1);
+ assert.equal(workers[0].message.scene,'borealis');
+ const play=window.showMossmere('moss-pack02',root);
+ assert.equal(workers.length,1);
+ await window.showMossmere(null,root);
+ await play;
+ assert.ok(workers[0].terminated);
+ for(const policy of [{paused:true},{informationMode:true},{effectiveAnimationFps:0}]){
+  window.AtmosRuntimePolicy=policy;
+  window.prepareMossmere('moss-pack01',root);
+  settle();
+  assert.equal(workers.length,1);
+ }
+ window.AtmosRuntimePolicy={};
+ window.prepareMossmere('moss-pack01',root);
+ settle();
+ assert.equal(workers[1].message.scene,'lanterns');
+ events.pagehide();
+ assert.ok(workers[1].terminated);
+ assert.equal(timers.size,0);
+});

@@ -17,13 +17,66 @@ use tauri::{
     Manager, WebviewUrl, WebviewWindowBuilder,
 };
 
+// Browsing the library with placement disabled consumes no renderer budget.
+#[derive(Default)]
+enum RendererWait {
+    #[default]
+    Idle,
+    Waiting(Instant),
+    Ready,
+}
+
+#[derive(Debug, PartialEq)]
+enum WaitEvent {
+    None,
+    Ready,
+    Timeout,
+}
+
+impl RendererWait {
+    fn observe(&mut self, now: Instant, requested: bool, acknowledged: bool) -> WaitEvent {
+        if !requested {
+            *self = Self::Idle;
+        } else if matches!(self, Self::Ready) {
+            return WaitEvent::None;
+        } else if acknowledged {
+            *self = Self::Ready;
+            return WaitEvent::Ready;
+        } else if let Self::Waiting(start) = self {
+            if now.duration_since(*start).as_secs() > 45 {
+                return WaitEvent::Timeout;
+            }
+        } else {
+            *self = Self::Waiting(now);
+        }
+        WaitEvent::None
+    }
+}
+
+#[test]
+fn renderer_wait_starts_on_demand_and_rearms_after_restore() {
+    let mut wait = RendererWait::default();
+    let start = Instant::now();
+    let mut tick = |seconds, requested, ack| {
+        wait.observe(start + Duration::from_secs(seconds), requested, ack)
+    };
+    assert_eq!(tick(0, false, false), WaitEvent::None);
+    assert_eq!(tick(300, true, false), WaitEvent::None);
+    assert_eq!(tick(345, true, false), WaitEvent::None);
+    assert_eq!(tick(346, true, true), WaitEvent::Ready);
+    assert_eq!(tick(400, true, true), WaitEvent::None);
+    assert_eq!(tick(410, false, false), WaitEvent::None);
+    assert_eq!(tick(600, true, false), WaitEvent::None);
+    assert_eq!(tick(646, true, false), WaitEvent::Timeout);
+}
+
 struct State {
     runtime: Mutex<Option<Runtime>>,
     audio: Mutex<Option<crate::audio::AudioEngine>>,
     views: Mutex<std::collections::BTreeMap<String, crate::multi::View>>,
     memory: crate::renderer_memory::Sampler,
     owned_handles: Mutex<Vec<isize>>,
-    renderer_ready: AtomicBool,
+    renderer_wait: Mutex<RendererWait>,
     exiting: AtomicBool,
     journal: Arc<Journal>,
 }
@@ -159,7 +212,7 @@ fn watch(
             let app2 = app.clone();
             let s = state.clone();
             let root = options.store.clone();
-            let elapsed = start.elapsed().as_secs();
+
             let _=app.run_on_main_thread(move||{
                 let host=host_settings::read(&root);let layout=crate::layout::read(&root);let topology=displays::enumerate();
                 let desired=match (&host,&layout,&topology){(Ok(h),Ok(l),Ok(ds))=>crate::multi::plans(h,l,ds),_=>vec![]};
@@ -169,8 +222,12 @@ fn watch(
                 if let Some(audio)=s.audio.lock().unwrap().as_ref(){audio.set_targets(views.values().filter(|v|v.error.is_none()).map(|v|crate::audio::AudioTarget{id:v.plan.id.clone(),primary:topology.as_ref().is_ok_and(|ds|ds.iter().any(|d|d.id==v.plan.id&&d.primary)),handle:v.handle,source_root:if v.plan.scope=="shared"{root.clone()}else{root.join("targets").join(&v.plan.id)}}).collect());}
                 let performance=crate::performance::read(&root).ok();
                 let targets=desired.iter().map(|p|{let view=views.get(&p.label);let native=view.is_some_and(|v|v.error.is_none()&&windows::still_attached(v.handle,v.parent,p.bounds));json!({"targetId":p.id,"scopeId":p.scope,"bounds":p.bounds,"runtimePolicy":performance.as_ref().map(|s|crate::performance::state(&s.performance,p.bounds)),"nativeAttached":native,"rendererAcknowledged":crate::multi::observation(&root,p,&session),"error":view.and_then(|v|v.error.clone()),"presentation":"unknown"})}).collect::<Vec<_>>();
-                if targets.iter().any(|t|t["rendererAcknowledged"]==true)&&!s.renderer_ready.swap(true,Ordering::SeqCst){s.journal.event("renderer-ready",json!({"targets":targets.len(),"trust":"renderer-reported; native attachment separate"}));}
-                if !desired.is_empty()&&!s.renderer_ready.load(Ordering::SeqCst)&&elapsed>45{s.journal.event("renderer-timeout",json!({"action":"exit-and-restore"}));app2.exit(2);}
+                let acknowledged=targets.iter().any(|t|t["rendererAcknowledged"]==true);
+                match s.renderer_wait.lock().unwrap().observe(Instant::now(), !desired.is_empty(), acknowledged) {
+                    WaitEvent::Ready => {s.journal.event("renderer-ready",json!({"targets":targets.len(),"trust":"renderer-reported; native attachment separate"}));}
+                    WaitEvent::Timeout => {s.journal.event("renderer-timeout",json!({"action":"exit-and-restore"}));app2.exit(2);}
+                    WaitEvent::None => {}
+                }
                 let configured=layout.as_ref().ok().map(|l|if l.layout.mode=="single"{desired.len()}else{l.layout.targets.len()}).unwrap_or(0);
                 let attached=!targets.is_empty()&&targets.len()==configured&&targets.iter().all(|v|v["nativeAttached"]==true);
                 #[cfg(debug_assertions)]
@@ -210,7 +267,7 @@ pub fn launch(
         views: Mutex::new(std::collections::BTreeMap::new()),
         memory: crate::renderer_memory::Sampler::default(),
         owned_handles: Mutex::new(Vec::new()),
-        renderer_ready: AtomicBool::new(false),
+        renderer_wait: Mutex::new(RendererWait::default()),
         exiting: AtomicBool::new(false),
         journal: journal.clone(),
     });

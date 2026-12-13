@@ -15,7 +15,68 @@
    const fps=p.paused?0:Math.min(p.informationMode?5:30,p.effectiveAnimationFps??30);
    frame?.contentWindow?.postMessage({sceneFps:fps},'*');
  };
- window.updateScenePolicy=()=>policy(active);
+ // Keep one selected replay. Distinct seeds cannot safely share world state.
+ let preview,selection=0;
+ const size=()=>({width:innerWidth,height:innerHeight,dpr:devicePixelRatio});
+ function release(){
+   if(!preview)return;
+   const job=preview;
+   preview=null;
+   clearTimeout(job.timer);job.worker.terminate();job.canvas.remove();job.resolve();
+ }
+ function refresh(){
+   if(!preview)return;
+   const p=window.AtmosRuntimePolicy||{};
+   const fps=document.hidden||p.paused?0:Math.min(p.informationMode?5:30,p.effectiveAnimationFps??30);
+   if(!preview.play&&(!fps||p.informationMode))return release();
+   if(preview.ready)preview.worker.postMessage({sceneFps:preview.play?fps:0});
+ }
+ window.updateScenePolicy=()=>{policy(active);refresh()};
+ document.addEventListener('visibilitychange',refresh);
+ window.addEventListener('resize',()=>preview?.worker.postMessage({resize:true,...size()}));
+ window.addEventListener('pagehide',()=>{clearTimeout(timer);release()});
+ function park(){
+   if(!preview?.ready)return release();
+   preview.play=false;preview.canvas.hidden=true;
+   clearTimeout(preview.timer);preview.timer=setTimeout(release,30000);
+   refresh();
+ }
+ async function start(key,root,play){
+   if(preview?.key!==key||preview?.root!==root)release();
+   if(preview){
+     if(play){
+       preview.play=true;
+       if(preview.ready){clearTimeout(preview.timer);preview.canvas.hidden=false;refresh()}
+     }
+     return preview.promise;
+   }
+   const scene=sceneIds[key]||key.replace(/^moss-/,'');
+   const canvas=document.createElement('canvas');
+   canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1';
+   canvas.hidden=true;canvas.dataset.scene=key;
+   const surface=canvas.transferControlToOffscreen();
+   const worker=new Worker(resources.world);
+   const job=preview={key,root,play,canvas,worker};
+   job.promise=new Promise((resolve,reject)=>Object.assign(job,{resolve,reject}));
+   const fail=()=>{
+     if(preview!==job)return;
+     job.reject(Error('Mossmere worker unavailable'));release();
+   };
+   job.timer=setTimeout(fail,60000);
+   worker.onerror=fail;
+   worker.onmessage=({data})=>{
+     if(preview!==job)return;
+     if(data.failed||data.error)return fail();
+     if(data.rendered!==scene||job.ready)return;
+     clearTimeout(job.timer);job.ready=true;canvas.dataset.ready='true';
+     if(job.play){canvas.hidden=false;refresh()}else park();
+     job.resolve();
+   };
+   root.append(canvas);
+   try{worker.postMessage({canvas:surface,scene,...size()},[surface])}catch{fail()}
+   return job.promise;
+ }
+
  function budget(){
    const raf=requestAnimationFrame.bind(window);
    let fps=30;
@@ -38,14 +99,18 @@
   clearTimeout(timer);
   timer=setTimeout(()=>{
    const policy=window.AtmosRuntimePolicy||{};
-   if(document.hidden||policy.paused||policy.informationMode)return;
-   if(programs[key])resident(programs[key],parent,true).catch(()=>{});
+   if(document.hidden||policy.paused||policy.informationMode||policy.effectiveAnimationFps===0)return;
+   if(programs[key]){release();resident(programs[key],parent,true).catch(()=>{})}
+   else if(parent!==document.body)start(key,parent,false).catch(()=>{});
    else loadBundle().catch(()=>{});
   },350);
  };
  window.showMossmere=(key,parent)=>{
    clearTimeout(timer);
+   const ticket=++selection;
    clearTimeout(retire);
+   if(!key){if(parent===document.body)release();else park()}
+   else if(programs[key]||parent===document.body)release();
    if(programs[key]){
      pending?.cancel();active?.remove();active=null;
      return resident(programs[key],parent);
@@ -60,16 +125,22 @@
      }else{active?.remove();active=null}
      return Promise.resolve();
    }
-   if(active?.dataset.key===key){active.hidden=false;policy(active);syncSound();
+   if(active?.dataset.key===key&&active.parentNode===parent){active.hidden=false;policy(active);syncSound();
 
      return Promise.resolve();
    }
-   if(pending?.key===key){
+   if(pending?.key===key&&pending.parent===parent){
 
      return pending.promise;
    }
    pending?.cancel();
    active?.remove();active=null;
+   if(parent!==document.body)return start(key,parent,true).catch(()=>{
+     if(selection===ticket)return openFrame(key,parent);
+   });
+   return openFrame(key,parent);
+ };
+ function openFrame(key,parent){
    const scene=sceneIds[key]||key.replace(/^moss-/,'');
    const frame=document.createElement('iframe');
    frame.dataset.key=key;
@@ -77,7 +148,7 @@
    frame.sandbox='allow-scripts';
    if(parent===document.body)frame.allow='autoplay';
    frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0.01;z-index:'+(parent===document.body?'2147483600':'-1');
-   const job={key};pending=job;
+   const job={key,parent};pending=job;
    job.promise=new Promise((resolve,reject)=>{
      const finish=(ok,cancel=false)=>{
        clearTimeout(timer);removeEventListener('message',receive);
