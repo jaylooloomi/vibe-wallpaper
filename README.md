@@ -1,6 +1,12 @@
 <h1 align="center">Vibe Wallpaper</h1>
 
-<p align="center"><b>繁體中文</b> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a></p>
+<p align="center">
+  <img src="docs/badges/zh-TW.svg" alt="繁體中文" height="20">
+  <a href="README.zh-CN.md"><img src="docs/badges/zh-CN.svg" alt="简体中文" height="20"></a>
+  <a href="README.en.md"><img src="docs/badges/en.svg" alt="English" height="20"></a>
+  <a href="README.ja.md"><img src="docs/badges/ja.svg" alt="日本語" height="20"></a>
+  <a href="README.ko.md"><img src="docs/badges/ko.svg" alt="한국어" height="20"></a>
+</p>
 
 <p align="center"><strong>說出你想住進的世界，讓 Agent 把它放到 Windows 桌面上。</strong></p>
 

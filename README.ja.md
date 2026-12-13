@@ -1,6 +1,12 @@
 <h1 align="center">Vibe Wallpaper</h1>
 
-<p align="center"><a href="README.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.en.md">English</a> · <b>日本語</b> · <a href="README.ko.md">한국어</a></p>
+<p align="center">
+  <a href="README.md"><img src="docs/badges/zh-TW.svg" alt="繁體中文" height="20"></a>
+  <a href="README.zh-CN.md"><img src="docs/badges/zh-CN.svg" alt="简体中文" height="20"></a>
+  <a href="README.en.md"><img src="docs/badges/en.svg" alt="English" height="20"></a>
+  <img src="docs/badges/ja.svg" alt="日本語" height="20">
+  <a href="README.ko.md"><img src="docs/badges/ko.svg" alt="한국어" height="20"></a>
+</p>
 
 <p align="center"><strong>暮らしてみたい世界を言葉に。あとはエージェントが Windows の動く壁紙に。</strong></p>
 

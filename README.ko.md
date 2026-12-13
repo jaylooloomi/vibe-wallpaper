@@ -1,6 +1,12 @@
 <h1 align="center">Vibe Wallpaper</h1>
 
-<p align="center"><a href="README.md">繁體中文</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a> · <b>한국어</b></p>
+<p align="center">
+  <a href="README.md"><img src="docs/badges/zh-TW.svg" alt="繁體中文" height="20"></a>
+  <a href="README.zh-CN.md"><img src="docs/badges/zh-CN.svg" alt="简体中文" height="20"></a>
+  <a href="README.en.md"><img src="docs/badges/en.svg" alt="English" height="20"></a>
+  <a href="README.ja.md"><img src="docs/badges/ja.svg" alt="日本語" height="20"></a>
+  <img src="docs/badges/ko.svg" alt="한국어" height="20">
+</p>
 
 <p align="center"><strong>살고 싶은 세계를 말로 그려 보세요. 에이전트가 움직이는 Windows 배경화면으로 만들어 줍니다.</strong></p>
 
