@@ -1,6 +1,11 @@
 // Pinned Mossmere 4.5.0. Keep simulation and sound cues, drop hidden HUD and replay saves.
 export function wallpaperWorld(source){
  const edits=[
+  // The desktop never opens the Moments dialog or accepts pointer input.
+  // Keep the original controller for tours and time lapses.
+  ['pm=wn.book=new m9(wn,Ul,fA,SO)', 'pm=wn.book=Ul&&!SO&&!$g?{active:false,playing:false,delta:e=>e,tick(){}}:new m9(wn,Ul,fA,SO)'],
+  ['this.controls(o,s),',''],
+  ['requestAnimationFrame(()=>requestAnimationFrame(cfe))','requestAnimationFrame(cfe)'],
   // Normal wallpaper snapshots have no interactive HUD. Keep it for time lapses.
   ['ja=new p9(Do,wn);','ja=$g?new p9(Do,wn):null;'],
   ['ja.project(),!Ul','ja?.project(),!Ul'],

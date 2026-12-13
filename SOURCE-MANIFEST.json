@@ -90,14 +90,14 @@
     {
       "path": "desktop-host/Cargo.lock",
       "bytes": 119894,
-      "sha256": "57697c153314eb0680a06fdf6959bc552b901c157344392fd043666bc675bde8",
-      "git_blob_sha": "ab99f9badb3f677cc674fa81b83cab392d0d2297"
+      "sha256": "a2a81feac236501f03a07b8b1cba812fb0eaf80f9bc3006769b9a65d1b0a206f",
+      "git_blob_sha": "2912f7942de406b5a4acd880982f79aa75247ea4"
     },
     {
       "path": "desktop-host/Cargo.toml",
       "bytes": 2788,
-      "sha256": "df48e8327c344cc85f9e4bfc76515896a343bb2ce3156b2efeb6dfa9abfd5e08",
-      "git_blob_sha": "56739506a5f626a4c7f367d697d2914f6f35f715"
+      "sha256": "10a352e729ac4fb6d63a8ba5fe4325aa0a31ee4a0d7043bca4365b043b238e00",
+      "git_blob_sha": "e86ab4b916b20334c33052f3e49cbfed279480cc"
     },
     {
       "path": "desktop-host/README.md",
@@ -2376,8 +2376,8 @@
     {
       "path": "desktop-host/tauri.conf.json",
       "bytes": 976,
-      "sha256": "babdd040c7b062f557ce7eec0f999b4b866224e515bc2c5f896e22e0818bd58a",
-      "git_blob_sha": "6448e59b55ef0cf5fa90210ad1c14eba203001c0"
+      "sha256": "c4bf172f704d98069787ca40c526139170aa2898ae96e913c331870875170786",
+      "git_blob_sha": "952ba6d138e246d901c146c08191df457c5f09a4"
     },
     {
       "path": "desktop-host/tests/fixtures/desired-state-contract.json",
@@ -2405,9 +2405,9 @@
     },
     {
       "path": "engines/mossmere/wallpaper.mjs",
-      "bytes": 934,
-      "sha256": "abae634c1cfafea6b44a230a5b29a4393e3f5057ff28bee95abcbaced9a9a150",
-      "git_blob_sha": "2b4f8b58104a1938c7343c53dcda48da06422c06"
+      "bytes": 1323,
+      "sha256": "951c1ca4cb6c6243614dfd0b7cb52d94b356df30dca65e40dc5a6d7b826d633e",
+      "git_blob_sha": "a9a8fa9f4812fb5584f774b2021d37d91646cc2a"
     },
     {
       "path": "engines/three/index.js",
