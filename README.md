@@ -1,49 +1,59 @@
 <h1 align="center">Vibe Wallpaper</h1>
 
 <p align="center">
-  <img src="docs/badges/zh-TW.svg" alt="繁體中文" height="20">
+  <img src="docs/badges/windows.svg" alt="Windows" height="20">
+  <img src="docs/badges/rust.svg" alt="Rust" height="20">
+  <img src="docs/badges/tauri.svg" alt="Tauri 2" height="20">
+  <img src="docs/badges/webview2.svg" alt="WebView2" height="20">
+  <img src="docs/badges/javascript.svg" alt="JavaScript" height="20">
+  <img src="docs/badges/threejs.svg" alt="Three.js" height="20">
+  <img src="docs/badges/webgl.svg" alt="WebGL 2" height="20">
+</p>
+
+<p align="center">
+  <img src="docs/badges/en.svg" alt="English" height="20">
+  <a href="README.zh-TW.md"><img src="docs/badges/zh-TW.svg" alt="繁體中文" height="20"></a>
   <a href="README.zh-CN.md"><img src="docs/badges/zh-CN.svg" alt="简体中文" height="20"></a>
-  <a href="README.en.md"><img src="docs/badges/en.svg" alt="English" height="20"></a>
   <a href="README.ja.md"><img src="docs/badges/ja.svg" alt="日本語" height="20"></a>
   <a href="README.ko.md"><img src="docs/badges/ko.svg" alt="한국어" height="20"></a>
 </p>
 
-<p align="center"><strong>說出你想住進的世界，讓 Agent 把它放到 Windows 桌面上。</strong></p>
+<p align="center"><strong>Describe a world. Let your agent turn it into a live Windows wallpaper.</strong></p>
 
-挑一座會隨晝夜變化的小鎮，或自己描寫一個雨夜街角。Vibe Wallpaper 讓你在同一個視窗裡預覽、套用，也能隨時回到原本的桌面。
+Pick a town that glows after sunset, or build a rainy street corner from a few lines of text. Preview it in place, apply it when you like it, and bring your old desktop back anytime.
 
-![拉拉與飛行城 · 即時 3D 預覽](docs/screenshots/zh-TW-preview.jpg)
+![Lara and the flying city · Live 3D preview](docs/screenshots/en-preview.jpg)
 
-## 先挑一張桌布
+## Try a wallpaper
 
-1. 在 Windows 安裝 Vibe Wallpaper 並確認有 WebView2。開啟桌布庫，左右拖動縮圖，選取想看的場景。標有「安裝」的作品需先安裝。
-2. 按 **播放 3D** 看實際動態，喜歡再按 **套用**。想換回去，從右上角齒輪選 **還原原始桌布**。
-3. 點左下角的六點圖示開啟桌布庫。用眼睛圖示隱藏作品，或到「已隱藏」重新顯示。
+1. Install Vibe Wallpaper on Windows with WebView2. Drag the thumbnail strip to browse. If a scene has an **Install** badge, install it first.
+2. Select **Play 3D** to see the scene move, then **Apply**. To switch back, open the gear menu and choose **Restore original wallpaper**.
+3. Open the six-dot menu at the bottom left to search the library. Use the eye icon to hide a wallpaper and the **Hidden** filter to bring it back.
 
-![桌布庫 · 搜尋、分類與匯入](docs/screenshots/zh-TW-library.jpg)
+![Wallpaper library · Search, filters and import](docs/screenshots/en-library.jpg)
 
-在桌布庫選 **匯入檔案** 開啟 `.vibe` 或 HTML，也能用 **匯入資料夾** 讀取 SDK 專案。只匯入可信任的作品。
+Choose **Import file** for `.vibe` or HTML, or **Import folder** for an SDK project. Only import work you trust.
 
-## 讓 Agent 做第一張桌布
+## Make one with your agent
 
-在這個專案開啟 Agent，貼上下面的指令。換掉第一行，就能改成你想要的場景。
+Open this repository in your coding agent and paste the prompt below. Replace the first line with your own scene.
 
 ```text
-幫我做一張 1920 × 1080 的雨夜街角桌布。街燈映在積水上，細雨往左下落，左側留給桌面圖示。
-先讀 wallpaper-kit/AGENTS.md。用內建 THREE.WebGLRenderer 畫出雨絲和水面倒影，沿用 SDK 暫停和省電事件。只用本機素材。
+Build a 1920 × 1080 rainy street corner. Reflect streetlights in puddles, let rain fall diagonally to the left, and leave space for desktop icons on the left.
+Read wallpaper-kit/AGENTS.md first. Render rain and reflections with the bundled THREE.WebGLRenderer. Respect SDK pause and power-saving events. Use local assets only.
 vibe create rainy-corner --template threejs
-建立專案後先實作場景，再依序執行以下檢查與打包指令。不要直接打包範本。
+Implement the scene in the generated project before running the checks below. Do not ship the stock template.
 vibe validate rainy-corner
 vibe screenshot rainy-corner
 vibe pack rainy-corner
-檢查 WebGL 繪製次數與錯誤碼、裁切、動畫和省電恢復。修好問題再打包，交付原始檔、預覽圖與 .vibe，等我確認後才套用。
+Check WebGL draw calls and errors, cropping, motion and resume after power saving. Fix issues before packing. Deliver editable sources, a preview and the .vibe file. Wait for my approval before applying.
 ```
 
-## 創作工具
+## Creator tools
 
-SDK v2 需要 0.7.37 以上版本。CLI 另行取得或用 Rust 編譯。截圖需要 Edge 或 Chrome。使用 App 和 CLI 都不需要 Node.js，開發主程式才需要。
+SDK v2 requires Vibe Wallpaper 0.7.37 or later. Obtain the CLI separately or build it with Rust. Screenshots use Edge or Chrome. The app and CLI run without Node.js. Building the host frontend still requires it.
 
-在專案根目錄用 PowerShell 執行。建立後先編輯 `index.html`、`style.css` 或 `main.js`，再執行後續三步。
+Run these PowerShell commands from the repository root. After creation, edit `index.html`, `style.css` or `main.js` before running the last three commands.
 
 ```powershell
 cargo build --locked --manifest-path packages/wallpaper-cli/Cargo.toml
@@ -57,12 +67,12 @@ $vibe = (Resolve-Path packages/wallpaper-cli/target/debug/vibe.exe).Path
 
 [SDK](wallpaper-kit/README.md) · [AGENTS.md](wallpaper-kit/AGENTS.md) · [Agent Skill](.agents/skills/vibe-wallpaper/SKILL.md) · [Templates](wallpaper-kit/templates) · [API](packages/wallpaper-sdk/vibe.d.ts)
 
-## 實測與限制
+## Measured performance
 
-開發版在選定場景後預載，快速滑過縮圖時會取消。GT 710 上三個已預載場景從點擊到預覽約 45–57 毫秒。另測三個場景，未預載時約 8.3–9.4 秒。這是隔離 Chromium 的單次量測，並非正式版效能保證。
+The development build preloads the selected scene. On a GT 710, three preloaded scenes took 45–57 ms from click to preview. A separate cold-start test of three scenes took 8.3–9.4 s. These are single runs in isolated Chromium. Results vary by device.
 
-## 授權與開發
+## Credits and development
 
 - [Mossmere 4.5.0 · Ethan Mollick](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) · [MIT](implementation-p4_2_5/src/mossmere/LICENSE) · [Three.js](implementation-p4_2_5/src/mossmere/LICENSE-three) · [Lucide](implementation-p4_2_5/src/mossmere/LICENSE-lucide)
-- 視覺參考 — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](implementation-p4_2_5/src/marketplace/NOTICE.txt)
+- Visual references — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](implementation-p4_2_5/src/marketplace/NOTICE.txt)
 - [Catalog](wallpapers/catalog.json) · [Architecture](docs/vibe-platform.md) · [Development](DEVELOPMENT.md) · [Atmos history & licenses](README.history.md)

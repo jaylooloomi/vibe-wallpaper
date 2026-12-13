@@ -1,9 +1,19 @@
 <h1 align="center">Vibe Wallpaper</h1>
 
 <p align="center">
-  <a href="README.md"><img src="docs/badges/zh-TW.svg" alt="繁體中文" height="20"></a>
+  <img src="docs/badges/windows.svg" alt="Windows" height="20">
+  <img src="docs/badges/rust.svg" alt="Rust" height="20">
+  <img src="docs/badges/tauri.svg" alt="Tauri 2" height="20">
+  <img src="docs/badges/webview2.svg" alt="WebView2" height="20">
+  <img src="docs/badges/javascript.svg" alt="JavaScript" height="20">
+  <img src="docs/badges/threejs.svg" alt="Three.js" height="20">
+  <img src="docs/badges/webgl.svg" alt="WebGL 2" height="20">
+</p>
+
+<p align="center">
+  <a href="README.md"><img src="docs/badges/en.svg" alt="English" height="20"></a>
+  <a href="README.zh-TW.md"><img src="docs/badges/zh-TW.svg" alt="繁體中文" height="20"></a>
   <img src="docs/badges/zh-CN.svg" alt="简体中文" height="20">
-  <a href="README.en.md"><img src="docs/badges/en.svg" alt="English" height="20"></a>
   <a href="README.ja.md"><img src="docs/badges/ja.svg" alt="日本語" height="20"></a>
   <a href="README.ko.md"><img src="docs/badges/ko.svg" alt="한국어" height="20"></a>
 </p>
