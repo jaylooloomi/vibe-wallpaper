@@ -14,18 +14,21 @@ function galleryStart(items) {
     if(!response.ok)throw Error(data.error?.code||response.status);
     return data;
   }
-  async function setPlacement(enabled){
+  /* DISPLAY_PICKER */
+  async function setPlacement(enabled,{target,revision:expected}={}){
+
     const path='/api/host/displays';
     const state=await request(path);
     if(!state.available)throw Error('HOST_UNAVAILABLE');
     const {revision,placement}=state.settings;
-    const changed=placement.enabled!==enabled;
+    if(expected!==undefined&&revision!==expected)throw Error('REVISION_CONFLICT');
+    const changed=placement.enabled!==enabled||(target&&placement.target!==target);
     if(changed){
       const updated=await request(path,{
         method:'POST',headers:{...headers,'Content-Type':'application/json'},
-        body:JSON.stringify({schemaVersion:1,expectedRevision:revision,placement:{...placement,enabled}})
+        body:JSON.stringify({schemaVersion:1,expectedRevision:revision,placement:{...placement,enabled,target:target||placement.target}})
       });
-      if(updated.settings?.placement.enabled!==enabled)throw Error('HOST_UPDATE_FAILED');
+      if(updated.settings?.placement.enabled!==enabled||(target&&updated.settings.placement.target!==target))throw Error('HOST_UPDATE_FAILED');
     }
     if(enabled)return;
     for(let i=0;i<24;i++){
@@ -39,23 +42,27 @@ function galleryStart(items) {
   }
   async function save(background,effect){
 
-    if(window.__ATMOS_NATIVE_MANAGER__ || routing){
-      const layout=await request('/api/host/layout');
-      if(layout.available && layout.settings.layout.askOnApply &&
-         !confirm(t('確認套用到目前的螢幕配置？')))return t('已取消');
-    }
+    const choice=(window.__ATMOS_NATIVE_MANAGER__||routing)?await displayChoice():{};
+    if(!choice)return t('已取消');
     snapshot=await request('/api/snapshot');
     const changes={visual:{background,effect,lockScene:true}};
     if(snapshot.desired.assetId)changes.assetId=null;
     const requestId=crypto.randomUUID();
-    const reply=await request('/api/commands',{
+    let reply;
+    try{
+      reply=await request('/api/commands',{
       method:'POST',headers:{...headers,'Content-Type':'application/json'},
       body:JSON.stringify({schemaVersion:1,type:'settings.update',requestId,expectedRevision:snapshot.revision,changes})
     });
+    }catch(error){
+      if(error.message==='REVISION_CONFLICT')await choice.undo?.();
+      throw error;
+    }
     if(!reply.ok||!reply.result?.committed||reply.result.requestId!==requestId)throw Error('儲存結果未確認');
     snapshot=await request('/api/snapshot');
     if(snapshot.desired.visual.background!==background)throw Error('設定已變更，請重新整理');
-    if(window.__ATMOS_NATIVE_MANAGER__||routing)await setPlacement(true);
+    if(window.__ATMOS_NATIVE_MANAGER__||routing)await setPlacement(true,choice);
+    choice.finish?.();
     recent.splice(0,recent.length,background,...recent.filter(k=>k!==background).slice(0,19));
     localStorage.setItem('recent',JSON.stringify(recent));
     return t('已儲存桌布');
@@ -101,6 +108,7 @@ function galleryStart(items) {
     <button lang="ja">日本語</button>
     <button lang="ko">한국어</button>
     <button hidden role="switch" aria-checked="false" id="sceneSound"><span id="soundLabel">3D 桌布音效</span></button>
+    <button hidden id="resetDisplays">下次重新選擇螢幕</button>
     <button hidden id="restore">還原原始桌布</button>
   </div></header>
   <aside><button aria-label="上一張"><svg viewBox="0 0 32 32"><path d="M22 2 8 16l14 14"/></svg></button><button aria-label="下一張"><svg viewBox="0 0 32 32"><path d="M10 2l14 14-14 14"/></svg></button></aside>
@@ -130,6 +138,7 @@ function galleryStart(items) {
   q('aside button').onclick=()=>step(-1);
   q('aside button:last-child').onclick=()=>step(1);
   document.onkeydown=e=>{
+    if(q("#displayPicker"))return;
     if(!drawer.hidden){if(e.key==='Escape')q('#close').click();return}
     if(q('#preferences').matches(':popover-open'))return;
     if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
@@ -155,6 +164,11 @@ function galleryStart(items) {
     }catch(error){msg.textContent=t('儲存未確認')+' · '+error.message}
     finally{sound.disabled=false}
   };
+  const resetDisplays=q('#resetDisplays');
+  q('#preferences').addEventListener('beforetoggle',()=>{
+    resetDisplays.hidden=!localStorage.getItem('vibe.displayChoice');
+  });
+  resetDisplays.onclick=()=>{localStorage.removeItem('vibe.displayChoice');preferences.hidePopover()};
   const restore=q('#restore');
   restore.hidden=!window.__ATMOS_NATIVE_MANAGER__&&!routing;
   restore.onclick=async()=>{
@@ -163,7 +177,7 @@ function galleryStart(items) {
     stopPreview();
     restore.disabled=apply.disabled=true;
     msg.textContent=t('還原中…');
-    try{await setPlacement(false);msg.textContent=t('已還原原始桌布')}
+    try{msg.textContent=t(await displayChoice(true)?'已還原原始桌布':'已取消')}
     catch(error){msg.textContent=t('尚未確認還原')+' · '+error.message}
     finally{restore.disabled=apply.disabled=false}
   };

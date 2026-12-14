@@ -1,6 +1,18 @@
   const languages=['zh-TW','zh-CN','en','ja','ko'];
   let locale=0;
   const words=new Map([
+    ['選擇螢幕','选择屏幕','Choose a display','画面を選択','디스플레이 선택'],
+    ['指定螢幕','指定屏幕','One display','単一画面','한 화면'],
+    ['各自獨立','各自独立','Independent','個別','개별'],
+    ['同步顯示','同步显示','Duplicate','複製','복제'],
+    ['跨螢幕延伸','跨屏延伸','Span','画面をまたぐ','확장'],
+    ['所有螢幕','所有屏幕','All displays','すべての画面','모든 화면'],
+    ['主螢幕','主屏幕','Primary','メイン','기본'],
+    ['取消','取消','Cancel','キャンセル','취소'],
+    ['還原','还原','Restore','復元','복원'],
+    ['記住選擇','记住选择','Remember my choice','選択を記憶','선택 기억'],
+    ['下次重新選擇螢幕','下次重新选择屏幕','Ask for display next time','次回画面を選択','다음에 화면 다시 선택'],
+
     ['已隱藏','已隐藏','Hidden','非表示','숨김'],
     ['隱藏','隐藏','Hide','非表示にする','숨기기'],
     ['顯示','显示','Show','表示する','표시'],
@@ -153,7 +165,7 @@
   const preferences=q('#preferences');
   const options=[...preferences.querySelectorAll('button[lang]')];
   const labels=[...root.querySelectorAll('[aria-label]')].map(el=>[el,el.getAttribute('aria-label')]);
-  const fixed=['#soundLabel','#restore','#languageLabel','#applyLabel','#pick-file','#pick-folder','#hint','#drawerTitle'].map(s=>[q(s),q(s).textContent]);
+  const fixed=['#resetDisplays','#soundLabel','#restore','#languageLabel','#applyLabel','#pick-file','#pick-folder','#hint','#drawerTitle'].map(s=>[q(s),q(s).textContent]);
   function translate(){
     document.documentElement.lang=languages[locale];
     options.forEach((option,index)=>option.setAttribute('aria-pressed',index===locale));

@@ -254,4 +254,4 @@ for(const [key] of gallery){
 }
 
 fs.copyFileSync(path.join(root,'../apps/marketplace/index.html'),path.join(dist,'marketplace.html'));
-fs.writeFileSync(path.join(dist,'gallery.js'),fs.readFileSync(path.join(dist,'particle-client.js'),'utf8')+'\n'+player+marketSource('import.js')+'('+fs.readFileSync(path.join(root,'../apps/marketplace/gallery.js'),'utf8').replace('/* LIBRARY */',()=>marketSource('library.js').replace('/* LOCALE */',()=>marketSource('locale.js'))).replace('/* GALLERY_CSS */',()=>marketSource('gallery.css'))+')('+JSON.stringify(gallery)+');');
+fs.writeFileSync(path.join(dist,'gallery.js'),fs.readFileSync(path.join(dist,'particle-client.js'),'utf8')+'\n'+player+marketSource('import.js')+'('+fs.readFileSync(path.join(root,'../apps/marketplace/gallery.js'),'utf8').replace('/* DISPLAY_PICKER */',()=>marketSource('displays.js')).replace('/* LIBRARY */',()=>marketSource('library.js').replace('/* LOCALE */',()=>marketSource('locale.js'))).replace('/* GALLERY_CSS */',()=>marketSource('gallery.css'))+')('+JSON.stringify(gallery)+');');
