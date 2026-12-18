@@ -12,7 +12,7 @@
     "schemaVersion": 1,
     "requestId": "library.move.001",
     "expectedRevision": 0,
-    "path": "D:\\My wallpapers\\Atmos Wallpaper Library"
+    "path": "D:\\My wallpapers\\Vibe Wallpaper Library"
   },
   "rules": [
     "Read current library revision immediately before moving. It is separate from appearance and placement revisions.",
@@ -22,6 +22,6 @@
     "No network paths, shell commands, runtime/store/calendar/profile directories. HTTP folder selection uses the native picker and accepts no paths.",
     "get reports offline without recreating the selected library. A saved move receipt does not prove current availability.",
     "audit checks all retained owner and offline display references. archive requires auditHash, expectedRevision and requestId. It archives only verified unreferenced pairs; changed references invalidate the audit.",
-    "Archive files are retained locally, not permanently deleted; no disk-space saving is claimed. Interrupted removals restore the active originals. Never delete archive/journal files manually while Atmos runs."
+    "Archive files are retained locally, not permanently deleted; no disk-space saving is claimed. Interrupted removals restore the active originals. Never delete archive/journal files manually while Vibe Wallpaper runs."
   ]
 }

@@ -1,7 +1,7 @@
 // Read icon resources from the installed binaries. No desktop/UI automation.
 import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {fileURLToPath} from 'node:url';import {spawnSync} from 'node:child_process';import {createHash} from 'node:crypto';
 if(process.platform!=='win32')throw Error('Windows resource extraction only');
-const root=fileURLToPath(new URL('../',import.meta.url)),config=JSON.parse(fs.readFileSync(path.join(root,'tauri.conf.json'))),install=path.join(process.env.LOCALAPPDATA,'Atmos Wallpaper'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'atmos-icon-resources-'));
+const root=fileURLToPath(new URL('../',import.meta.url)),config=JSON.parse(fs.readFileSync(path.join(root,'tauri.conf.json'))),install=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'atmos-icon-resources-'));
 const binaries=[['application',path.join(install,'atmos-wallpaper.exe')],['installer',path.join(root,'target/release/bundle/nsis',config.productName+'_'+config.version+'_x64-setup.exe')],['uninstaller',path.join(install,'uninstall.exe')]];
 function run(exe,args){const r=spawnSync(exe,args,{encoding:'utf8',windowsHide:true,timeout:45000,maxBuffer:2*1024*1024});if(r.status!==0)throw Error((r.stderr||'')+String(r.error||''));return r.stdout}
 const literal=v=>"'"+v.replaceAll("'","''")+"'";

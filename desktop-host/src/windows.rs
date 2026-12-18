@@ -47,7 +47,7 @@ pub fn named_singleton(name: &str) -> Result<OwnedHandle, String> {
         }
         if GetLastError() == ERROR_ALREADY_EXISTS {
             CloseHandle(h);
-            return Err("Atmos is already running".into());
+            return Err("Vibe Wallpaper is already running".into());
         }
         Ok(OwnedHandle(h as isize))
     }
@@ -310,7 +310,7 @@ pub fn show_error(message: &str) {
         MessageBoxW(
             null_mut(),
             wide(&format!(
-                "Atmos 無法啟動。請重新安裝或查看本機診斷紀錄。\n\n{message}"
+                "Vibe Wallpaper 無法啟動。請重新安裝或查看本機診斷紀錄。\n\n{message}"
             ))
             .as_ptr(),
             wide("Vibe Wallpaper").as_ptr(),

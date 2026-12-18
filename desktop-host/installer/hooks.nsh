@@ -5,18 +5,18 @@
       nsExec::ExecToLog '"$INSTDIR\atmos-wallpaper.exe" --screensaver-stop'
       Pop $0
       ${If} $0 != 0
-        Abort "Legacy Atmos screensaver could not close safely."
+        Abort "Legacy Vibe Wallpaper screensaver could not close safely."
       ${EndIf}
       nsExec::ExecToLog '"$INSTDIR\atmos-wallpaper.exe" --screensaver-unregister'
       Pop $0
       ${If} $0 != 0
-        Abort "Legacy Atmos screensaver selection could not be restored safely."
+        Abort "Legacy Vibe Wallpaper screensaver selection could not be restored safely."
       ${EndIf}
     ${EndIf}
     nsExec::ExecToLog '"$INSTDIR\atmos-wallpaper.exe" --quit'
     Pop $0
     ${If} $0 != 0
-      Abort "Atmos could not close safely. Exit Atmos and run the installer again."
+      Abort "Vibe Wallpaper could not close safely. Exit Vibe Wallpaper and run the installer again."
     ${EndIf}
   ${EndIf}
 !macroend
@@ -29,12 +29,12 @@
   nsExec::ExecToLog '"$INSTDIR\atmos-wallpaper.exe" --retire-legacy-screensaver'
   Pop $0
   ${If} $0 != 0
-    Abort "Legacy Atmos screensaver could not be retired safely."
+    Abort "Legacy Vibe Wallpaper screensaver could not be retired safely."
   ${EndIf}
   nsExec::ExecToLog '"$INSTDIR\atmos-wallpaper.exe" --autostart initialize'
   Pop $0
   ${If} $0 != 0
-    Abort "Atmos startup registration could not be configured."
+    Abort "Vibe Wallpaper startup registration could not be configured."
   ${EndIf}
 !macroend
 !macro NSIS_HOOK_PREUNINSTALL
@@ -42,17 +42,17 @@
     nsExec::ExecToLog '"$INSTDIR\atmos-wallpaper.exe" --retire-legacy-screensaver'
     Pop $0
     ${If} $0 != 0
-      Abort "Legacy Atmos screensaver could not be retired safely."
+      Abort "Legacy Vibe Wallpaper screensaver could not be retired safely."
     ${EndIf}
     nsExec::ExecToLog '"$INSTDIR\atmos-wallpaper.exe" --quit'
     Pop $0
     ${If} $0 != 0
-      Abort "Atmos could not close safely. Exit Atmos and uninstall again."
+      Abort "Vibe Wallpaper could not close safely. Exit Vibe Wallpaper and uninstall again."
     ${EndIf}
     nsExec::ExecToLog '"$INSTDIR\atmos-wallpaper.exe" --autostart remove'
     Pop $0
     ${If} $0 != 0
-      Abort "Atmos startup registration could not be removed."
+      Abort "Vibe Wallpaper startup registration could not be removed."
     ${EndIf}
   ${EndIf}
 !macroend

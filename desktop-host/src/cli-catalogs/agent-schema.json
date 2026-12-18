@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:atmos:agent:settings-update:1",
-  "title": "Atmos Agent settings.update v1",
+  "title": "Vibe Wallpaper Agent settings.update v1",
   "type": "object",
   "additionalProperties": false,
   "properties": {

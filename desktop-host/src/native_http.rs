@@ -433,7 +433,7 @@ impl Security {
                 Ok(Response::bytes(
                     200,
                     "text/plain; charset=utf-8",
-                    b"Atmos runtime ready. Open this address in a browser navigation.".to_vec(),
+                    b"Vibe Wallpaper runtime ready. Open this address in a browser navigation.".to_vec(),
                 ))
             } else {
                 Err(fail(403, "NAVIGATION_REQUIRED"))

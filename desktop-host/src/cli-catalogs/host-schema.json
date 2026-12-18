@@ -1,11 +1,11 @@
 {
   "apiVersion": 1,
-  "title": "Atmos host policy command schemas",
+  "title": "Vibe Wallpaper host policy command schemas",
   "schemas": {
     "layoutUpdate": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "$id": "urn:atmos:host:layout:1",
-      "title": "Atmos layout update v1",
+      "title": "Vibe Wallpaper layout update v1",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -96,7 +96,7 @@
     "audioUpdate": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "$id": "urn:atmos:host:audio:1",
-      "title": "Atmos audio update v1",
+      "title": "Vibe Wallpaper audio update v1",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -171,7 +171,7 @@
     "audioRoutingUpdate": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "$id": "urn:atmos:host:audio-routing:1",
-      "title": "Atmos audio-routing update v1",
+      "title": "Vibe Wallpaper audio-routing update v1",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -240,7 +240,7 @@
     "performanceUpdate": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "$id": "urn:atmos:host:performance:1",
-      "title": "Atmos performance update v1",
+      "title": "Vibe Wallpaper performance update v1",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -293,7 +293,7 @@
     "providerUpdate": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "$id": "urn:atmos:host:providers:1",
-      "title": "Atmos providers update v1",
+      "title": "Vibe Wallpaper providers update v1",
       "type": "object",
       "additionalProperties": false,
       "required": [

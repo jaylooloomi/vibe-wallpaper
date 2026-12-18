@@ -1,7 +1,7 @@
 // Read-only installed API/assets checks. No desired/provider/performance writes.
 import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
 import {weatherSlugs,weatherCondition} from '../../frontend/src/weather-model.mjs';
-const root=fileURLToPath(new URL('../',import.meta.url)),exe=path.join(process.env.LOCALAPPDATA,'Atmos Wallpaper/atmos-wallpaper.exe');
+const root=fileURLToPath(new URL('../',import.meta.url)),exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/atmos-wallpaper.exe');
 const result=spawnSync(exe,['--host-command','get'],{encoding:'utf8',windowsHide:true,timeout:30000});assert.equal(result.status,0);const host=JSON.parse(result.stdout);assert.ok(host.runtimeFresh&&host.runtime?.nativeAttached);
 const runs=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper/runs'),name=fs.readdirSync(runs).find(n=>n.endsWith('-'+host.runtime.pid));assert.ok(name);const journal=JSON.parse(fs.readFileSync(path.join(runs,name,'status.json'))),port=journal.events.find(e=>e.kind==='runtime-ready').detail.port;
 const get=(route,headers)=>new Promise((resolve,reject)=>{const req=http.get('http://127.0.0.1:'+port+route,{headers},res=>{const data=[];res.on('data',b=>data.push(b));res.on('end',()=>{try{assert.equal(res.statusCode,200,'Installed endpoint unavailable');resolve({bytes:Buffer.concat(data),type:res.headers['content-type']})}catch(e){reject(e)}})});req.setTimeout(20000,()=>req.destroy(Error('Installed endpoint timeout')));req.on('error',reject)});

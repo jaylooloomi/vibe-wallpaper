@@ -13,7 +13,7 @@ $scriptRoot=$PSScriptRoot
 . (Join-Path $scriptRoot 'windows-owned-processes.ps1')
 . (Join-Path $scriptRoot 'probe-gpu.ps1')
 . (Join-Path $scriptRoot 'probe-power.ps1')
-$exe=Join-Path $env:LOCALAPPDATA 'Atmos Wallpaper\atmos-wallpaper.exe'
+$exe=Join-Path $env:LOCALAPPDATA 'Vibe Wallpaper\atmos-wallpaper.exe'
 $store=Join-Path $env:LOCALAPPDATA 'io.atmos.wallpaper\store'
 $initial=& $exe --host-command get | ConvertFrom-Json
 if($LASTEXITCODE -ne 0 -or -not $initial.runtimeFresh -or -not $initial.runtime.nativeAttached){throw 'A fresh attached installed Atmos host is required'}

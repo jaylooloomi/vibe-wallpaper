@@ -99,7 +99,7 @@
     },
     "apiVersion": 1,
     "protocol": "local-json-cli",
-    "name": "Atmos Wallpaper Agent API",
+    "name": "Vibe Wallpaper Agent API",
     "commands": {
       "--agent-help": "Read this machine-readable guide and rules; does not start the wallpaper.",
       "--agent-schema": "Print the JSON Schema for settings.update.",

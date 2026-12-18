@@ -1,7 +1,7 @@
 // Real installed Windows host; fixed native CLI, no UI automation or fabricated ack.
 import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';import{spawnSync}from'node:child_process';import{fileURLToPath}from'node:url';
 if(process.platform!=='win32'||!process.argv.includes('--exercise-displays'))throw Error('Explicit Windows --exercise-displays required');
-const root=fileURLToPath(new URL('../',import.meta.url)),exe=path.join(process.env.LOCALAPPDATA,'Atmos Wallpaper/atmos-wallpaper.exe'),store=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper/store'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const root=fileURLToPath(new URL('../',import.meta.url)),exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/atmos-wallpaper.exe'),store=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper/store'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const run=(args,input)=>{const r=spawnSync(exe,args,{encoding:'utf8',windowsHide:true,input,timeout:30000});assert.equal(r.status,0,r.stderr||r.stdout);return r.stdout};
 // Broker normal app launches through Windows Shell instead of leaving the GUI
 // inside this test runner's process Job. Verify persistence in a separate process.

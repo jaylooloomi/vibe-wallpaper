@@ -146,7 +146,7 @@ fn main() {
     match run() {
         Ok(code) => std::process::exit(code),
         Err(error) => {
-            eprintln!("Atmos: {error}");
+            eprintln!("Vibe Wallpaper: {error}");
             if let Some(local) = std::env::var_os("LOCALAPPDATA") {
                 use std::io::Write;
                 let dir = std::path::PathBuf::from(local).join("io.atmos.wallpaper");
@@ -285,7 +285,7 @@ fn run() -> Result<i32, String> {
     if args == ["--host-help"] {
         println!(
             "{}",
-            json!({"schemaVersion":1,"commands":{"--list-displays":"Read physical bounds, DPI, rotation and connection identity; no wallpaper change.","--host-command get [--store ABSOLUTE_LOCAL_DIRECTORY]":"Read host settings, display topology and runtime status.","--host-command update [--store ABSOLUTE_LOCAL_DIRECTORY]":"Read one bounded JSON update from stdin. Strict CAS; no arbitrary paths or shell."},"example":{"schemaVersion":1,"expectedRevision":0,"placement":{"enabled":true,"target":"primary"}},"rules":["Read current settings revision immediately before updating.","Use primary to follow primary; otherwise use an exact selectable ID from --list-displays. IDs are connection-specific; never guess or fuzzy-match a missing display.","A conflict requires rereading and reconciliation, not blind retry.","A successful update proves saved configuration only. Poll get until runtimeFresh and nativeAttached with matching settingsRevision; renderer ack and actual visibility are separate.","enabled=false removes only the Atmos visible layer and retains its target.","Do not edit host-settings.json or live.json directly. Appearance Agent API v1 is unchanged.","Host settings use a separate revision from appearance. No automatic cross-screen fallback."],"limits":{"inputBytes":16384},"exitCodes":{"0":"completed","2":"invalid, conflict, busy or I/O error; inspect error.code"}})
+            json!({"schemaVersion":1,"commands":{"--list-displays":"Read physical bounds, DPI, rotation and connection identity; no wallpaper change.","--host-command get [--store ABSOLUTE_LOCAL_DIRECTORY]":"Read host settings, display topology and runtime status.","--host-command update [--store ABSOLUTE_LOCAL_DIRECTORY]":"Read one bounded JSON update from stdin. Strict CAS; no arbitrary paths or shell."},"example":{"schemaVersion":1,"expectedRevision":0,"placement":{"enabled":true,"target":"primary"}},"rules":["Read current settings revision immediately before updating.","Use primary to follow primary; otherwise use an exact selectable ID from --list-displays. IDs are connection-specific; never guess or fuzzy-match a missing display.","A conflict requires rereading and reconciliation, not blind retry.","A successful update proves saved configuration only. Poll get until runtimeFresh and nativeAttached with matching settingsRevision; renderer ack and actual visibility are separate.","enabled=false removes only the Vibe Wallpaper visible layer and retains its target.","Do not edit host-settings.json or live.json directly. Appearance Agent API v1 is unchanged.","Host settings use a separate revision from appearance. No automatic cross-screen fallback."],"limits":{"inputBytes":16384},"exitCodes":{"0":"completed","2":"invalid, conflict, busy or I/O error; inspect error.code"}})
         );
         return Ok(0);
     }
@@ -384,7 +384,7 @@ fn run() -> Result<i32, String> {
     let _singleton = match singleton {
         Ok(handle) => handle,
         Err(error) => {
-            if autostart && error == "Atmos is already running" {
+            if autostart && error == "Vibe Wallpaper is already running" {
                 return Ok(0);
             }
             if args.is_empty() && control::signal("manager")? {

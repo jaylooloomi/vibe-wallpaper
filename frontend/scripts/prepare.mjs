@@ -96,6 +96,7 @@ if(!bootHtml.includes('<html lang="zh-Hant">')||!bootHtml.includes('<header>'))t
 bootHtml=bootHtml.replace('<html lang="zh-Hant">','<html lang="zh-Hant" data-atmos-loading="true">');
 bootHtml=bootHtml.replace('<style>','<style>'+fs.readFileSync(path.join(root,'src/boot-visibility.css'),'utf8')+'</style><style>');
 bootHtml=bootHtml.replace('<header>',fs.readFileSync(path.join(root,'src/boot-loader.html'),'utf8').replace('__VIBE_ICON__',fs.readFileSync(path.join(root,'../desktop-host/icons/atmos.png'),'base64'))+'<header>');
+bootHtml=bootHtml.replace('森時 Atmos — 動態桌布互動原型','Vibe Wallpaper').replace('ATMOS / 場景控制台','Vibe Wallpaper / 場景控制台');
 fs.writeFileSync(path.join(dist,'index.html'),bootHtml);
 fs.writeFileSync(path.join(dist,'bridge-client.js'),fs.readFileSync(path.join(root,'src/boot-visibility.js'),'utf8')+'\n'+fs.readFileSync(path.join(dist,'bridge-client.js'),'utf8'));
 

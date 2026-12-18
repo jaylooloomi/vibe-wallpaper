@@ -1,6 +1,6 @@
 // Read-only validation against the installed native CLI; never applies an effect.
 import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';
-const exe=path.join(process.env.LOCALAPPDATA,'Atmos Wallpaper/atmos-wallpaper.exe');
+const exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/atmos-wallpaper.exe');
 const run=args=>{const r=spawnSync(exe,args,{encoding:'utf8',windowsHide:true,timeout:30000,maxBuffer:1024*1024});let value;try{value=JSON.parse(r.stdout)}catch{throw Error('Installed CLI JSON invalid')}assert.equal(r.status,0,'Installed CLI '+args[0]+' failed: '+String(value.error?.code||'UNKNOWN'));return value};
 const effects=['meteor','firefly','sakura','fireworks','galaxy'],before=run(['--get-state']),schema=run(['--agent-schema']);
 for(const effect of effects)assert.ok(schema.properties.changes.properties.visual.properties.effect.enum.includes(effect));

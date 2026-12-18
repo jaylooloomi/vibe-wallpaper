@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const exe=path.join(process.env.LOCALAPPDATA,'Atmos Wallpaper/atmos-wallpaper.exe');
+const exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/atmos-wallpaper.exe');
 const state=spawnSync(exe,['--host-command','get'],{encoding:'utf8',windowsHide:true,timeout:30000});
 assert.equal(state.status,0);const host=JSON.parse(state.stdout);assert.ok(host.runtimeFresh&&host.runtime?.nativeAttached);
 const runs=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper/runs');

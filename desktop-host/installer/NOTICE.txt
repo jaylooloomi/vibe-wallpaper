@@ -1,4 +1,4 @@
-Atmos Wallpaper
+Vibe Wallpaper
 
 This application includes separately licensed software. Bundled Python,
 Pillow, browser assets, fonts and Rust dependencies retain their

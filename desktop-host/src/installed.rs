@@ -62,7 +62,7 @@ pub fn retire_node_payload(root: &Path) -> Result<(), String> {
 pub fn verify(root: &Path) -> Result<Versions, String> {
     let manifest_path = root.join("payload-manifest.json");
     if fs::metadata(&manifest_path)
-        .map_err(|_| "Bundled payload is missing; reinstall Atmos")?
+        .map_err(|_| "Bundled payload is missing; reinstall Vibe Wallpaper")?
         .len()
         > 4 * 1024 * 1024
     {

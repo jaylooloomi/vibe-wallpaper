@@ -13,7 +13,7 @@ const args = process.argv.slice(2);
 if (process.platform !== 'win32' || (args.length && (args.length !== 2 || args[0] !== '--install-root'))) {
     throw Error('Windows only. Usage: test-library-installed.mjs [--install-root DIRECTORY]');
 }
-const install = fs.realpathSync(args[1] || path.join(process.env.LOCALAPPDATA, 'Atmos Wallpaper'));
+const install = fs.realpathSync(args[1] || path.join(process.env.LOCALAPPDATA, 'Vibe Wallpaper'));
 const exe = path.join(install, 'atmos-wallpaper.exe');
 const payload = path.join(install, 'payload');
 const app = path.join(payload, 'app');

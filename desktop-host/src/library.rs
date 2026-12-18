@@ -98,7 +98,7 @@ pub(crate) fn choose_folder() -> Result<Option<PathBuf>, String> {
             return Err("LIBRARY_DIALOG_UNAVAILABLE".into());
         }
         let title =
-            wide("選擇 Atmos 桌布素材庫的位置 / Choose a parent folder for the Atmos library");
+            wide("選擇 Vibe Wallpaper 素材庫的位置 / Choose a parent folder for the Vibe Wallpaper library");
         let mut display = vec![0u16; 32768];
         let info = BROWSEINFOW {
             hwndOwner: null_mut(),

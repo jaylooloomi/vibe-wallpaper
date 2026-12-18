@@ -1885,12 +1885,12 @@ window.AtmosI18nCatalog = {
       "ja": "依頼を入力 → プロンプトを作成・コピー → 外部 AI に貼り付け。このページは AI を呼び出したり背景を自動更新したりしません。鍵や個人の予定は入力しないでください。",
       "ko": "요청 입력 → 프롬프트 생성 및 복사 → 외부 AI에 붙여넣기. 이 페이지는 AI를 호출하거나 배경을 자동 업데이트하지 않습니다. 키나 개인 일정을 입력하지 마세요."
     },
-    "森時 Atmos — 動態桌布互動原型": {
-      "zh-TW": "森時 Atmos — 動態桌布互動原型",
-      "zh-CN": "森时 Atmos — 动态壁纸交互原型",
-      "en": "Atmos — Interactive Dynamic Wallpaper",
-      "ja": "Atmos — 動く壁紙のインタラクティブプロトタイプ",
-      "ko": "Atmos — 인터랙티브 동적 배경화면"
+    "Vibe Wallpaper — 動態桌布互動原型": {
+      "zh-TW": "Vibe Wallpaper — 動態桌布互動原型",
+      "zh-CN": "Vibe Wallpaper — 动态壁纸交互原型",
+      "en": "Vibe Wallpaper — Interactive Dynamic Wallpaper",
+      "ja": "Vibe Wallpaper — 動く壁紙のインタラクティブプロトタイプ",
+      "ko": "Vibe Wallpaper — 인터랙티브 동적 배경화면"
     },
     "瀏覽器原型 · 未安裝為系統桌布": {
       "zh-TW": "瀏覽器原型 · 未安裝為系統桌布",
@@ -1899,12 +1899,12 @@ window.AtmosI18nCatalog = {
       "ja": "ブラウザープロトタイプ・OS 壁紙として未インストール",
       "ko": "브라우저 프로토타입 · OS 배경화면으로 설치되지 않음"
     },
-    "ATMOS / 場景控制台": {
-      "zh-TW": "ATMOS / 場景控制台",
-      "zh-CN": "ATMOS / 场景控制台",
-      "en": "ATMOS / Scene console",
-      "ja": "ATMOS / 風景コントロール",
-      "ko": "ATMOS / 장면 제어"
+    "Vibe Wallpaper / 場景控制台": {
+      "zh-TW": "Vibe Wallpaper / 場景控制台",
+      "zh-CN": "Vibe Wallpaper / 场景控制台",
+      "en": "Vibe Wallpaper / Scene console",
+      "ja": "Vibe Wallpaper / 風景コントロール",
+      "ko": "Vibe Wallpaper / 장면 제어"
     },
     "拖曳時鐘 ↔": {
       "zh-TW": "拖曳時鐘 ↔",

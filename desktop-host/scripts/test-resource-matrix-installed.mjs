@@ -70,7 +70,7 @@ export function requestCollectorStop(output,phase) {
 }
 function checkedOutput(output,recover) {
   if(!path.isAbsolute(output) || output.startsWith('\\\\') || isInside(repo,output))fail('MATRIX_PRIVATE_OUTPUT_REQUIRED');
-  for(const protectedRoot of [process.env.LOCALAPPDATA&&path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper'),process.env.LOCALAPPDATA&&path.join(process.env.LOCALAPPDATA,'Atmos Wallpaper')].filter(Boolean)){
+  for(const protectedRoot of [process.env.LOCALAPPDATA&&path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper'),process.env.LOCALAPPDATA&&path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper')].filter(Boolean)){
     if(isInside(protectedRoot,output))fail('MATRIX_PRIVATE_OUTPUT_REQUIRED');
   }
   checkedDirectoryAncestors(output,'MATRIX_OUTPUT_LINK_OR_FILE');
@@ -351,7 +351,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const options=parseResourceMatrixArgs(process.argv.slice(2)),controller=new AbortController(),stop=()=>controller.abort();
     process.once('SIGINT',stop);process.once('SIGTERM',stop);
     try {
-      const executable=path.join(process.env.LOCALAPPDATA,'Atmos Wallpaper/atmos-wallpaper.exe');
+      const executable=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/atmos-wallpaper.exe');
       const result=await runResourceMatrix({...options,adapter:installedAdapter({executable,output:options.output}),signal:controller.signal});
       console.log(JSON.stringify(result,null,2));if(!(result.passed||result.recovered))process.exitCode=1;
     }finally{process.removeListener('SIGINT',stop);process.removeListener('SIGTERM',stop);}

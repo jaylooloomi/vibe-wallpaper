@@ -468,7 +468,7 @@ impl Control {
                             let Some(selected) = selected else {
                                 return Ok(None);
                             };
-                            selected.join("Atmos Wallpaper Library")
+                            selected.join("Vibe Wallpaper Library")
                         } else {
                             crate::library_move::default_path(&store)
                         };

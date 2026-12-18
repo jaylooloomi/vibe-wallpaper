@@ -72,7 +72,7 @@ pub fn quit() -> Result<(), String> {
             CloseHandle(h);
         }
         if start.elapsed() > Duration::from_secs(20) {
-            return Err("Atmos did not close within 20 seconds".into());
+            return Err("Vibe Wallpaper did not close within 20 seconds".into());
         }
         std::thread::sleep(Duration::from_millis(100));
     }

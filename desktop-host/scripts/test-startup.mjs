@@ -5,7 +5,7 @@ import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} fro
 if(process.platform!=='win32'||!process.argv.includes('--configure-login-startup'))throw Error('Explicit --configure-login-startup required');
 const root=fileURLToPath(new URL('../',import.meta.url)),config=JSON.parse(fs.readFileSync(path.join(root,'tauri.conf.json')));
 const setup=path.join(root,'target/release/bundle/nsis',config.productName+'_'+config.version+'_x64-setup.exe');
-const dir=path.join(process.env.LOCALAPPDATA,'Atmos Wallpaper'),exe=path.join(dir,'atmos-wallpaper.exe'),data=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper');
+const dir=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper'),exe=path.join(dir,'atmos-wallpaper.exe'),data=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper');
 const env={...process.env,PATH:path.join(process.env.SystemRoot,'System32')+path.delimiter+process.env.SystemRoot};delete env.NODE_OPTIONS;delete env.PYTHONPATH;delete env.PYTHONHOME;
 const ps=path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe');
 function run(file,args,options={}){const r=spawnSync(file,args,{env,encoding:'utf8',windowsHide:true,timeout:180000,maxBuffer:4*1024*1024,...options});assert.equal(r.status,0,(r.stderr||'')+(r.stdout||'')+String(r.error||''));return r.stdout}

@@ -124,7 +124,7 @@ try {
         -not (Test-SameOrBelow $run $privateBase)) { throw 'PRIVATE_RUN_DIRECTORY_REQUIRED' }
     $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..')).TrimEnd([char[]]'\/')
     if ((Test-SameOrBelow $run $repo) -or (Test-SameOrBelow $repo $run)) { throw 'REPOSITORY_REJECTED' }
-    foreach ($relative in @('Atmos Wallpaper', 'io.atmos.wallpaper')) {
+    foreach ($relative in @('Vibe Wallpaper', 'io.atmos.wallpaper')) {
         $installed = [IO.Path]::GetFullPath((Join-Path $env:LOCALAPPDATA $relative)).TrimEnd([char[]]'\/')
         if ((Test-SameOrBelow $run $installed) -or (Test-SameOrBelow $installed $run)) { throw 'INSTALLED_DIRECTORY_REJECTED' }
     }
