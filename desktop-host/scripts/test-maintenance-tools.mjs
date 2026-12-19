@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+
+const scripts=fileURLToPath(new URL('./',import.meta.url));
+test('inventory follows frontend imports into core without scanning installed data',()=>{
+  const result=spawnSync(process.execPath,[path.join(scripts,'inventory-node-runtime.mjs')],{encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
+  const data=JSON.parse(result.stdout);
+  const paths=new Set(data.modules.map(m=>m.path));
+  assert.equal(data.summary.sourceModules,paths.size);
+  for(const file of [...data.entries,'frontend/src/http-transport.mjs','core/src/state.mjs'])assert.ok(paths.has(file),file);
+  assert.ok(data.builtins.includes('node:fs'));
+  assert.ok(data.nativeLaunchSites.some(m=>m.path==='desktop-host/src/runtime.rs'));
+});
+
+test('manifest hashes only staged bytes and protects provenance and local edits',t=>{
+  const cwd=fs.mkdtempSync(path.join(os.tmpdir(),'vibe-index-'));
+  t.after(()=>fs.rmSync(cwd,{recursive:true,force:true}));
+  const run=(cmd,...args)=>spawnSync(cmd,args,{cwd,encoding:'utf8',windowsHide:true});
+  const git=(...args)=>{
+    const r=run(process.env.ATMOS_GIT||'git',...args);
+    assert.equal(r.status,0,r.stderr);
+  };
+  const script='desktop-host/scripts/refresh-source-manifest.mjs';
+  const generate=(...args)=>run(process.execPath,script,...args);
+  fs.mkdirSync(path.join(cwd,'desktop-host/scripts'),{recursive:true});
+  fs.copyFileSync(path.join(scripts,path.basename(script)),path.join(cwd,script));
+  const file=path.join(cwd,'SOURCE-MANIFEST.json');
+  const provenance='a'.repeat(64);
+  fs.writeFileSync(file,JSON.stringify({source_release_sha256:provenance,files:[]}));
+  git('init','-q');
+  git('add','SOURCE-MANIFEST.json');
+  git('-c','user.name=Fixture','-c','user.email=test@example.invalid','commit','-qm','baseline');
+  const body=Buffer.alloc(300001,0);
+  body[100]=10;
+  const binary=path.join(cwd,'a file.bin');
+  fs.writeFileSync(binary,body);
+  fs.writeFileSync(path.join(cwd,'empty'),'');
+  git('add','a file.bin','empty');
+  fs.writeFileSync(binary,'unstaged');
+  assert.match(generate('--check').stderr,/MANIFEST_STALE/);
+  const result=generate();
+  assert.equal(result.status,0,result.stderr);
+  const data=JSON.parse(fs.readFileSync(file));
+  assert.equal(data.source_release_sha256,provenance);
+  assert.equal(data.files.length,2);
+  assert.equal(data.files[0].sha256,createHash('sha256').update(body).digest('hex'));
+  assert.equal(data.files[1].bytes,0);
+  git('add','SOURCE-MANIFEST.json');
+  assert.equal(generate('--check').status,0);
+  fs.writeFileSync(file,'{}');
+  assert.match(generate().stderr,/MANIFEST_UNSTAGED_EDITS/);
+  assert.equal(fs.readFileSync(file,'utf8'),'{}');
+  git('add','SOURCE-MANIFEST.json');
+  assert.match(generate().stderr,/MANIFEST_PROVENANCE_CHANGED/);
+});

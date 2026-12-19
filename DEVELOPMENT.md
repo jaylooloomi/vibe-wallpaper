@@ -97,3 +97,18 @@ The Rust/Tauri crate stays at [desktop-host](./desktop-host) to preserve upgrade
 Edit [runtime/artwork/assets](runtime/artwork/assets) and update the byte sizes and SHA-256 hashes in [manifest.json](runtime/artwork/manifest.json). Keep the flat assets/ URLs for saved wallpapers, CSS and offline exports. Include the font license. Run node scripts/prepare.mjs from frontend before testing.
 
 Keep frontend/legacy/prototype-v8.1-frozen unchanged. The legacy core exporter uses that snapshot. Frontend preparation reads five template files from it and loads artwork only from the runtime directory. Windows packaging maps runtime/artwork to app/frontend/legacy/prototype-v8.1-frozen for compatibility.
+
+## 來源維護工具
+
+在儲存庫根目錄先暫存預計提交的來源，再執行下列命令。
+
+```powershell
+node desktop-host/scripts/refresh-source-manifest.mjs
+git add SOURCE-MANIFEST.json
+node desktop-host/scripts/refresh-source-manifest.mjs --check
+node --test desktop-host/scripts/test-maintenance-tools.mjs
+```
+
+清單使用 Git 暫存區的原始位元組並保留原始發行來源雜湊。重新暫存來源後要重新產生清單。若清單有未暫存修改，請先檢查差異。
+
+執行 `node desktop-host/scripts/inventory-node-runtime.mjs` 可取得 JSON，盤點前端及核心的靜態相依、Worker、API 字串和 Rust 中可能啟動 Node 的位置。此工具只讀取原始碼，無法判定正式安裝版是否實際啟動 Node。

@@ -29,9 +29,9 @@
     },
     {
       "path": "DEVELOPMENT.md",
-      "bytes": 9341,
-      "sha256": "2b20d8453a3e8c1b280bec4403494a84f11d7b1300c694de8730454783cde944",
-      "git_blob_sha": "e032c3cdd6cd4902d2bf2b487f05c65429c82179"
+      "bytes": 10110,
+      "sha256": "4e6a4f1de340087c7554c7f4c1103e9666a8a3b871f86e0afa1385780c9491b1",
+      "git_blob_sha": "5c3243dda0bd4925acc8d6152422500a2682c386"
     },
     {
       "path": "README.ja.md",
@@ -730,6 +730,12 @@
       "git_blob_sha": "89622ab7dff399302cf21c1f3866b2944c8dae6c"
     },
     {
+      "path": "desktop-host/scripts/inventory-node-runtime.mjs",
+      "bytes": 2980,
+      "sha256": "4c9f1a3a555646dc77d333abfa054bde950f5e3d265509fcb0afd02e859e1aa3",
+      "git_blob_sha": "41164f22e6823e7d8d67947d7da6327791a3c69e"
+    },
+    {
       "path": "desktop-host/scripts/measure-installed-soak.ps1",
       "bytes": 11918,
       "sha256": "9c638827c88cf8bd1e012cf5deb2c84815dd8ab07bc143d03585ab62cba70d65",
@@ -770,6 +776,12 @@
       "bytes": 14778,
       "sha256": "ffca05c388d567cbbccaa05d889c33e42152445267292d9b7df1212fa0a1a8a0",
       "git_blob_sha": "5e1d90607d2cf4cd90105b4203a3f100ca84031b"
+    },
+    {
+      "path": "desktop-host/scripts/refresh-source-manifest.mjs",
+      "bytes": 3073,
+      "sha256": "e5317827d8de68a9058161c15dc432065ea3d4559ab7c8cc220af6f37beed9eb",
+      "git_blob_sha": "614ecb29e86454023edb2eb3871a26f0b138b323"
     },
     {
       "path": "desktop-host/scripts/release-plan.mjs",
@@ -872,6 +884,12 @@
       "bytes": 9768,
       "sha256": "b37e951f87093e69f76748578ccc6866fa834ad99e690c24c4196b830965eb4c",
       "git_blob_sha": "2a455004c2dff289ac0de434c20babc78104fb5f"
+    },
+    {
+      "path": "desktop-host/scripts/test-maintenance-tools.mjs",
+      "bytes": 3021,
+      "sha256": "8b44152602d1c00240b538c998d5c94a50c57948570ef25de038e0217d304c45",
+      "git_blob_sha": "b55db881bf6057855f93764da498a231c3b282ef"
     },
     {
       "path": "desktop-host/scripts/test-memory-lifecycle.mjs",
