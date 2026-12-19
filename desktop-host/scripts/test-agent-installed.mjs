@@ -1,7 +1,7 @@
 // Explicit installed native CLI integration. No UI automation or fabricated ack.
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
 if(process.platform!=='win32'||!process.argv.includes('--apply-and-restore'))throw Error('Explicit --apply-and-restore required');
-const root=fileURLToPath(new URL('../',import.meta.url)),exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/atmos-wallpaper.exe');
+const root=fileURLToPath(new URL('../',import.meta.url)),exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/vibe-wallpaper.exe');
 const scratch=path.join(process.env.LOCALAPPDATA,'AtmosWallpaper/installer-validation/agent-'+Date.now());fs.mkdirSync(scratch,{recursive:true});
 const run=(args,code=0)=>{let r;for(let attempt=0;attempt<5;attempt++){r=spawnSync(exe,args,{encoding:'utf8',windowsHide:true,timeout:45000,maxBuffer:2*1024*1024});if(r.status!==4||code===4)break;Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,100)}assert.equal(r.status,code,r.stdout+r.stderr+String(r.error||''));return JSON.parse(r.stdout)};
 const write=(name,c)=>{const file=path.join(scratch,name+'.json');fs.writeFileSync(file,JSON.stringify(c));return file};

@@ -220,8 +220,8 @@ mod tests {
     #[test]
     fn quotes_spaces_and_unicode_without_shell() {
         assert_eq!(
-            command_for(Path::new(r"C:\測試 App\atmos-wallpaper.exe")).unwrap(),
-            "\"C:\\測試 App\\atmos-wallpaper.exe\" --autostart-launch"
+            command_for(Path::new(r"C:\測試 App\vibe-wallpaper.exe")).unwrap(),
+            "\"C:\\測試 App\\vibe-wallpaper.exe\" --autostart-launch"
         );
     }
     #[test]

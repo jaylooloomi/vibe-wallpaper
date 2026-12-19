@@ -24,7 +24,7 @@ if(!$SkipBuild){
   if($LASTEXITCODE -ne 0){throw 'Rust build failed'}
  } finally {$env:TAURI_CONFIG=$previousConfig}
 }
-$exe=Join-Path $hostRoot 'target\debug\atmos-wallpaper.exe'
+$exe=Join-Path $hostRoot 'target\debug\vibe-wallpaper.exe'
 if(!(Test-Path -LiteralPath $exe)){throw 'Build the prototype first'}
 $localRoot=Join-Path $env:LOCALAPPDATA 'AtmosWallpaper\native-prototype'
 $status=Join-Path $localRoot ('runs\'+(Get-Date -Format 'yyyyMMdd-HHmmss')+'\status.json')

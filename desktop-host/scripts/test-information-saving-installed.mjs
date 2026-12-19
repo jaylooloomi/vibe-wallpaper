@@ -1,7 +1,7 @@
 // Reversible installed-host A/B/A. No UI automation; renderer reports are produced only by WebViews.
 import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';import {spawn,spawnSync} from 'node:child_process';import {randomUUID} from 'node:crypto';import {fileURLToPath} from 'node:url';import {analyzeDirectory} from './analyze-soak.mjs';
 if(!process.argv.includes('--run'))throw Error('Explicit --run required');
-const root=fileURLToPath(new URL('../',import.meta.url)),exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/atmos-wallpaper.exe'),store=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper/store'),privateRoot=path.join(process.env.LOCALAPPDATA,'AtmosWallpaper','information-saving-'+Date.now());fs.mkdirSync(privateRoot,{recursive:true});
+const root=fileURLToPath(new URL('../',import.meta.url)),exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/vibe-wallpaper.exe'),store=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper/store'),privateRoot=path.join(process.env.LOCALAPPDATA,'AtmosWallpaper','information-saving-'+Date.now());fs.mkdirSync(privateRoot,{recursive:true});
 const run=(args,input)=>{const r=spawnSync(exe,args,{encoding:'utf8',windowsHide:true,input,timeout:30000});assert.equal(r.status,0,'NATIVE_COMMAND_FAILED');return JSON.parse(r.stdout)},sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const initial=run(['--performance-command','get']).settings,host=run(['--host-command','get']);assert.ok(host.runtimeFresh&&host.runtime.nativeAttached);const hostPid=host.runtime.pid;let ownedRevision=initial.revision;
 fs.writeFileSync(path.join(privateRoot,'original-performance.json'),JSON.stringify(initial));

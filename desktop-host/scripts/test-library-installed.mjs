@@ -14,7 +14,7 @@ if (process.platform !== 'win32' || (args.length && (args.length !== 2 || args[0
     throw Error('Windows only. Usage: test-library-installed.mjs [--install-root DIRECTORY]');
 }
 const install = fs.realpathSync(args[1] || path.join(process.env.LOCALAPPDATA, 'Vibe Wallpaper'));
-const exe = path.join(install, 'atmos-wallpaper.exe');
+const exe = path.join(install, 'vibe-wallpaper.exe');
 const payload = path.join(install, 'payload');
 const app = path.join(payload, 'app');
 const python = path.join(payload, 'runtime/python/python.exe');

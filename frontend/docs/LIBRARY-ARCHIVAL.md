@@ -11,8 +11,8 @@ A durable pending intent is saved before removals. Reads fail with `LIBRARY_RECO
 CLI examples (local Windows app):
 
 ```
-atmos-wallpaper.exe --library-command audit
-atmos-wallpaper.exe --library-command archive
+vibe-wallpaper.exe --library-command audit
+vibe-wallpaper.exe --library-command archive
 ```
 
 `archive` reads JSON stdin:

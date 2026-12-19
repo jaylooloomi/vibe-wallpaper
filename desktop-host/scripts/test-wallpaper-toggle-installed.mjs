@@ -1,6 +1,6 @@
 // Exercises the same authenticated API used by the manager. No UI automation.
 import fs from 'node:fs';import path from 'node:path';import http from 'node:http';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
-const root=fileURLToPath(new URL('../',import.meta.url)),exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/atmos-wallpaper.exe'),store=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper/store');
+const root=fileURLToPath(new URL('../',import.meta.url)),exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/vibe-wallpaper.exe'),store=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper/store');
 const run=(args)=>{const r=spawnSync(exe,args,{encoding:'utf8',windowsHide:true,timeout:30000});assert.equal(r.status,0,'NATIVE_COMMAND_FAILED');return JSON.parse(r.stdout)};
 const before=run(['--host-command','get']);assert.ok(before.runtimeFresh&&before.runtime.nativeAttached,'Start with an attached wallpaper');const initial=before.settings.placement,pid=before.runtime.pid;
 const configs=['live.json','display-layout.json','host-startup.json','audio-settings.json'].filter(n=>fs.existsSync(path.join(store,n))).map(n=>[n,fs.readFileSync(path.join(store,n))]);

@@ -9,12 +9,12 @@ import { fileURLToPath } from 'node:url';
 
 const host = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(host, '..');
-const candidate = process.env.ATMOS_NATIVE_CANDIDATE || path.join(host, 'target/debug/atmos-wallpaper.exe');
+const candidate = process.env.ATMOS_NATIVE_CANDIDATE || path.join(host, 'target/debug/vibe-wallpaper.exe');
 const python = process.env.ATMOS_EMBEDDED_PYTHON_DIR || path.join(host, 'payload/runtime/python');
 const temp = fs.realpathSync(os.tmpdir());
 const root = fs.mkdtempSync(path.join(temp, 'atmos-native-installcheck-'));
 const payload = path.join(root, 'payload');
-const exe = path.join(root, 'atmos-wallpaper.exe');
+const exe = path.join(root, 'vibe-wallpaper.exe');
 const files = [];
 const staticIndex = 'app/implementation-p4_2_5/dist/index.html';
 

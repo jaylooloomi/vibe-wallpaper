@@ -11,11 +11,11 @@ The manager can save the currently committed appearance, apply a saved entry or 
 Native commands:
 
 ```
-atmos-wallpaper.exe --appearance-help
-atmos-wallpaper.exe --preset-command get
-atmos-wallpaper.exe --preset-command save
-atmos-wallpaper.exe --preset-command apply
-atmos-wallpaper.exe --preset-command delete
+vibe-wallpaper.exe --appearance-help
+vibe-wallpaper.exe --preset-command get
+vibe-wallpaper.exe --preset-command save
+vibe-wallpaper.exe --preset-command apply
+vibe-wallpaper.exe --preset-command delete
 ```
 
 Mutations read JSON on stdin (16 KiB maximum). Each also supports `--store ABSOLUTE_LOCAL_DIRECTORY`; independent display mode additionally requires `--target display-<exact 64 hex ID>`. Shared mode uses the shared catalog. Read the current scope and catalog before creating an intent.

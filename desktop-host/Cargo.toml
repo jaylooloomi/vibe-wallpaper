@@ -1,6 +1,6 @@
 [package]
 name = "atmos-wallpaper-desktop"
-version = "0.7.39"
+version = "0.7.40"
 edition = "2021"
 publish = false
 description = "Vibe Wallpaper Windows desktop host"
@@ -13,7 +13,7 @@ http-fixture = ["native-core"]
 native-runtime = ["native-core"]
 
 [[bin]]
-name = "atmos-wallpaper"
+name = "vibe-wallpaper"
 path = "src/main.rs"
 
 [[bin]]

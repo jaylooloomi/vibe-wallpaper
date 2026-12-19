@@ -1,4 +1,4 @@
-# Atmos Wallpaper Windows 0.7.36
+# Vibe Wallpaper Windows 0.7.40
 
 **目前已移除螢幕保護功能。** 設定分為桌面元件／系統設定／沉浸體驗三個分頁；下方版本記錄中的 `.scr` 與螢幕保護均屬歷史功能。[移除與安全升級清理](docs/SCREENSAVER-REMOVAL-2026-11-06.md)。
 
@@ -28,9 +28,9 @@ Tauri 2＋Rust、Windows x64，提供單目標、各螢幕獨立、重複與全�
 
 0.7.2 已將天氣元件顯示開關、資料更新狀態與「顯示並定位元件」整合到資料來源區，並拉開螢幕保護按鈕間距。本機已完成保留設定的安裝更新、實際資源比對及原生回報檢查，見 [更新驗證](docs/WEATHER-CONTROLS-UPGRADE-2026-11-05.md)。
 
-執行 `Atmos Wallpaper_0.7.36_x64-setup.exe`，完成頁預設勾選啟動 Atmos；按完成後依已保存目標套用桌布，新安裝預設跟隨主螢幕。安裝器包含隔離的 Python＋Pillow，以及官方離線 WebView2 安裝程式；一般使用者不必另外安裝 Node、Python 或 Lively，也不需要 Rust 開發工具。
+執行 `Vibe-Wallpaper_0.7.40_x64-setup.exe`，完成頁預設勾選啟動 Atmos；按完成後依已保存目標套用桌布，新安裝預設跟隨主螢幕。安裝器包含隔離的 Python＋Pillow，以及官方離線 WebView2 安裝程式；一般使用者不必另外安裝 Node、Python 或 Lively，也不需要 Rust 開發工具。
 
-- 在目前使用者範圍安裝，預設 `%LOCALAPPDATA%\Atmos Wallpaper`；不新增系統 PATH 或 Windows Service。
+- 在目前使用者範圍安裝，預設 `%LOCALAPPDATA%\Vibe Wallpaper`；不新增系統 PATH 或 Windows Service。
 - 系統匣「開啟管理頁」調整設定，按「套用變更」保存；再次啟動 Atmos 捷徑也會開啟現有管理頁。
 - 系統匣「退出並還原桌布」移除 Atmos 自有層，顯示原桌布。正式啟動沒有原型的十分鐘期限。
 - 使用 Windows「應用程式與功能」解除安裝。更新／解除安裝會先正常關閉這份 Atmos，不以通用程序名稱終止 Node、Python 或其他桌布軟體。
@@ -67,11 +67,11 @@ payload 包含經驗證的前端資產、凍結素材、內嵌 Python／Pillow�
 已安裝的程式提供以下原生 CLI，不需要 UI 自動化：
 
 ```powershell
-& "$env:LOCALAPPDATA\Atmos Wallpaper\atmos-wallpaper.exe" --check-install
-& "$env:LOCALAPPDATA\Atmos Wallpaper\atmos-wallpaper.exe" --inspect-desktop
-& "$env:LOCALAPPDATA\Atmos Wallpaper\atmos-wallpaper.exe" --manager
-& "$env:LOCALAPPDATA\Atmos Wallpaper\atmos-wallpaper.exe" --quit
-& "$env:LOCALAPPDATA\Atmos Wallpaper\atmos-wallpaper.exe" --autostart status
+& "$env:LOCALAPPDATA\Vibe Wallpaper\vibe-wallpaper.exe" --check-install
+& "$env:LOCALAPPDATA\Vibe Wallpaper\vibe-wallpaper.exe" --inspect-desktop
+& "$env:LOCALAPPDATA\Vibe Wallpaper\vibe-wallpaper.exe" --manager
+& "$env:LOCALAPPDATA\Vibe Wallpaper\vibe-wallpaper.exe" --quit
+& "$env:LOCALAPPDATA\Vibe Wallpaper\vibe-wallpaper.exe" --autostart status
 ```
 
 `--check-install` 驗證 payload 與內嵌 Python／Pillow，不套用桌布。`--quit` 使用同使用者、同 session、同執行檔路徑的原生 event 關閉自身實例，不暴露網頁 shell／檔案權限。

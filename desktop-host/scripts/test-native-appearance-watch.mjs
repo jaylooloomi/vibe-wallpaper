@@ -1,7 +1,7 @@
 // Explicit finite native watcher sessions in fresh synthetic stores only.
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {spawn,spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
-const repo=fileURLToPath(new URL('../../',import.meta.url)),exe=process.env.ATMOS_NATIVE_CANDIDATE||path.join(repo,'desktop-host/target/debug/atmos-wallpaper.exe'),legacy=path.join(repo,'frontend/src/agent-cli.mjs');
+const repo=fileURLToPath(new URL('../../',import.meta.url)),exe=process.env.ATMOS_NATIVE_CANDIDATE||path.join(repo,'desktop-host/target/debug/vibe-wallpaper.exe'),legacy=path.join(repo,'frontend/src/agent-cli.mjs');
 assert.equal(process.platform,'win32');assert.ok(fs.existsSync(exe));assert.equal(fs.existsSync(path.join(path.dirname(exe),'payload')),false);
 const env={...process.env,PATH:'',NODE_OPTIONS:'--invalid-node-option',NODE_PATH:'Z:/missing-runtime'};
 const command=(id='watch.1',revision=0,effect='rain')=>({schemaVersion:1,type:'settings.update',requestId:id,expectedRevision:revision,changes:{visual:{effect}}});

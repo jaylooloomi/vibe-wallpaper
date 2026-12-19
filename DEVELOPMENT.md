@@ -84,7 +84,7 @@ P1 同流程去重、完整 payload manifest 與負向驗收已實作，量測�
 
 發版入口依序執行完整 verify、原生 gate、暫存 payload 及安裝自檢，再建置 NSIS。原生 gate 可從 repo 根目錄執行 `node desktop-host/scripts/verify-native-runtime.mjs`。請先在 `frontend` 執行 `node scripts/prepare.mjs --assets-only`，並備妥 Rust 建置所需的 `desktop-host/payload` 目錄。gate 會編譯正式預設與 fixture，執行契約差異測試及隱藏 WebView2 驗證。
 
-`node desktop-host/scripts/test-native-install-check.mjs` 預設使用 `desktop-host/target/debug/atmos-wallpaper.exe` 與 `desktop-host/payload/runtime/python`。`node desktop-host/scripts/test-library-installed.mjs --install-root <暫存安裝目錄>` 使用旁邊有 payload 的候選執行檔、獨立 store 與 Rust loopback worker。受測執行檔使用空 PATH。
+`node desktop-host/scripts/test-native-install-check.mjs` 預設使用 `desktop-host/target/debug/vibe-wallpaper.exe` 與 `desktop-host/payload/runtime/python`。`node desktop-host/scripts/test-library-installed.mjs --install-root <暫存安裝目錄>` 使用旁邊有 payload 的候選執行檔、獨立 store 與 Rust loopback worker。受測執行檔使用空 PATH。
 
 [0.7.36 驗證摘要](desktop-host/docs/NATIVE-RUNTIME-INTEGRATION-PLAN.md) 分開記錄來源驗證、先前安裝驗收及待驗證項目。
 

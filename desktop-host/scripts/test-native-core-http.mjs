@@ -26,7 +26,7 @@ const repo = fileURLToPath(new URL('../../', import.meta.url));
 const app = path.join(repo, 'frontend');
 const prototype = path.join(repo, 'runtime/artwork');
 const exe = process.env.ATMOS_CORE_HTTP_CANDIDATE ||
-    path.join(repo, 'desktop-host/target/debug/atmos-wallpaper.exe');
+    path.join(repo, 'desktop-host/target/debug/vibe-wallpaper.exe');
 const python = process.env.ATMOS_PYTHON || 'C:/Python314/python.exe';
 const left = 'display-' + 'a'.repeat(64);
 const right = 'display-' + 'b'.repeat(64);
@@ -587,7 +587,7 @@ test('native weather, feeds and focus preserve legacy status and session boundar
         seed(root);
         return {
             providersService: createProvidersService({
-                root, executable: path.join(path.dirname(exe), 'atmos-wallpaper.exe'), run: () => null,
+                root, executable: path.join(path.dirname(exe), 'vibe-wallpaper.exe'), run: () => null,
                 fetcher: () => { throw Error('offline fixture'); },
             }),
             dailyFeedsService: createDailyFeeds({ root, fetcher: () => { throw Error('disabled fixture fetched'); } }),
@@ -732,7 +732,7 @@ test('candidate timer rotates only its configured independent scope and deduplic
 
 test('native control envelopes and errors match the legacy router and wrappers', async t => {
     const f = await fixture(t, root => {
-        const executable = path.join(path.dirname(exe), 'atmos-wallpaper.exe');
+        const executable = path.join(path.dirname(exe), 'vibe-wallpaper.exe');
         const run = (args, value) => {
             const child = spawnSync(exe, args, { input: value, encoding: 'utf8', windowsHide: true });
             assert.ifError(child.error);

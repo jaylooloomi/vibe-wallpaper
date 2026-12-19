@@ -3,7 +3,7 @@
 `--watch-json` 是明確啟用的本機命令，不是常駐服務或預設開機功能；它不啟動桌布、不刷新網頁，也不監看內部 `live.json`。既有 `--apply-json`、JSON Schema、CAS、requestId 與 durable receipt 規則完全沿用。
 
 ```powershell
-& "$env:LOCALAPPDATA\Atmos Wallpaper\atmos-wallpaper.exe" --watch-json 'D:\Atmos-input\change.json'
+& "$env:LOCALAPPDATA\Vibe Wallpaper\vibe-wallpaper.exe" --watch-json 'D:\Atmos-input\change.json'
 ```
 
 輸入必須是內部 store 之外的一個本機絕對路徑。檔案可在監看啟動後建立；其父資料夾必須已存在。僅輪詢指定檔案，不遞迴監看目錄，不執行任何設定內容或任意 shell。
@@ -20,7 +20,7 @@
 例如 10 分鐘後自動結束：
 
 ```powershell
-& "$env:LOCALAPPDATA\Atmos Wallpaper\atmos-wallpaper.exe" --watch-json 'D:\Atmos-input\change.json' --duration-ms 600000
+& "$env:LOCALAPPDATA\Vibe Wallpaper\vibe-wallpaper.exe" --watch-json 'D:\Atmos-input\change.json' --duration-ms 600000
 ```
 
 直接 Node CLI 可用 Ctrl+C／SIGTERM 中止。原生執行檔持有專用 Windows kill-on-close Job；正常退出或父程序被終止後，監看子程序也結束。這個 Job 只包含本次監看子程序，不包含已運作的桌布宿主、管理頁或其他服務。原生 wrapper 先完成 Job 綁定才允許子程序開始讀取／提交。

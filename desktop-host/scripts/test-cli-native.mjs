@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url';
 import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{spawnSync}from'node:child_process';
 if(process.platform!=='win32'||!process.argv.includes('--exercise-native'))throw Error('Windows --exercise-native required');
 const repo=fileURLToPath(new URL('../../',import.meta.url));
-const exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/atmos-wallpaper.exe'),base=path.join(process.env.LOCALAPPDATA,'AtmosWallpaper/native-cli-070',String(Date.now())),store=path.join(base,'store');fs.mkdirSync(base,{recursive:true});const checks=[];
+const exe=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/vibe-wallpaper.exe'),base=path.join(process.env.LOCALAPPDATA,'AtmosWallpaper/native-cli-070',String(Date.now())),store=path.join(base,'store');fs.mkdirSync(base,{recursive:true});const checks=[];
 const run=(args,body)=>{const r=spawnSync(exe,args,{encoding:'utf8',windowsHide:true,timeout:30000,input:body===undefined?undefined:JSON.stringify(body)});assert.equal(r.status,0,r.stdout||r.stderr);return JSON.parse(r.stdout)};
 const schemas=run(['--host-schema']);assert.equal(Object.keys(schemas.schemas).length,7);checks.push('native-machine-readable-seven-host-schemas');
 const initial=run(['--get-state','--store',store]);assert.equal(initial.revision,0);

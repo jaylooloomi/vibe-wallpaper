@@ -351,7 +351,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const options=parseResourceMatrixArgs(process.argv.slice(2)),controller=new AbortController(),stop=()=>controller.abort();
     process.once('SIGINT',stop);process.once('SIGTERM',stop);
     try {
-      const executable=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/atmos-wallpaper.exe');
+      const executable=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper/vibe-wallpaper.exe');
       const result=await runResourceMatrix({...options,adapter:installedAdapter({executable,output:options.output}),signal:controller.signal});
       console.log(JSON.stringify(result,null,2));if(!(result.passed||result.recovered))process.exitCode=1;
     }finally{process.removeListener('SIGINT',stop);process.removeListener('SIGTERM',stop);}

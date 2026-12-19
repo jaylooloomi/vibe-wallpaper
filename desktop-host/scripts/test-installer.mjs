@@ -14,7 +14,7 @@ const bundle=path.join(root,'target/release/bundle/nsis');
 const config=JSON.parse(fs.readFileSync(path.join(root,'tauri.conf.json')));
 const setup=path.join(bundle,config.productName+'_'+config.version+'_x64-setup.exe');
 const install=path.join(process.env.LOCALAPPDATA,'Vibe Wallpaper');
-const exe=path.join(install,'atmos-wallpaper.exe');
+const exe=path.join(install,'vibe-wallpaper.exe');
 const data=path.join(process.env.LOCALAPPDATA,'io.atmos.wallpaper');
 const scratch=path.join(process.env.LOCALAPPDATA,'AtmosWallpaper/installer-validation',new Date().toISOString().replaceAll(':','-'));
 fs.mkdirSync(scratch,{recursive:true});

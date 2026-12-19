@@ -9,7 +9,7 @@ import {initialDesired as v1} from '../../core/src/state.mjs';
 import {initialDesired as v2} from '../../frontend/src/state-v2.mjs';
 import {initialDesired as v3} from '../../frontend/src/state-v3.mjs';
 import {hash} from '../../frontend/src/contract.mjs';
-const repo=fileURLToPath(new URL('../../',import.meta.url)),exe=process.env.ATMOS_NATIVE_CANDIDATE||path.join(repo,'desktop-host/target/debug/atmos-wallpaper.exe');
+const repo=fileURLToPath(new URL('../../',import.meta.url)),exe=process.env.ATMOS_NATIVE_CANDIDATE||path.join(repo,'desktop-host/target/debug/vibe-wallpaper.exe');
 const legacy=path.join(repo,'frontend/src/agent-cli.mjs'),a='display-'+'a'.repeat(64),b='display-'+'b'.repeat(64);
 assert.equal(process.platform,'win32');assert.ok(fs.existsSync(exe));assert.equal(fs.existsSync(path.join(path.dirname(exe),'payload')),false);
 const env={...process.env,PATH:'',NODE_OPTIONS:'--invalid-node-option',NODE_PATH:'Z:/missing-runtime'};

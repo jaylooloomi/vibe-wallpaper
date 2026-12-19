@@ -11,7 +11,7 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
-const exe = process.env.ATMOS_NATIVE_CANDIDATE || path.join(repo, 'desktop-host/target/debug/atmos-wallpaper.exe');
+const exe = process.env.ATMOS_NATIVE_CANDIDATE || path.join(repo, 'desktop-host/target/debug/vibe-wallpaper.exe');
 const temp = fs.realpathSync(os.tmpdir());
 const scratch = fs.mkdtempSync(path.join(temp, 'atmos-native-live-'));
 const store = path.join(scratch, 'store');

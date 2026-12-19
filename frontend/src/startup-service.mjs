@@ -3,7 +3,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 const unavailable=()=>({available:false,enabled:false,scope:'current-user',trigger:'logon'});
 export function createStartupService({executable=null,platform=process.platform,run=null}={}){
- const supported=platform==='win32'&&typeof executable==='string'&&path.win32.isAbsolute(executable)&&path.win32.basename(executable).toLowerCase()==='atmos-wallpaper.exe'&&(run||fs.existsSync(executable));
+ const supported=platform==='win32'&&typeof executable==='string'&&path.win32.isAbsolute(executable)&&path.win32.basename(executable).toLowerCase()==='vibe-wallpaper.exe'&&(run||fs.existsSync(executable));
  const execute=run||((file,args)=>new Promise((resolve,reject)=>execFile(file,args,{windowsHide:true,timeout:15000,maxBuffer:16384},(error,stdout)=>error?reject(error):resolve(stdout))));
  let queue=Promise.resolve();
  async function invoke(action){

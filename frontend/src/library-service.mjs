@@ -2,7 +2,7 @@ import fs from 'node:fs';import path from 'node:path';import {execFile,fork}from
 import {LibraryManager}from'./library-core.mjs';import{defaultLibrary,checkLibrary,libraryConfig}from'./library-paths.mjs';
 const worker=fileURLToPath(new URL('./library-worker.mjs',import.meta.url));
 export function createLibraryService({root,executable=null,run=null,platform=process.platform,forbidden=[],initialize=true}={}){
- const supported=platform==='win32'&&typeof executable==='string'&&path.win32.isAbsolute(executable)&&path.win32.basename(executable).toLowerCase()==='atmos-wallpaper.exe'&&(run||fs.existsSync(executable));
+ const supported=platform==='win32'&&typeof executable==='string'&&path.win32.isAbsolute(executable)&&path.win32.basename(executable).toLowerCase()==='vibe-wallpaper.exe'&&(run||fs.existsSync(executable));
  const manager=new LibraryManager(root,{forbidden:[...forbidden,...(executable?[path.dirname(executable)]:[])]});if(supported&&initialize)try{manager.initializeEmpty()}catch{}
  const execute=run||((args,input)=>new Promise((resolve,reject)=>{const child=execFile(executable,args,{windowsHide:args[1]!=='choose',timeout:300000,maxBuffer:65536},(e,out)=>e?reject(Object.assign(Error('LIBRARY_NATIVE_FAILED'),{code:'LIBRARY_NATIVE_FAILED'})):resolve(JSON.parse(out)));child.stdin.end(input?JSON.stringify(input):'')}));
  let active=false,job=null;const unavailable=()=>({schemaVersion:1,available:false,online:false,path:null,job:null});

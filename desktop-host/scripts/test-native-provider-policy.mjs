@@ -14,7 +14,7 @@ import {runAppearance} from '../../frontend/src/appearance-cli.mjs';
 import {ControlCore} from '../../frontend/src/portable-core.mjs';
 
 const repo=fileURLToPath(new URL('../../',import.meta.url));
-const exe=process.env.ATMOS_NATIVE_CANDIDATE||path.join(repo,'desktop-host/target/debug/atmos-wallpaper.exe');
+const exe=process.env.ATMOS_NATIVE_CANDIDATE||path.join(repo,'desktop-host/target/debug/vibe-wallpaper.exe');
 const legacy=path.join(repo,'frontend/src/appearance-cli.mjs');
 assert.equal(process.platform,'win32','Windows native candidate required');
 assert.ok(fs.existsSync(exe),'Build the isolated source candidate first');

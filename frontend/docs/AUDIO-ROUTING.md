@@ -10,8 +10,8 @@
 新的政策預設為主螢幕。保留原本的啟用、靜音、音量、焦點、音源與實體裝置設定；不改 Windows 全域音量。
 
 ```text
-atmos-wallpaper.exe --audio-routing-command get
-atmos-wallpaper.exe --audio-routing-command update
+vibe-wallpaper.exe --audio-routing-command get
+vibe-wallpaper.exe --audio-routing-command update
 ```
 
 update 由標準輸入讀取最多 16KiB 的嚴格 JSON；版本、requestId、CAS 與 receipt 屬於獨立命名空間：

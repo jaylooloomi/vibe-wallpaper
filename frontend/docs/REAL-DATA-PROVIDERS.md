@@ -4,7 +4,7 @@ These read models are separate from appearance `desired`. Sampling does not writ
 
 ## CPU and physical RAM
 
-`atmos-wallpaper.exe --system-info` uses Windows `GetSystemTimes` snapshots separated by approximately 500ms and `GlobalMemoryStatusEx`. Kernel time includes idle time, so busy percent is `(kernel + user - idle) / (kernel + user)` over the interval. The actual interval is included in `sampleWindowMs`. Reset/invalid counters are rejected. On machines with more than 64 logical processors, this API covers the primary processor group, not necessarily the whole machine; the response states that scope. This is not per-process Atmos CPU.
+`vibe-wallpaper.exe --system-info` uses Windows `GetSystemTimes` snapshots separated by approximately 500ms and `GlobalMemoryStatusEx`. Kernel time includes idle time, so busy percent is `(kernel + user - idle) / (kernel + user)` over the interval. The actual interval is included in `sampleWindowMs`. Reset/invalid counters are rejected. On machines with more than 64 logical processors, this API covers the primary processor group, not necessarily the whole machine; the response states that scope. This is not per-process Atmos CPU.
 
 The Node backend launches only this fixed native command, shares in-flight sampling and caches readings for five seconds. Samples older than 15 seconds are unavailable. No admin rights, process enumeration, microphone, global mixer changes or hardware sensor drivers are used. Network throughput, GPU, temperature and power remain unavailable; no synthetic numbers are substituted.
 
