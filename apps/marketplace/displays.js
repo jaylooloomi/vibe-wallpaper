@@ -92,8 +92,7 @@
       await setPlacement(false);return true;
     }
     if(!ids.length)throw Error('DISPLAY_OFFLINE');
-    if(ids.length===1){
-      if(!active.includes(ids[0]))throw Error('DISPLAY_OFFLINE');
+    if(ids.length===1&&active.includes(ids[0])){
       if(layout.askOnApply&&!confirm(t('確認套用到目前的螢幕配置？')))return false;
       routeTo(layout.mode,ids[0]);return {};
     }
@@ -101,13 +100,21 @@
     try{cached=JSON.parse(localStorage.getItem(key))}catch{}
     const reuse=!layout.askOnApply&&cached?.mode===layout.mode&&ids.includes(cached.id)&&
       sameIds(ids,cached.ids||[])&&sameIds(active,cached.active||[]);
-    const choice=reuse?cached:await chooseDisplay(list,layout.mode,selected,false);
+    let choice;
+    if(ids.length===1){
+      if(state.displays.length!==1||!list[0].primary)throw Error('DISPLAY_OFFLINE');
+      if(!confirm(t('原螢幕已離線。切換到單螢幕模式並套用到目前的主螢幕？')))return false;
+      choice={mode:'single',id:ids[0]};
+    }else{
+      choice=reuse?cached:await chooseDisplay(list,layout.mode,selected,false);
+    }
     if(!choice)return false;
     const {mode,id}=choice;
     const targets=mode==='single'?[]:mode==='independent'&&layout.mode===mode?
       [...new Set([...active,id])]:[...ids];
     const latest=await request(displayPath);
-    if(latest.settings.revision!==state.settings.revision||
+    if(!latest.available||(ids.length===1&&(latest.displays.length!==1||!latest.displays[0].primary))||
+       latest.settings.revision!==state.settings.revision||
        !sameIds(ids,latest.displays.filter(d=>d.selectable!==false).map(d=>d.id)))throw Error('REVISION_CONFLICT');
     const changed=await updateLayout(config.settings,mode,targets);
     routeTo(mode,id);

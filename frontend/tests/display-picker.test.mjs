@@ -15,16 +15,24 @@ function fixture(mode='single',targets=[],ids=['left','right']){
     }
     return path.endsWith('layout')?config:state;
   };
-  const api=new Function('headers','request','localStorage','setPlacement',source+
+  const prompts=[];
+  const api=new Function('confirm','t','headers','request','localStorage','setPlacement',source+
     '\nreturn choose=>{chooseDisplay=choose;return displayChoice}')(
-    headers,request,{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},()=>writes.push('clear'));
-  return {api,headers,writes,state,config};
+    text=>{prompts.push(text);return state.accept},key=>key,headers,request,{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},()=>writes.push('clear'));
+  return {api,prompts,headers,writes,state,config};
 }
-test('one display skips picker, disconnected target never redirects',async()=>{
+test('one display skips picker, disconnected target never redirects without consent',async()=>{
   const f=fixture('single',[],['a']);
   const run=f.api(()=>assert.fail());
   await run();f.state.settings.placement.target='gone';
-  await assert.rejects(run(),/DISPLAY_OFFLINE/);
+  assert.equal(f.prompts.length,0);
+  assert.equal(await run(),false);
+  assert.equal(f.prompts.length,1);
+  f.state.accept=true;
+  const choice=await run();
+  assert.equal(choice.target,'a');
+  assert.equal(choice.revision,2);
+  assert.equal(f.prompts.length,2);
   assert.deepEqual(f.writes,[]);
 });
 test('cancel and hot unplug do not write',async()=>{
@@ -54,4 +62,21 @@ test('restore one screen without clearing other targets',async()=>{
   await f.api(()=>({mode:'one',id:'right'}))(true);
   assert.deepEqual(f.writes[0].layout.targets,['left']);
   assert.equal(f.headers['X-Atmos-Scope'],'left');
+});
+
+test('disconnected target cannot redirect when topology changes during confirmation',async()=>{
+  const f=fixture('single',[],['a']);
+  f.state.settings.placement.target='gone';
+  Object.defineProperty(f.state,'accept',{get(){f.state.displays.push({id:'b'});return true}});
+  await assert.rejects(f.api(()=>assert.fail())(),/REVISION_CONFLICT/);
+  assert.deepEqual(f.writes,[]);
+});
+test('no display or unresolved second display cannot trigger reassignment',async()=>{
+  for(const displays of [[],[{id:'a',primary:true},{id:'b',selectable:false}]]){
+    const f=fixture();
+    f.state.displays=displays;
+    f.state.settings.placement.target='gone';
+    await assert.rejects(f.api(()=>assert.fail())(),/DISPLAY_OFFLINE/);
+    assert.equal(f.prompts.length,0);
+  }
 });

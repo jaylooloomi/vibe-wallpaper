@@ -65,9 +65,9 @@
     },
     {
       "path": "apps/marketplace/displays.js",
-      "bytes": 6722,
-      "sha256": "5342e7e0803feb016f4a8999b876577ff160f70e96d62541b07ebb7fa42fb9e3",
-      "git_blob_sha": "5ea0bfda3920b17e238b15e8a1acea874779180f"
+      "bytes": 7080,
+      "sha256": "052322df201b0c02200f47cc1434c3e722c59270e13325e376e0197bd6b3dd29",
+      "git_blob_sha": "124a24efa835fb82ecdd6dde0cdbff384cf54b09"
     },
     {
       "path": "apps/marketplace/gallery.css",
@@ -101,9 +101,9 @@
     },
     {
       "path": "apps/marketplace/locale.js",
-      "bytes": 17589,
-      "sha256": "fa7bdd08973acf9d66a906dd2d3a4cb0d92cc26fb1bfabf2f20c3dcbe42be15e",
-      "git_blob_sha": "0b4d3fbd683d56389aa15339d9a371f9d5e6051a"
+      "bytes": 18121,
+      "sha256": "cb0d685ae9510e636a78abfb05043324f1380eebae709366ed9b7701e02a5639",
+      "git_blob_sha": "161983e9ecad004797cfac79e989bc4655df0dac"
     },
     {
       "path": "core/bin/atmos.mjs",
@@ -186,14 +186,14 @@
     {
       "path": "desktop-host/Cargo.lock",
       "bytes": 119894,
-      "sha256": "c5ccde8aea154b8ec93b69fac7c169d5fc05fe049468d3b308f819b1c8a0408d",
-      "git_blob_sha": "6bbfc3b7517423bdfdfc4c01bae2b266db5d872e"
+      "sha256": "2749274580384a695ef92d39bceaa82cce139f15832e3e4340ca6ebec050424b",
+      "git_blob_sha": "29414f6da02332d64c7c0c36963780f3137abedd"
     },
     {
       "path": "desktop-host/Cargo.toml",
       "bytes": 2787,
-      "sha256": "ec322601b2eb1c6e0d45da5aa721c88289c60ecbfdac494cc15a4d198206f653",
-      "git_blob_sha": "e365c3522f025d0765b79c8f16a2264efd5d3da8"
+      "sha256": "aae4a8a8bbca4b492b01626754cafff17feea0e1029653f65d657fd9d1d42335",
+      "git_blob_sha": "b630bfdb45a44da443cc898b774f157ae9a667bd"
     },
     {
       "path": "desktop-host/README.md",
@@ -666,14 +666,14 @@
     {
       "path": "desktop-host/package-lock.json",
       "bytes": 7248,
-      "sha256": "dcdea6e6c16fda88916a07c875c619425e350d3dbce64669974218297a50045f",
-      "git_blob_sha": "9bf626f3cff5c4dee8f171fe67559bfc3dbc028a"
+      "sha256": "829228eadc9d835b0177f6d98aabd824989f0f5e74b2ee695cd56759c8ee0620",
+      "git_blob_sha": "dec6e655a60441244ac6ebf0a49b8a03db225ddf"
     },
     {
       "path": "desktop-host/package.json",
       "bytes": 285,
-      "sha256": "26fc512eba8711311324402ab8d4e17965ac3f77c9f7f2280d1f2f490f089e75",
-      "git_blob_sha": "f2b04970752a48d90b0d74172d5ead5c3daaf696"
+      "sha256": "a04cfe151bf402f21ff4f0521ead50b5e7a24b654d02cc180de8cc7b311fddaf",
+      "git_blob_sha": "b5f605584d227a2bb6eb3229199187259657f07b"
     },
     {
       "path": "desktop-host/scripts/analyze-soak.mjs",
@@ -1536,8 +1536,8 @@
     {
       "path": "desktop-host/tauri.conf.json",
       "bytes": 974,
-      "sha256": "e30a7e768009633cf93d8765a7e804cc7c5f2ba9af383976105e94729fdd5f61",
-      "git_blob_sha": "cf12c2f9d3fd9bd8a15a14c8ae7ac1629f7b7ca6"
+      "sha256": "9752ab137839faa68948e62790b7d3683afa837085d04b741edfbeb30db24478",
+      "git_blob_sha": "a29bdb42d34002d55ad838a3a1389e2ed3210b2a"
     },
     {
       "path": "desktop-host/tests/fixtures/desired-state-contract.json",
@@ -4547,9 +4547,9 @@
     },
     {
       "path": "frontend/tests/display-picker.test.mjs",
-      "bytes": 2841,
-      "sha256": "0c23dc758f8f75f0d73f710616283b8164b539e6779428dbe4a22cfcbdf021dd",
-      "git_blob_sha": "68e0e6a73abb404ee47176e10160326fec53acc1"
+      "bytes": 3939,
+      "sha256": "e973b89a576c340e393ea77cc8f9b31fb1d06fc640e64b8cc4bd9f0ba4f3eb1e",
+      "git_blob_sha": "843f44d892921f3d00ca2741f56c26e69290c9ec"
     },
     {
       "path": "frontend/tests/display-status-ui.test.mjs",

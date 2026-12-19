@@ -1,6 +1,7 @@
   const languages=['zh-TW','zh-CN','en','ja','ko'];
   let locale=0;
   const words=new Map([
+    ['原螢幕已離線。切換到單螢幕模式並套用到目前的主螢幕？', '原屏幕已离线。切换到单屏模式并应用到当前主屏幕？', 'The selected display is offline. Switch to single-display mode and apply to the current primary display?', '選択した画面はオフラインです。単一画面モードに切り替え、現在のメイン画面に適用しますか？', '선택한 화면이 오프라인입니다. 단일 화면 모드로 전환하고 현재 기본 화면에 적용할까요?'],
     ['選擇螢幕','选择屏幕','Choose a display','画面を選択','디스플레이 선택'],
     ['指定螢幕','指定屏幕','One display','単一画面','한 화면'],
     ['各自獨立','各自独立','Independent','個別','개별'],
