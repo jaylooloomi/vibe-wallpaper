@@ -92,3 +92,9 @@ The development build preloads the selected scene. On a GT 710, three preloaded 
 - [Mossmere 4.5.0 · Ethan Mollick](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) · [MIT](frontend/src/mossmere/LICENSE) · [Three.js](frontend/src/mossmere/LICENSE-three) · [Lucide](frontend/src/mossmere/LICENSE-lucide)
 - Visual references — [konbini-town-3d](https://github.com/StarSharkk/konbini-town-3d) · [Nightscape](https://github.com/WeebLabs/Nightscape) · [beautiful-water](https://github.com/VictorZakharov/beautiful-water) · [NOTICE](frontend/src/marketplace/NOTICE.txt)
 - [Catalog](wallpapers/catalog.json) · [Architecture](docs/vibe-platform.md) · [Development](DEVELOPMENT.md) · [Atmos history & licenses](docs/history/README.md)
+
+## License
+
+MIT — free to use, modify, and use commercially; just keep the author credit and a link to this repo.
+
+See [LICENSE](LICENSE). Author: jaylooloomi · Repo: https://github.com/jaylooloomi/vibe-wallpaper
