@@ -22,7 +22,7 @@
 
 **Vibe Wallpaper 是 Windows 動態桌布工具。** 在桌布庫預覽 HTML 動畫與即時 3D 場景，選好再套用到桌面圖示後方。Rust 與 Tauri 宿主透過 WebView2 在本機渲染。
 
-<p align="center"><a href="docs/media/vibe-wallpaper-intro-zh-TW.mp4"><img src="docs/media/vibe-wallpaper-demo-zh-TW.gif" width="720" alt="動態示範：按下播放 3D，拉拉與飛行城開始動起來，接著桌布庫篩選 3D 場景並捲動列表"></a><br><sub>▶ 點圖看有配樂的完整影片</sub></p>
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/vibe-wallpaper@main/docs/media/vibe-wallpaper-intro-zh-TW.mp4"><img src="docs/media/vibe-wallpaper-demo-zh-TW.gif" width="720" alt="動態示範：按下播放 3D，拉拉與飛行城開始動起來，接著桌布庫篩選 3D 場景並捲動列表"></a><br><sub>▶ 點圖看有配樂的完整影片</sub></p>
 
 **想做自己的桌布嗎？** 把風景描述交給 AI 程式助理，或直接從[五個範本](wallpaper-kit/templates)開始。用 HTML、CSS、JavaScript 或 Three.js 創作，再以 Rust CLI 打包成 `.vibe`。
 

@@ -53,9 +53,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 6644,
-      "sha256": "b917a981b835d7f3bbf1cf6fedd4f985afaa7be80cb8576fa77ceec867fda21b",
-      "git_blob_sha": "2312b42af48e5403db68769f3d9a618c9e5686c6"
+      "bytes": 6704,
+      "sha256": "5a03d06a5f15369a7ffd0ddc6f34d2fa9d7084fc9184fa4f84cab4030fbac978",
+      "git_blob_sha": "4d7689abde5c10867318b845712846768b1e2130"
     },
     {
       "path": "README.zh-CN.md",
@@ -65,9 +65,9 @@
     },
     {
       "path": "README.zh-TW.md",
-      "bytes": 5548,
-      "sha256": "26d7dedf88d41d6db665ceb9de6f46078a61d2edafb8476576812e5b9238a59f",
-      "git_blob_sha": "9932938a96b813230ed7ef561345408510a5ba0f"
+      "bytes": 5608,
+      "sha256": "0f29c171d7360d19369ab3ebb7a4638915b75369aa05e23b24170a999cf02ec5",
+      "git_blob_sha": "5ba6b4935317002ef1105aaf2d0b7617b12b862d"
     },
     {
       "path": "apps/marketplace/displays.js",
