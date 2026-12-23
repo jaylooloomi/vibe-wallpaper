@@ -22,9 +22,11 @@
 
 **Vibe Wallpaper 是 Windows 動態桌布工具。** 在桌布庫預覽 HTML 動畫與即時 3D 場景，選好再套用到桌面圖示後方。Rust 與 Tauri 宿主透過 WebView2 在本機渲染。
 
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/vibe-wallpaper@main/docs/media/vibe-wallpaper-intro-zh-TW.mp4"><img src="docs/media/vibe-wallpaper-demo-zh-TW.gif" width="720" alt="動態示範：按下播放 3D，拉拉與飛行城開始動起來，接著桌布庫篩選 3D 場景並捲動列表"></a><br><sub>▶ 點圖看有配樂的完整影片</sub></p>
+
 **想做自己的桌布嗎？** 把風景描述交給 AI 程式助理，或直接從[五個範本](wallpaper-kit/templates)開始。用 HTML、CSS、JavaScript 或 Three.js 創作，再以 Rust CLI 打包成 `.vibe`。
 
-![拉拉與飛行城 · 即時 3D 預覽](docs/screenshots/zh-TW-preview.jpg)
+![Vibe Wallpaper 即時 3D 預覽〈拉拉與飛行城〉，畫面下方有停止預覽按鈕與桌布縮圖列](docs/screenshots/zh-TW-preview.jpg)
 
 ## 先挑一張桌布
 
@@ -32,7 +34,7 @@
 2. 按 **播放 3D** 看實際動態，喜歡再按 **套用**。想換回去，從右上角齒輪選 **還原原始桌布**。
 3. 點左下角的六點圖示開啟桌布庫。用眼睛圖示隱藏作品，或到「已隱藏」重新顯示。
 
-![桌布庫 · 搜尋、分類與匯入](docs/screenshots/zh-TW-library.jpg)
+![Vibe Wallpaper 桌布庫面板展開在左側，列出桌布，並提供搜尋框、分類篩選與匯入按鈕](docs/screenshots/zh-TW-library.jpg)
 
 在桌布庫選 **匯入檔案** 開啟 `.vibe` 或 HTML，也能用 **匯入資料夾** 讀取 SDK 專案。只匯入可信任的作品。
 

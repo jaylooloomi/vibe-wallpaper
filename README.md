@@ -22,9 +22,11 @@
 
 **Vibe Wallpaper is a live wallpaper app for Windows.** Preview animated HTML and real-time 3D scenes in the Marketplace, then apply one behind your desktop icons. The Rust and Tauri host renders locally with WebView2.
 
+<p align="center"><a href="https://cdn.jsdelivr.net/gh/jaylooloomi/vibe-wallpaper@main/docs/media/vibe-wallpaper-intro-en.mp4"><img src="docs/media/vibe-wallpaper-demo-en.gif" width="720" alt="Animated demo: press Play 3D and the flying city scene starts to move, then the library filters 3D Scenes and scrolls the list"></a><br><sub>▶ Click for the full video with music</sub></p>
+
 **Want to make your own wallpaper?** Give an AI coding agent a scene description. The SDK and Rust CLI turn a local HTML, CSS, JavaScript or Three.js project into an editable wallpaper package (`.vibe`). You can also start from one of the [five templates](wallpaper-kit/templates) without an agent.
 
-![Lara and the flying city · Live 3D preview](docs/screenshots/en-preview.jpg)
+![Vibe Wallpaper live 3D preview of Lara and the flying city, with the Stop preview button and the wallpaper thumbnail strip below](docs/screenshots/en-preview.jpg)
 
 ## How to set a live wallpaper on Windows
 
@@ -32,7 +34,7 @@
 2. Select **Play 3D** to see the scene move, then **Apply**. To switch back, open the gear menu and choose **Restore original wallpaper**.
 3. Open the six-dot menu at the bottom left to search the library. Use the eye icon to hide a wallpaper and the **Hidden** filter to bring it back.
 
-![Wallpaper library · Search, filters and import](docs/screenshots/en-library.jpg)
+![Vibe Wallpaper library panel open on the left, listing wallpapers with a search box, filter chips and Import file and Import folder buttons](docs/screenshots/en-library.jpg)
 
 Choose **Import file** for `.vibe` or HTML, or **Import folder** for an SDK project. Only import work you trust.
 

@@ -34,6 +34,12 @@
       "git_blob_sha": "e65c992742168fc89b6c810a892d861728f09062"
     },
     {
+      "path": "LICENSE",
+      "bytes": 1068,
+      "sha256": "899c483b22cb0cf40141fdf7e78bd71d01942aede64135b18586cf1d492ee109",
+      "git_blob_sha": "3143e52d71ba068bdb3f55542a1d6cb6ace1fb6b"
+    },
+    {
       "path": "README.ja.md",
       "bytes": 5726,
       "sha256": "6ee4a8e968a6a5fadb95db96d9274a9f2e7888204fcdd0ba77d636f8cc87c8b8",
@@ -47,9 +53,9 @@
     },
     {
       "path": "README.md",
-      "bytes": 5925,
-      "sha256": "07dd87543285aa9311f44c72086acc7dafd852f974d6c5f739f612d4b36d241c",
-      "git_blob_sha": "af77e355462d9a5ed59b37737423303d88f8dac4"
+      "bytes": 6704,
+      "sha256": "5a03d06a5f15369a7ffd0ddc6f34d2fa9d7084fc9184fa4f84cab4030fbac978",
+      "git_blob_sha": "4d7689abde5c10867318b845712846768b1e2130"
     },
     {
       "path": "README.zh-CN.md",
@@ -59,9 +65,9 @@
     },
     {
       "path": "README.zh-TW.md",
-      "bytes": 4873,
-      "sha256": "11d70aeada4983dbe64a1688ec4eb8686e2061e8c1b808f5eef3f25927e5f44d",
-      "git_blob_sha": "0b8d739a8b9c2ea80670621bab667e5329a63730"
+      "bytes": 5608,
+      "sha256": "0f29c171d7360d19369ab3ebb7a4638915b75369aa05e23b24170a999cf02ec5",
+      "git_blob_sha": "5ba6b4935317002ef1105aaf2d0b7617b12b862d"
     },
     {
       "path": "apps/marketplace/displays.js",
@@ -1666,6 +1672,30 @@
       "git_blob_sha": "4af893d154f37211f95bf74894f11c06fa4eea77"
     },
     {
+      "path": "docs/media/vibe-wallpaper-demo-en.gif",
+      "bytes": 6341860,
+      "sha256": "35503e6d0d95f88220b253262202ba1d67db1b5baa4d848bc11cb7d08cb7933f",
+      "git_blob_sha": "d098e67c7847cbbd1585b64cb8a3fa0521137c7f"
+    },
+    {
+      "path": "docs/media/vibe-wallpaper-demo-zh-TW.gif",
+      "bytes": 5819526,
+      "sha256": "f0873e0298cf67f62fe5b0b9f642e5aec1779c5e44071dd56b7336f8439bb85f",
+      "git_blob_sha": "a076beefae50b732f58876ba942256a8f80f281d"
+    },
+    {
+      "path": "docs/media/vibe-wallpaper-intro-en.mp4",
+      "bytes": 4375703,
+      "sha256": "27f7dcafb16a5e3f3dcf2d9cf3484be3115271ef4fe3b2fcd0a98cfc2ea438d0",
+      "git_blob_sha": "3535b8b943239def7a8a932d16731303c4922e4d"
+    },
+    {
+      "path": "docs/media/vibe-wallpaper-intro-zh-TW.mp4",
+      "bytes": 4403070,
+      "sha256": "df6a48ea501b3687dd4892e566b15cd927d55b907e852515b190715d5f40a840",
+      "git_blob_sha": "5551f1acb8237e867cb0c352415bd441616c4d06"
+    },
+    {
       "path": "docs/roadmap.md",
       "bytes": 941,
       "sha256": "0f4bbf37b423cf8e2fe180ca38d9025fed3d266e7547a9509430793eaa36271a",
@@ -1673,15 +1703,15 @@
     },
     {
       "path": "docs/screenshots/en-library.jpg",
-      "bytes": 243933,
-      "sha256": "0027dceb69a5353b5dcda0b9b735c493de36acd77cfd864060d8c3645cd83bf1",
-      "git_blob_sha": "7bef1d485c743e62735fe47915e01c3b1fecac96"
+      "bytes": 333615,
+      "sha256": "5d2ac13203b90e6d881056aad083391eac55c3dea3a30cab7c5f6367ea5ce191",
+      "git_blob_sha": "38dda877cef09fb05f55a90f80c344dc18b16f00"
     },
     {
       "path": "docs/screenshots/en-preview.jpg",
-      "bytes": 324147,
-      "sha256": "10280efdfaec200bc5317d550f318240473ae67f8f4d51c6d64a57f3b1ba07c2",
-      "git_blob_sha": "23eb62f801f197b4606ad011f76f0908f3e519c3"
+      "bytes": 356034,
+      "sha256": "440c3e5dc9dcaaa3f140f20ad123ead8d516869cd5dfb2ccb5354f58ef8295bb",
+      "git_blob_sha": "f23d1a80c863eb2a1b6ea710449e09399dc62f96"
     },
     {
       "path": "docs/screenshots/ja-library.jpg",
@@ -1721,15 +1751,15 @@
     },
     {
       "path": "docs/screenshots/zh-TW-library.jpg",
-      "bytes": 239949,
-      "sha256": "b808fd33b542933b37430218439d8abfab7b99ade08bf451668b61063ef20247",
-      "git_blob_sha": "40052b5bea9d93be0b71d953f4ba06b4f12a6239"
+      "bytes": 326511,
+      "sha256": "aedaf733b89670d995efea7d0a2963ee7966bfad80a8173e54137607d22337d6",
+      "git_blob_sha": "638d86ab17f3a1b0173e2ed536251b40470150f5"
     },
     {
       "path": "docs/screenshots/zh-TW-preview.jpg",
-      "bytes": 317480,
-      "sha256": "a1d6ad406803258d1d2d654255b41b5547b478903333102ee816a21070c194ae",
-      "git_blob_sha": "d71c646a2cd7ea03840e5a6b8bd62352b4e18306"
+      "bytes": 354967,
+      "sha256": "76dd5372c9a0ca87d1f6f934972b9495cab9586d025a17cf2ab8634753ab7e90",
+      "git_blob_sha": "5456ae11fed311c63d9fb3937f5b02279271c510"
     },
     {
       "path": "docs/vibe-platform.md",
