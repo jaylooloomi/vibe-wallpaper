@@ -60,3 +60,6 @@ p{font-size:4vw;letter-spacing:.08em;margin-bottom:30px}
 small{font-size:12px}
 #scenes button{aspect-ratio:1.28}
 }
+#sky canvas{display:block;width:100%;height:100%;position:absolute;pointer-events:none}
+#motion{position:absolute;bottom:20px;right:20px;width:34px;height:34px;border-radius:50%;background:#14102c80;border:1px solid #ffffff80;font-size:14px}
+@media(max-width:700px){#motion{bottom:auto;top:86px;right:5%}}
