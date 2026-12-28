@@ -35,12 +35,19 @@ jobs:
           $test='desktop-host/scripts/test-installer.mjs'
           $script=Get-Content $test -Raw
           $script=$script.Replace("run(exe,['--manager']);",@'
-          for (const hive of ['HKLM','HKCU']) {
-            run('reg.exe',['add',hive+'\\Software\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments','/v','vibe-wallpaper.exe','/t','REG_SZ','/d','--remote-debugging-port=9341','/f']);
-          }
+          run(exe,['--quit']);
+          await until(()=>!alive(current.runtime.pid),'quit before explicit lifecycle restart');
+          await closed(current.runtime.port);
+          const restart=Date.now();
+          const owner=spawn(exe,[],{env,stdio:'ignore',windowsHide:false});
+          owner.unref();
+          current=await ready(restart);
           run(exe,['--manager']);
           '@)
-          $script=$script.Replace("if(!fs.existsSync(file))continue;","").Replace("Number(fs.readFileSync(file,'utf8').split('\n')[0])","9341")
+          $script=$script.Replace('assert.ok(ws,observed);',@'
+          if(!ws)console.log(run(ps,['-NoProfile','-Command', "Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'msedgewebview2.exe' -and $_.CommandLine -like '*manager-webview2*' } | ForEach-Object { [regex]::Matches($_.CommandLine,'--remote-debugging-port=[0-9]+') | ForEach-Object Value }"]));
+          assert.ok(ws,observed);
+          '@)
           Set-Content $test $script
           node --check $test
       - run: node desktop-host/scripts/test-installer.mjs --install-and-apply --inspect-installed-gallery
