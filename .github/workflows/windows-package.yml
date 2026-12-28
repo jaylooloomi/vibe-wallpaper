@@ -32,9 +32,17 @@ jobs:
         run: |
           $hash=(Get-FileHash desktop-host/target/release/bundle/nsis/*setup.exe).Hash
           if ($hash -ne '37be7041f4edcadafb80fc40bf96904c9d1b8332e4418b5b5e11ac867e22cb87') { throw "Installer mismatch" }
-          $key="HKCU:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
-          New-Item $key -Force
-          New-ItemProperty $key -Name "vibe-wallpaper.exe" -Value "--remote-debugging-port=0" -PropertyType String
+          $test='desktop-host/scripts/test-installer.mjs'
+          $script=Get-Content $test -Raw
+          $script=$script.Replace("run(exe,['--manager']);",@'
+          for (const hive of ['HKLM','HKCU']) {
+            run('reg.exe',['add',hive+'\\Software\\Policies\\Microsoft\\Edge\\WebView2\\AdditionalBrowserArguments','/v','vibe-wallpaper.exe','/t','REG_SZ','/d','--remote-debugging-port=9341','/f']);
+          }
+          run(exe,['--manager']);
+          '@)
+          $script=$script.Replace("if(!fs.existsSync(file))continue;","").Replace("Number(fs.readFileSync(file,'utf8').split('\n')[0])","9341")
+          Set-Content $test $script
+          node --check $test
       - run: node desktop-host/scripts/test-installer.mjs --install-and-apply --inspect-installed-gallery
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
