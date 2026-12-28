@@ -155,21 +155,21 @@
     },
     {
       "path": "apps/marketplace/displays.js",
-      "bytes": 7080,
-      "sha256": "052322df201b0c02200f47cc1434c3e722c59270e13325e376e0197bd6b3dd29",
-      "git_blob_sha": "124a24efa835fb82ecdd6dde0cdbff384cf54b09"
+      "bytes": 8071,
+      "sha256": "000a98ade5f43e8325a2d696cfdf50fc40f7a4518b6dcc9487184a6cda6fa92f",
+      "git_blob_sha": "150fb62701471086bacab5191d290a3e86b80b85"
     },
     {
       "path": "apps/marketplace/gallery.css",
-      "bytes": 8908,
-      "sha256": "ea27c4025b5dd371b5073d6c92dd9459721f998e98e14907c7bc11e3f1b4e4e1",
-      "git_blob_sha": "503af4a0eb9f632e1f6b3492283fbe18dc5cfda1"
+      "bytes": 12278,
+      "sha256": "6a7dc2d0480a8654f987a9e73a5be628282ae25b7116e6d64bd9f0bfc0abceed",
+      "git_blob_sha": "06a5ae4aaf2c123aac69d9517f929dc882a78004"
     },
     {
       "path": "apps/marketplace/gallery.js",
-      "bytes": 14784,
-      "sha256": "d6052975f2e701ae75e71ba18a7e123c39ae767aca716cbc68bf0ca7bb154731",
-      "git_blob_sha": "e6233b80bb99856e3569b531a9aaf5ea70262a62"
+      "bytes": 17256,
+      "sha256": "945e1e26e3b3ab5306f2f0396fefc4ff6aa45e4d8efdc1c26cc3b99affe53424",
+      "git_blob_sha": "02bd4e0c22e8d5c371a45a05589b84357f686679"
     },
     {
       "path": "apps/marketplace/import.js",
@@ -191,9 +191,9 @@
     },
     {
       "path": "apps/marketplace/locale.js",
-      "bytes": 19071,
-      "sha256": "6c27222fee44a2c81cca1d5849997231debc48e672970833c943e744411823d7",
-      "git_blob_sha": "78e70a519cb3de4ebbf464a1d1d3663f94a60dcd"
+      "bytes": 19979,
+      "sha256": "b0ed660cd211afb91b3a77c4d14fef9f6df73723d16cb4d3cbb3f47874e92ae1",
+      "git_blob_sha": "7ec5a0ef10af6cae13492969cece8551b8401db6"
     },
     {
       "path": "core/bin/atmos.mjs",
@@ -4679,9 +4679,9 @@
     },
     {
       "path": "frontend/tests/display-picker.test.mjs",
-      "bytes": 3939,
-      "sha256": "e973b89a576c340e393ea77cc8f9b31fb1d06fc640e64b8cc4bd9f0ba4f3eb1e",
-      "git_blob_sha": "843f44d892921f3d00ca2741f56c26e69290c9ec"
+      "bytes": 4424,
+      "sha256": "cf55c277a189977b70bc38957da46df53d00e7c40cefc828c076d24026c8db63",
+      "git_blob_sha": "a8ebcbed18db8eae463a5ec413d4c8f54d11817c"
     },
     {
       "path": "frontend/tests/display-status-ui.test.mjs",
@@ -4841,9 +4841,9 @@
     },
     {
       "path": "frontend/tests/marketplace-library.test.mjs",
-      "bytes": 3223,
-      "sha256": "d8110add659c57f5f4c70889e8add77998ef802797eb629c0a6f8d229180f923",
-      "git_blob_sha": "d35b3e28f6e4aaf049190ba216b5ef32cb42bc71"
+      "bytes": 4650,
+      "sha256": "d61d15cf95400be4d64c519ae981e1e5b11f2dd5a71d7fe930675dbb58d583ad",
+      "git_blob_sha": "aae0815a01e9e8fc55962766900d94d4e0fa6b6d"
     },
     {
       "path": "frontend/tests/monitor-adapter.test.mjs",
