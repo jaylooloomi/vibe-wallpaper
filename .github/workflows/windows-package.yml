@@ -4,13 +4,11 @@ on:
     branches: [build/windows-0.7.41]
 permissions:
   contents: read
+  actions: read
 jobs:
-  package:
+  lifecycle:
     runs-on: windows-2025
-    timeout-minutes: 100
-    env:
-      CARGO_PROFILE_DEV_DEBUG: '0'
-      CARGO_PROFILE_TEST_DEBUG: '0'
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,84 +17,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.14'
-      - run: |
-          python -m pip install Pillow==13.0.0
-          "ATMOS_BUILD_PYTHON=$((Get-Command python).Source)" >> $env:GITHUB_ENV
-          node desktop-host/scripts/refresh-source-manifest.mjs --check
-      - run: npm ci --prefix frontend --ignore-scripts
-      - run: npm ci --prefix desktop-host
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: desktop-host
-          cache-on-failure: true
-      - run: New-Item -ItemType Directory -Force desktop-host/payload
-      - run: cargo test --manifest-path desktop-host/Cargo.toml --locked --features http-fixture --no-run
-      - name: Enable animations for animated and static weather checks on disposable VM
-        run: |
-          Add-Type -Name Desktop -Namespace Audit -MemberDefinition '[DllImport("user32.dll", SetLastError=true)] public static extern bool SystemParametersInfo(uint action,uint param,IntPtr value,uint flags);'
-          if (![Audit.Desktop]::SystemParametersInfo(0x1043,0,[IntPtr]1,3)) { throw 'Unable to enable client animations' }
-          Set-Content "$env:TEMP/motion.html" '<body><script>document.body.textContent=matchMedia("(prefers-reduced-motion: reduce)").matches?"reduced":"normal"</script></body>'
-          & "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --user-data-dir="$env:TEMP/motion" --dump-dom "file:///$env:TEMP/motion.html" | Out-String | Write-Host
-      - name: Run real Chrome fixtures until the measurement element is available
-        run: |
-          python -m pip install playwright distlib
-          @'
-          import sys,io,zipfile,distlib,pathlib
-          exe=pathlib.Path(sys.argv[1])
-          buf=io.BytesIO()
-          with zipfile.ZipFile(buf,'w') as archive:
-              archive.writestr('__main__.py',r"""
-          #!/usr/bin/env python
-          import sys
-          from playwright.sync_api import sync_playwright
-          args=sys.argv[1:]
-          def value(k):return next(a.split('=',1)[1] for a in args if a.startswith('--'+k+'='))
-          url=args[-1]
-          assert url.startswith('http://127.0.0.1:') and ('/audit-shell?' in url or url.endswith('/test-shell'))
-          width,height=map(int,value('window-size').split(','))
-          with sync_playwright() as p:
-           context=p.chromium.launch_persistent_context(value('user-data-dir'),executable_path='C:/Program Files/Google/Chrome/Application/chrome.exe',viewport={'width':width,'height':height},args=[a for a in args[:-1] if not a.startswith(('--dump-dom','--user-data-dir','--screenshot','--virtual-time-budget','--headless'))])
-           page=context.pages[0]
-           page.goto(url)
-           page.wait_for_selector('pre#feed-apply-result' if url.endswith('/test-shell') else 'pre#layout-results',state='attached',timeout=int(value('virtual-time-budget')))
-           if any(a.startswith('--screenshot=') for a in args):page.screenshot(path=value('screenshot'))
-           sys.stdout.buffer.write(page.content().encode('utf-8'))
-           context.close()
-          """
-              )
-          stub=pathlib.Path(distlib.__file__).with_name('t64.exe').read_bytes()
-          exe.write_bytes(stub+b'#!"'+sys.executable.encode()+b'"\n'+buf.getvalue())
-          '@ | python - "$env:RUNNER_TEMP/fixture.exe"
-          "ATMOS_TEST_CHROME=$env:RUNNER_TEMP/fixture.exe" >> $env:GITHUB_ENV
-      - name: Use short canonical local paths for nested Windows test stores
-        run: |
-          New-Item -ItemType Directory -Force D:/vwtmp
-          "TEMP=D:\vwtmp" >> $env:GITHUB_ENV
-          "TMP=D:\vwtmp" >> $env:GITHUB_ENV
-      - run: node desktop-host/scripts/build-installer.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: staged-nsis
-          retention-days: 1
-          compression-level: 0
-          path: desktop-host/target/release/bundle/nsis/
+          path: desktop-host/target/release/bundle/nsis
+          run-id: 52362738005
+          github-token: ${{ github.token }}
+      - name: Check exact verified binary and enable isolated WebView diagnostics
+        run: |
+          $hash=(Get-FileHash desktop-host/target/release/bundle/nsis/*setup.exe).Hash
+          if ($hash -ne '37be7041f4edcadafb80fc40bf96904c9d1b8332e4418b5b5e11ac867e22cb87') { throw "Installer mismatch" }
+          $key="HKCU:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+          New-Item $key -Force
+          New-ItemProperty $key -Name "vibe-wallpaper.exe" -Value "--remote-debugging-port=0" -PropertyType String
       - run: node desktop-host/scripts/test-installer.mjs --install-and-apply --inspect-installed-gallery
         env:
           RUNNER_ENVIRONMENT: ${{ runner.environment }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: windows-x64
-          if-no-files-found: error
-          compression-level: 0
-          path: |
-            desktop-host/target/release/bundle/nsis/*setup.exe
-            desktop-host/target/release/bundle/nsis/SHA256SUMS.txt
       - if: failure()
         run: |
-          Get-ChildItem $env:TEMP/atmos-layout-regression-*/report.json -ErrorAction SilentlyContinue | ForEach-Object { (Get-Content $_ -Raw | ConvertFrom-Json).cases | ForEach-Object { $_.width; $_.regression.failures | Select-Object -First 2 | ConvertTo-Json -Depth 6 -Compress } }
-          Get-ChildItem $env:TEMP/atmos-installer-build-*/*.log -ErrorAction SilentlyContinue | ForEach-Object { $_.Name; Get-Content $_ -Tail 15 }
-          Get-ChildItem frontend/evidence/*.log | ForEach-Object { $_.Name; Select-String -Path $_ -Pattern '^not ok|^  error:|^Error:' | Select-Object -First 15 }
-          Get-ChildItem $env:TEMP/atmos-native-parity-*/*.log | ForEach-Object { $_.Name; Get-Content $_ -Tail 10 }
+          Get-ChildItem "$env:LOCALAPPDATA/io.atmos.wallpaper" -Recurse -Filter DevToolsActivePort | Select-Object FullName
+          Get-ChildItem "$env:LOCALAPPDATA/io.atmos.wallpaper/store" -Directory | Select-Object Name
+          Get-ChildItem "$env:LOCALAPPDATA/io.atmos.wallpaper/runs" -Recurse -Filter status.json | ForEach-Object { (Get-Content $_ -Raw | ConvertFrom-Json).events | Select-Object kind }
