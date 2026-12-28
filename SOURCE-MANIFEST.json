@@ -5063,9 +5063,9 @@
     },
     {
       "path": "frontend/tests/vibe-platform.test.mjs",
-      "bytes": 3631,
-      "sha256": "d4421d7aabe2bb5017955592ffe7d3516bf51ce6837964f6be00e405f49f3bfa",
-      "git_blob_sha": "3580e1ad6c4c7f18fb1e73814df4d2ae20cac580"
+      "bytes": 3965,
+      "sha256": "9d7b9e5b2b3d471902eb47527a64b5b6a05053505de387815eae76ab9554f75f",
+      "git_blob_sha": "0a23a62137234bdde5c7e80a753cda85b2ca893f"
     },
     {
       "path": "frontend/tests/wallpaper-controls.test.mjs",
