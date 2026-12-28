@@ -50,3 +50,27 @@ test('failed first draw restores the sun before propagating the error',()=>{
   assert.throws(run,/draw failed/);
   assert.equal(Do.sun.castShadow,true);
 });
+
+test('indexed track distance matches exhaustive search without reordering painted paths',()=>{
+ const k=[[[0,1],[0,-2],[5,7]],[],[[-4,1],[5,1],[10,-3]]];
+ const original=structuredClone(k);
+ const nearest=runInNewContext(block('const points=k.flat()',',_=(C,I)=>Bl')+';T',{k});
+ for(let x=-35;x<=35;x+=.5)for(let z=-7;z<=7;z++){
+  const expected=Math.sqrt(Math.min(1000,...k.flat().map(([a,b])=>(a-x)**2+(b-z)**2)));
+  assert.equal(nearest(x,z),expected);
+ }
+ assert.deepEqual(k,original);
+});
+
+test('only software previews upload the existing valley maps early',()=>{
+ const source=block('if(l&&typeof OffscreenCanvas','for(let m of u.horizon.children)');
+ const u={canopy:{material:{map:{}}},ground:{material:{map:{}}}};
+ const calls=[];
+ const n={initTexture:t=>calls.push(t)};
+ const i={flush:()=>calls.push('flush')};
+ for(const [l,canvas] of [[false,true],[true,false],[true,true]]){
+  n.domElement=canvas?new OffscreenCanvas():{};
+  runInNewContext(source,{l,n,u,i,OffscreenCanvas});
+  assert.deepEqual(calls,l&&canvas?[u.canopy.material.map,u.ground.material.map,'flush']:[]);
+ }
+});
