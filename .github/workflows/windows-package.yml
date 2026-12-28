@@ -32,6 +32,7 @@ jobs:
         with:
           workspaces: desktop-host
           cache-on-failure: true
+      - run: New-Item -ItemType Directory -Force desktop-host/payload
       - run: cargo test --manifest-path desktop-host/Cargo.toml --locked --features http-fixture --no-run
       - run: node desktop-host/scripts/build-installer.mjs
       - run: node desktop-host/scripts/test-installer.mjs --install-and-apply
@@ -45,5 +46,6 @@ jobs:
             desktop-host/target/release/bundle/nsis/SHA256SUMS.txt
       - if: failure()
         run: |
+          Get-ChildItem $env:TEMP/atmos-installer-build-*/*.log -ErrorAction SilentlyContinue | ForEach-Object { $_.Name; Get-Content $_ -Tail 15 }
           Get-ChildItem frontend/evidence/*.log | ForEach-Object { $_.Name; Select-String -Path $_ -Pattern '^not ok|^  error:|^Error:' | Select-Object -First 15 }
           Get-ChildItem $env:TEMP/atmos-native-parity-*/*.log | ForEach-Object { $_.Name; Get-Content $_ -Tail 10 }
