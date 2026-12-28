@@ -20,6 +20,12 @@ const scratch=path.join(process.env.LOCALAPPDATA,'AtmosWallpaper/installer-valid
 fs.mkdirSync(scratch,{recursive:true});
 const env={...process.env,PATH:path.join(process.env.SystemRoot,'System32')+path.delimiter+process.env.SystemRoot};
 delete env.NODE_OPTIONS;delete env.NODE_PATH;delete env.PYTHONHOME;delete env.PYTHONPATH;
+const inspectGallery=process.argv.includes('--inspect-installed-gallery');
+if(inspectGallery){
+ assert.equal(process.env.GITHUB_ACTIONS,'true');
+ assert.equal(process.env.RUNNER_ENVIRONMENT,'github-hosted');
+ env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-port=0';
+}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function run(file,args,options={}){const r=spawnSync(file,args,{encoding:'utf8',env,windowsHide:true,timeout:180000,maxBuffer:4*1024*1024,...options});assert.equal(r.status,0,(r.stdout||'')+(r.stderr||'')+String(r.error||''));return r.stdout}
 const alive=pid=>{try{process.kill(pid,0);return true}catch{return false}};
@@ -54,8 +60,61 @@ try{
  checks.push({name:'silent-install-and-auto-apply',passed:true,persistent:true,rustWorkerImage:true,noBundledNode:true,payloadAndRuntimeSelfCheck:true,minimalPath:true});console.log(JSON.stringify(checks.at(-1)));
  // Exercise the app's public native CLI, not buttons or an automation driver.
  run(exe,['--manager']);
+ // Marketplace runs gallery.js, not the editor's bridge-client.js. On a disposable
+ // runner inspect the actual installed WebView read-only, never send a renderer ACK.
+ if(inspectGallery){
+  const profile=path.join(data,'store','manager-webview2');
+  const target='http://127.0.0.1:'+current.runtime.port+'/manager';
+  const deadline=Date.now()+30000;
+  let ws,observed='no manager profile';
+  while(Date.now()<deadline&&!ws){
+   for(const folder of [profile,path.join(profile,'EBWebView')]){
+    const file=path.join(folder,'DevToolsActivePort');
+    if(!fs.existsSync(file))continue;
+    const port=Number(fs.readFileSync(file,'utf8').split('\n')[0]);
+    if(!Number.isInteger(port)||port<1||port>65535)continue;
+    observed='no matching manager target';
+    const pages=await fetch('http://127.0.0.1:'+port+'/json/list',{signal:AbortSignal.timeout(2000)}).then(r=>r.json()).catch(()=>[]);
+    const page=pages.find(p=>p.type==='page'&&p.url===target);
+    if(!page)continue;
+    const url=new URL(page.webSocketDebuggerUrl);
+    assert.equal(url.host,'127.0.0.1:'+port);
+    ws=new WebSocket(url);
+    break;
+   }
+   if(!ws)await sleep(250);
+  }
+  assert.ok(ws,observed);
+  try{
+   const result=await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(Error('Installed gallery render timed out')),25000);
+    ws.onerror=()=>reject(Error('WebView diagnostic connection failed'));
+    ws.onopen=()=>ws.send(JSON.stringify({id:1,method:'Runtime.evaluate',params:{
+     awaitPromise:true,returnByValue:true,expression:`(async()=>{
+      for(let i=0;i<80;i++){
+       const root=document.querySelector('main')?.shadowRoot;
+       const art=root?.querySelector('#art');
+       if(window.__ATMOS_NATIVE_MANAGER__ && !document.hidden && art?.complete &&
+          art.naturalWidth && art.clientWidth && root.querySelector('h1')?.textContent.trim() &&
+          root.querySelector('nav button')?.clientWidth && root.querySelector('#apply')?.clientWidth &&
+          performance.getEntriesByType('resource').some(r=>r.name.endsWith('/api/snapshot')&&r.responseStatus===200))
+         return true;
+       await new Promise(done=>setTimeout(done,250));
+      }
+      return false;
+     })()`
+    }}));
+    ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id===1){clearTimeout(timer);resolve(m.result?.result?.value)}};
+   });
+   assert.equal(result,true,'Installed manager did not render gallery and load snapshot');
+   assert.ok((await health(current.runtime.port)).renderers.some(r=>r.role==='wallpaper'&&r.recent));
+   checks.push({name:'installed-manager-cli',passed:true,installedGalleryRendered:true});
+  }finally{ws.close()}
+ }else{
  let managerReady=false;for(let i=0;i<30;i++){if((await health(current.runtime.port)).renderers.some(r=>r.role==='manager'&&r.recent)){managerReady=true;break}await sleep(300)}assert.ok(managerReady,'Installed manager did not acknowledge');
  checks.push({name:'installed-manager-cli',passed:true,genuineManagerAck:true});
+ }
+ delete env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS;
  const content=path.join(payload,'app/implementation-p4_2_5/dist/hifi.css');const original=fs.readFileSync(content);fs.appendFileSync(content,'\n/* deliberate installer test */');
  const corrupt=spawnSync(exe,['--check-install'],{encoding:'utf8',env,windowsHide:true,timeout:30000});fs.writeFileSync(content,original);assert.equal(corrupt.status,1);assert.match(corrupt.stderr,/mismatch/);run(exe,['--check-install']);
  checks.push({name:'payload-corruption-fails-closed',passed:true});

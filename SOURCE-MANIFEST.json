@@ -965,9 +965,9 @@
     },
     {
       "path": "desktop-host/scripts/test-installer.mjs",
-      "bytes": 9867,
-      "sha256": "681faac040f2e35e756bac5a4c6944545170e990904a60b4a0d53c773b6099ca",
-      "git_blob_sha": "5cf0e05245fe7a684f7274f74f7fdbd891d9bbd2"
+      "bytes": 12856,
+      "sha256": "c23e3e1918f843176c6b139127530305217a2e2a2a03162586078cf263b4b9f6",
+      "git_blob_sha": "03733c7016a69fdad526a6b8f4d4120a689d66db"
     },
     {
       "path": "desktop-host/scripts/test-library-installed.mjs",
