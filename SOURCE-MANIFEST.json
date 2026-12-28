@@ -276,14 +276,14 @@
     {
       "path": "desktop-host/Cargo.lock",
       "bytes": 119894,
-      "sha256": "1cb00dcf9b4940ab071844b6239971ae1853af8f9019412231c98da6e7289ba6",
-      "git_blob_sha": "a1abbefe3d9645372336935d41093b71ed456aac"
+      "sha256": "c147c9ef6c5616e2c23a013b1d228dd1cc2274317e3933e68ea019a0531ce7f2",
+      "git_blob_sha": "f604b43312bba9d8bf5051e3730a196c9133e3c9"
     },
     {
       "path": "desktop-host/Cargo.toml",
       "bytes": 2786,
-      "sha256": "064bf412752c586c154ce9ea0f504677140481015aab63b9771b9a5d2f3b945a",
-      "git_blob_sha": "1ea0d3b5d65d70549f5bd489ae26bdb56e61f7e0"
+      "sha256": "45b48dfa32ff762b0d31636e3b63629690dc4a3ffe2b33dfeea2ebc22972ed77",
+      "git_blob_sha": "b762a2b274c64fabf245227d4defeca9cfeb268a"
     },
     {
       "path": "desktop-host/README.md",
@@ -756,14 +756,14 @@
     {
       "path": "desktop-host/package-lock.json",
       "bytes": 7248,
-      "sha256": "b9ac8fb2c2d975916a439928cbd1ba723c2da0bb7136093ee33d711cc27b23e2",
-      "git_blob_sha": "9584c2fe8ee457df3c4a405f242cb1533a345ee5"
+      "sha256": "1710adb854318411632bc1a0080bdec34c382ad11f13eb8074fd58c5070d37c4",
+      "git_blob_sha": "0982d236e2c68753b735866cacb45fbc1aac7086"
     },
     {
       "path": "desktop-host/package.json",
       "bytes": 285,
-      "sha256": "9789eedadbcc8be671571d0fd7509720292172a362ec5aeff14efb582572e826",
-      "git_blob_sha": "61a88c744bd6babad64a7dbbb320928d44f1c4ab"
+      "sha256": "b2876d2342212a5ab3ddb15353347864180b2916092df0651a92cbdd126bca80",
+      "git_blob_sha": "dd6756b384858f8aa37db7c21a6a1ed94e26446e"
     },
     {
       "path": "desktop-host/scripts/analyze-soak.mjs",
@@ -1644,8 +1644,8 @@
     {
       "path": "desktop-host/tauri.conf.json",
       "bytes": 974,
-      "sha256": "57b94104db32ea46f6fd1a6a53e9f2fcae1e896c4e2a89d2681366ea07d42458",
-      "git_blob_sha": "3cd38e71bbc2d1ccfbc06ce387bb2e52eb470beb"
+      "sha256": "7dfc44f2994bc6aa6288f86cad7c9fe5a01371b2665a7579f8bd9ce16f7969b9",
+      "git_blob_sha": "a607144fa50208d21fa2e76a381153e46c904b1a"
     },
     {
       "path": "desktop-host/tests/fixtures/desired-state-contract.json",
