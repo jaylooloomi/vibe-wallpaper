@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+body{margin:0;background:#161334;color:white;font:16px Arial,"Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;min-height:100svh;text-align:center;position:relative;isolation:isolate}
+#sky,#sky:after{position:absolute;inset:0;z-index:-1}
+#sky{background:center top/cover url(moon.webp)}
+#sky:after{content:"";background:linear-gradient(#09092399,transparent 21%,transparent 65%,#080720db),radial-gradient(ellipse 44% 48% at 50% 45%,#161039ab,transparent)}
+header,nav,.actions,.brand,.git,.ornament,#scenes,.actions>*{display:flex;align-items:center;justify-content:center}
+header{justify-content:space-between;padding:22px 5%;background:#0c0c301f;border-bottom:1px solid #ffffff23;backdrop-filter:blur(9px);z-index:1}
+a,button{color:inherit;font:inherit;cursor:pointer;text-decoration:none;transition:.2s}
+button{background:none;padding:0;border:0}
+button:hover,a:hover{color:#ffe5ab}
+.brand{gap:9px;font:bold 23px Georgia,serif}
+nav{gap:42px;margin-right:7%;font-size:15px}
+.git,.actions>*{border-radius:40px;backdrop-filter:blur(14px);border:1px solid #ffffff80;background:#1e163c55}
+.git{padding:10px 21px}
+#menu{display:none}
+main{margin:auto;padding:62px 0 40px;text-shadow:0 2px 14px #190f49}
+.ornament{color:#ffe7b6;gap:14px;letter-spacing:3px;font-size:14px;font-weight:bold}
+.ornament:before,.ornament:after{content:"";width:70px;height:1px;background:linear-gradient(90deg,transparent,#ffdf99)}
+.ornament:after{transform:rotate(180deg)}
+h1{font:normal clamp(46px,7.6vw,124px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:15px 0;color:#fffaf1;text-shadow:0 4px 24px #25104799}
+p{font-size:clamp(17px,1.65vw,26px);letter-spacing:.16em;margin:0 0 42px}
+.actions{gap:16px}
+.actions>*{height:60px;padding:0 30px;gap:11px;font-size:18px;font-weight:bold}
+.actions .download{background:linear-gradient(110deg,#ffefd0,#ffc888);color:#392141;text-shadow:none;border-color:#fff2d7;box-shadow:0 0 28px #ffb06c66}
+.download span{margin-left:-5px}
+.actions>*:hover,#scenes button:hover{transform:translateY(-3px);filter:brightness(1.1)}
+small{display:block;margin-top:19px;font-size:14px;text-shadow:0 1px 6px #120934,0 0 12px #120934}
+footer{padding:24px 0 5vh}
+footer .ornament{font-size:13px;margin-bottom:19px}
+#scenes{gap:1.2vw}
+#scenes button{width:min(15vw,133px);aspect-ratio:1.75;border:1px solid #ffffff75;border-radius:11px;background:center/cover;box-shadow:0 4px 14px #09072366}
+#scenes [aria-pressed=true]{outline:2px solid #ffe2a3;outline-offset:3px;box-shadow:0 0 22px #ffbe6977}
+dialog{color:white;background:#211c42;border:1px solid #ffffff50;width:min(590px,92vw);padding:30px;border-radius:22px;text-align:left;line-height:1.8}
+dialog::backdrop{background:#08041db3;backdrop-filter:blur(6px)}
+dialog img{width:100%;border-radius:10px}
+dialog h2{margin-top:0}
+dialog h3,dialog a{color:#ffe1ad}
+dialog a{text-decoration:underline}
+dialog button{position:absolute;right:20px;top:8px;font-size:29px}
+#preview{width:min(820px,94vw)}
+@media(max-width:850px){
+nav,.git{display:none}
+#menu{display:block;font-size:24px}
+nav.open{display:flex;position:absolute;top:100%;right:4%;flex-direction:column;background:#211c42;padding:25px;gap:24px;border-radius:16px;margin:0}
+header{padding:14px 5%}
+.brand{font-size:20px}
+#scenes{gap:2vw}
+#scenes button{width:17vw}
+#sky{background-position:68% center}
+#sky:after{background:linear-gradient(#0d072755,#180f428f 48%,#140c3222 78%,#080720ed)}
+}
+@media(max-width:560px){
+main{padding:55px 0}
+h1{font-size:13vw}
+p{font-size:4vw;letter-spacing:.08em;margin-bottom:30px}
+.ornament{font-size:12px;gap:7px}
+.ornament:before,.ornament:after{width:35px}
+.actions{flex-direction:column}
+.actions>*{height:52px;font-size:16px;width:235px}
+small{font-size:12px}
+#scenes button{aspect-ratio:1.28}
+}
+#sky canvas{display:block;width:100%;height:100%;position:absolute;pointer-events:none}
+#motion{position:absolute;bottom:20px;right:20px;width:34px;height:34px;border-radius:50%;background:#14102c80;border:1px solid #ffffff80;font-size:14px}
+@media(max-width:700px){#motion{bottom:auto;top:86px;right:5%}}
