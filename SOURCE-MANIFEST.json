@@ -161,15 +161,15 @@
     },
     {
       "path": "apps/marketplace/gallery.css",
-      "bytes": 8313,
-      "sha256": "30b2c308dc9846941491d020c197f2a83ab9d3a8b147e36544d908eb61409a64",
-      "git_blob_sha": "8650d0d8e071595070de6d86f79f55fb5b49373c"
+      "bytes": 8908,
+      "sha256": "ea27c4025b5dd371b5073d6c92dd9459721f998e98e14907c7bc11e3f1b4e4e1",
+      "git_blob_sha": "503af4a0eb9f632e1f6b3492283fbe18dc5cfda1"
     },
     {
       "path": "apps/marketplace/gallery.js",
-      "bytes": 14745,
-      "sha256": "26b1aa761caab9fc9aeea854fc0122dc0d719e244bedadb4ed7c1d8555f23d45",
-      "git_blob_sha": "7a6730732c646839ee78863be0d6daa2e0d90de7"
+      "bytes": 14784,
+      "sha256": "d6052975f2e701ae75e71ba18a7e123c39ae767aca716cbc68bf0ca7bb154731",
+      "git_blob_sha": "e6233b80bb99856e3569b531a9aaf5ea70262a62"
     },
     {
       "path": "apps/marketplace/import.js",
@@ -185,15 +185,15 @@
     },
     {
       "path": "apps/marketplace/library.js",
-      "bytes": 10392,
-      "sha256": "7681763b200cf973878864a5e53a45152b0159d16de1d2859d5f65f444523764",
-      "git_blob_sha": "f74628a52569d59e3363c08a9c24e6a7964de8b0"
+      "bytes": 12111,
+      "sha256": "6705c58911f7a643d005552f2a0e061d54716e08b938e69d579ad39ae390a26b",
+      "git_blob_sha": "d1fc6b0702df0081edaaa9348dfa14ebb2b4078c"
     },
     {
       "path": "apps/marketplace/locale.js",
-      "bytes": 18121,
-      "sha256": "cb0d685ae9510e636a78abfb05043324f1380eebae709366ed9b7701e02a5639",
-      "git_blob_sha": "161983e9ecad004797cfac79e989bc4655df0dac"
+      "bytes": 19071,
+      "sha256": "6c27222fee44a2c81cca1d5849997231debc48e672970833c943e744411823d7",
+      "git_blob_sha": "78e70a519cb3de4ebbf464a1d1d3663f94a60dcd"
     },
     {
       "path": "core/bin/atmos.mjs",
@@ -4838,6 +4838,12 @@
       "bytes": 891,
       "sha256": "437cce8972e2f5deac7746d97d3dfeddeb6d9320c0bd86627eaadae8b0189999",
       "git_blob_sha": "e87b18648d3e055ef849519152c5a8399d6f6450"
+    },
+    {
+      "path": "frontend/tests/marketplace-library.test.mjs",
+      "bytes": 3223,
+      "sha256": "d8110add659c57f5f4c70889e8add77998ef802797eb629c0a6f8d229180f923",
+      "git_blob_sha": "d35b3e28f6e4aaf049190ba216b5ef32cb42bc71"
     },
     {
       "path": "frontend/tests/monitor-adapter.test.mjs",

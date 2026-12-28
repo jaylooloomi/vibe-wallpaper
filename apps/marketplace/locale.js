@@ -1,6 +1,10 @@
   const languages=['zh-TW','zh-CN','en','ja','ko'];
   let locale=0;
   const words=new Map([
+    ['正在準備 3D 場景，首次載入可能較久','正在准备 3D 场景，首次加载可能较久','Preparing 3D scene. The first load may take longer.','3D シーンを準備中です。初回は時間がかかる場合があります。','3D 장면 준비 중입니다. 처음에는 시간이 더 걸릴 수 있습니다.'],
+    ['仍在載入，可隨時停止或切換桌布','仍在加载，可随时停止或切换壁纸','Still loading. You can cancel or switch wallpapers.','読み込み中です。中止や壁紙の変更もできます。','계속 불러오는 중입니다. 취소하거나 배경을 바꿀 수 있습니다.'],
+    ['無法載入場景，請重試或確認 WebGL 2 支援','无法加载场景，请重试或确认 WebGL 2 支持','Scene unavailable. Retry or check WebGL 2 support.','読み込めません。再試行するか WebGL 2 の対応状況を確認してください。','불러올 수 없습니다. 다시 시도하거나 WebGL 2 지원을 확인하세요.'],
+    ['重試 3D','重试 3D','Retry 3D','3D を再試行','3D 다시 시도'],
     ['原螢幕已離線。切換到單螢幕模式並套用到目前的主螢幕？', '原屏幕已离线。切换到单屏模式并应用到当前主屏幕？', 'The selected display is offline. Switch to single-display mode and apply to the current primary display?', '選択した画面はオフラインです。単一画面モードに切り替え、現在のメイン画面に適用しますか？', '선택한 화면이 오프라인입니다. 단일 화면 모드로 전환하고 현재 기본 화면에 적용할까요?'],
     ['選擇螢幕','选择屏幕','Choose a display','画面を選択','디스플레이 선택'],
     ['指定螢幕','指定屏幕','One display','単一画面','한 화면'],
@@ -176,10 +180,10 @@
     for(const [el,key] of fixed)el.textContent=t(key);
     search.placeholder=t('搜尋桌布');
     q('h1').textContent=indices().length?titleOf(current):t('所有桌布已隱藏');
-    play.textContent=t(loading?'停止載入':playing?'停止預覽':'▷ 播放 3D');
+    renderPreviewStatus();
     for(const b of q('#filters').children)b.textContent=t(b.dataset.filter);
     strip(series);refreshAction();
-    q('nav').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'nearest',block:'nearest'});
+    revealSelection();
     msg.textContent='';
   }
   const saved=localStorage.getItem('atmos.gallery.locale');
