@@ -76,3 +76,34 @@ test('parallel paint advances the valley RNG exactly as far as the pinned painte
  const actual=runInNewContext('let count=0;const random=()=>count++;'+calls+'count',{lines:map.lines});
  assert.equal(actual,expected);
 });
+
+test('preview compaction preserves crossing triangles, order and VAO index binding',()=>{
+ const bindings=[],uploads=[];
+ const Y={
+  createBuffer:()=>42,bindBuffer:(_,id)=>bindings.push(id),
+  bufferData:(_,data,usage,start,n)=>uploads.push([...data.slice(start,start+n)]),
+  drawElements(){},deleteBuffer:id=>assert.equal(id,42)
+ };
+ const ctx={Y,Uint32Array,Float32Array,staticPatina:new WeakSet(),
+  j:{get:()=>({buffer:17})},v:{info:{update(){}}}};
+ const clip=runInNewContext(block('let pool,indices,codes;', 'this.renderBufferDirect=function(G,fe,Se,_e,pe,Qe)')+';clip',ctx);
+ const camera={isPerspectiveCamera:true,projectionMatrix:{clone:()=>({
+  multiply:()=>({elements:[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]})
+ })}};
+ const mesh={isMesh:true,frustumCulled:true},material={isMeshLambertMaterial:true};
+ const index=new Uint32Array(1500);
+ index.set([0,1,2,3,1,0]);
+ const position={array:new Float32Array([2,0,0,-2,0,0,0,2,0,1.001,0,0]),itemSize:3,count:4,isBufferAttribute:true};
+ const geo={attributes:{position},index:{array:index},morphAttributes:{}};
+ const run=()=>clip(camera,geo,material,mesh,0,index.length);
+ assert.equal(run(),true);
+ assert.deepEqual(uploads,[[0,1,2,3,1,0]]);
+ assert.deepEqual(bindings,[42,17]);
+ material.onBeforeCompile=()=>{};
+ assert.equal(run(),false);
+ delete material.onBeforeCompile;
+ Y.drawElements=()=>{throw Error('lost')};
+ assert.throws(run,/lost/);
+ assert.deepEqual(bindings,[42,17,42,17]);
+ ctx.finishPreviewClip();
+});

@@ -1,6 +1,61 @@
 // Pinned Mossmere 4.5.0. Keep simulation and sound cues, drop hidden HUD and replay saves.
 export function wallpaperWorld(source){
  const edits=[
+  ['function Xx(t){','const staticPatina=new WeakSet();function Xx(t){'],
+  ['r.onBeforeCompile=function(c,f){l.call(this,c,f)',`r.onBeforeCompile=patina;
+   if(l===Object.getPrototypeOf(r).onBeforeCompile)staticPatina.add(patina);
+   function patina(c,f){l.call(this,c,f)`],
+  ['this.renderBufferDirect=function(G,fe,Se,_e,pe,Qe){',`
+   let pool,indices,codes;
+   this.finishPreviewClip=()=>{
+    if(pool)Y.deleteBuffer(pool);
+    pool=indices=codes=null;
+   };
+   function clip(camera,geometry,material,mesh,start,count){
+ const p=geometry.attributes.position;
+ if(count<1500||!camera.isPerspectiveCamera||!mesh.isMesh||!mesh.frustumCulled||
+    mesh.isSkinnedMesh||geometry.morphAttributes.position||material.wireframe||
+    material.displacementMap||!material.isMeshLambertMaterial||count%3||
+    (Object.hasOwn(material,'onBeforeCompile')&&!staticPatina.has(material.onBeforeCompile))||
+    !p?.isBufferAttribute||p.normalized||p.itemSize!==3||!(p.array instanceof Float32Array))return false;
+ // Only reject triangles with all three vertices outside the same
+ // homogeneous clip plane. Keep the near and far planes and a guard band.
+ const m=camera.projectionMatrix.clone().multiply(mesh.modelViewMatrix).elements;
+ const pos=p.array,idx=geometry.index?.array,end=start+count;
+
+ if(!indices||indices.length<count)indices=new Uint32Array(count);
+ if(!codes||codes.length<p.count)codes=new Uint8Array(p.count);
+ for(let i=0,k=0;i<p.count;i++,k+=3){
+  const x=pos[k],y=pos[k+1],z=pos[k+2];
+  const u=x*m[0]+y*m[4]+z*m[8]+m[12],v=x*m[1]+y*m[5]+z*m[9]+m[13];
+  const w=x*m[3]+y*m[7]+z*m[11]+m[15]+.01;
+  codes[i]=(u< -w?1:0)|(u>w?2:0)|(v< -w?4:0)|(v>w?8:0);
+ }
+ let n=0;
+ for(let i=start;i<end;i+=3){
+  const a=idx?idx[i]:i,b=idx?idx[i+1]:i+1,c=idx?idx[i+2]:i+2;
+  if(codes[a]&codes[b]&codes[c])continue;
+  indices[n++]=a;indices[n++]=b;indices[n++]=c;
+ }
+ // Preserve primitive order and skip the upload for mostly visible meshes.
+ if(!n)return true;
+ if(n>count*.9)return false;
+ pool??=Y.createBuffer();
+ if(!pool)return false;
+ // Three has already bound the VAO. Restore its original element binding
+ // even on error so other passes (especially shadow maps) see the full mesh.
+ const target=Y.ELEMENT_ARRAY_BUFFER;
+ Y.bindBuffer(target,pool);
+ try{
+  Y.bufferData(target,indices,Y.STREAM_DRAW,0,n);
+  Y.drawElements(Y.TRIANGLES,n,Y.UNSIGNED_INT,0);
+  v.info.update(n,Y.TRIANGLES,1);
+ }finally{Y.bindBuffer(target,idx?j.get(geometry.index).buffer:null)}
+ return true;
+}
+
+   this.renderBufferDirect=function(G,fe,Se,_e,pe,Qe){`],
+  ['else Ts.render(vo,fn)};', 'else if(!v.clipPreview||!clip(G,Se,_e,pe,vo,fn))Ts.render(vo,fn)};'],
   // Keep route order for painting. Search a separate x-sorted index from
   // the insertion point outwards. X distance alone bounds each remaining side.
   ['let T=(C,I)=>{let P=1e3;for(let R of k)for(let L of R){let z=(L[0]-C)**2+(L[1]-I)**2;z<P&&(P=z)}return Math.sqrt(P)}',`const points=k.flat().sort((a,b)=>a[0]-b[0]);
@@ -46,10 +101,13 @@ export function wallpaperWorld(source){
    const bootstrap=Do.soft&&!Do.room&&!Do.below&&Do.sun.castShadow&&
      typeof OffscreenCanvas!=="undefined"&&Do.renderer.domElement instanceof OffscreenCanvas;
    if(bootstrap){
+    Do.renderer.clipPreview=true;
     Do.sun.castShadow=false;
    }
    try{Do.frame(.01,0)}finally{
     if(bootstrap){
+     Do.renderer.clipPreview=false;
+     Do.renderer.finishPreviewClip?.();
      Do.sun.castShadow=true;
      Do.renderer.shadowMap.needsUpdate=true;
      Do.changed=true;
