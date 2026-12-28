@@ -13,11 +13,20 @@ for (const button of document.querySelectorAll('[data-id]')) {
   close.setAttribute('aria-label', '關閉')
   close.onclick = () => modal.close()
   modal.append(close)
+  const video = modal.querySelector('video')
+  if (video) modal.onclose = () => {
+    video.pause()
+    video.currentTime = 0
+    syncMotion()
+    button.focus()
+  }
   button.onclick = () => {
     showMenu(false)
-    const demo = modal.querySelector('[data-src]')
-    if (demo) demo.src = demo.dataset.src
     modal.showModal()
+    if (video) {
+      syncMotion()
+      video.play().catch(() => { /* Native controls remain available. */ })
+    }
   }
 }
 
@@ -132,7 +141,7 @@ function syncMotion() {
   motion.title = paused ? '播放背景動畫' : '暫停背景動畫'
   motion.setAttribute('aria-label',motion.title)
   canvas.style.visibility = moonActive && !paused ? 'visible' : 'hidden'
-  if (!moonActive || paused || document.hidden) return
+  if (!moonActive || paused || document.hidden || document.querySelector('#preview').open) return
   last = performance.now()
   frame = requestAnimationFrame(animate)
 }
