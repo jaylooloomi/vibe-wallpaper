@@ -71,6 +71,11 @@ jobs:
           exe.write_bytes(stub+b'#!"'+sys.executable.encode()+b'"\n'+buf.getvalue())
           '@ | python - "$env:RUNNER_TEMP/fixture.exe"
           "ATMOS_TEST_CHROME=$env:RUNNER_TEMP/fixture.exe" >> $env:GITHUB_ENV
+      - name: Use short canonical local paths for nested Windows test stores
+        run: |
+          New-Item -ItemType Directory -Force D:/vwtmp
+          "TEMP=D:\vwtmp" >> $env:GITHUB_ENV
+          "TMP=D:\vwtmp" >> $env:GITHUB_ENV
       - run: node desktop-host/scripts/build-installer.mjs
       - run: node desktop-host/scripts/test-installer.mjs --install-and-apply
       - uses: actions/upload-artifact@v4
