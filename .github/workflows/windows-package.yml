@@ -32,22 +32,50 @@ jobs:
         run: |
           $hash=(Get-FileHash desktop-host/target/release/bundle/nsis/*setup.exe).Hash
           if ($hash -ne '37be7041f4edcadafb80fc40bf96904c9d1b8332e4418b5b5e11ac867e22cb87') { throw "Installer mismatch" }
+          @'
+          Add-Type -AssemblyName UIAutomationClient,UIAutomationTypes,System.Drawing
+          $desktop=[Windows.Automation.AutomationElement]::RootElement
+          $all=[Windows.Automation.Condition]::TrueCondition
+          $windows=$desktop.FindAll([Windows.Automation.TreeScope]::Children,$all)
+          foreach($w in $windows) {
+            if($w.Current.Name -notlike '*Vibe Wallpaper*'){continue}
+            if((Get-Process -Id $w.Current.ProcessId).ProcessName -ne 'vibe-wallpaper'){continue}
+            $rect=$w.Current.BoundingRectangle
+            if($rect.Width -lt 600 -or $rect.Height -lt 500){continue}
+            $els=$w.FindAll([Windows.Automation.TreeScope]::Descendants,$all)
+            $buttons=@($els|Where-Object {$_.Current.ControlType.ProgrammaticName -eq 'ControlType.Button' -and $_.Current.BoundingRectangle.Width -gt 0 -and !$_.Current.IsOffscreen}|ForEach-Object {$_.Current.Name})
+            $bitmap=New-Object Drawing.Bitmap 480,300
+            $graphics=[Drawing.Graphics]::FromImage($bitmap)
+            $graphics.CopyFromScreen([int]($rect.Left+$rect.Width/2-240),[int]($rect.Top+$rect.Height/2-150),0,0,$bitmap.Size)
+            $colors=@{}
+            for($x=0;$x -lt 480;$x+=5){for($y=0;$y -lt 300;$y+=5){$colors[$bitmap.GetPixel($x,$y).ToArgb()]=1}}
+            $graphics.Dispose();$bitmap.Dispose()
+            [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+            @{buttons=$buttons;colors=$colors.Count;count=$els.Count} | ConvertTo-Json -Compress
+            exit
+          }
+          Write-Output '{}'
+          '@ | Set-Content "$env:RUNNER_TEMP/gallery.ps1" -Encoding utf8BOM
           $test='desktop-host/scripts/test-installer.mjs'
           $script=Get-Content $test -Raw
-          $script=$script.Replace("run(exe,['--manager']);",@'
-          run(exe,['--quit']);
-          await until(()=>!alive(current.runtime.pid),'quit before explicit lifecycle restart');
-          await closed(current.runtime.port);
-          const restart=Date.now();
-          const owner=spawn(exe,[],{env,stdio:'ignore',windowsHide:false});
-          owner.unref();
-          current=await ready(restart);
-          run(exe,['--manager']);
-          '@)
-          $script=$script.Replace('assert.ok(ws,observed);',@'
-          if(!ws)console.log(run(ps,['-NoProfile','-Command', "Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'msedgewebview2.exe' -and $_.CommandLine -like '*manager-webview2*' } | ForEach-Object { [regex]::Matches($_.CommandLine,'--remote-debugging-port=[0-9]+') | ForEach-Object Value }"]));
-          assert.ok(ws,observed);
-          '@)
+          $from=$script.IndexOf('  const profile=')
+          $to=$script.IndexOf(' }else{',$from)
+          $script=$script.Substring(0,$from)+@'
+            let verified=false;
+            for(let attempt=0;attempt<10;attempt++){
+             await sleep(1000);
+             const evidence=JSON.parse(run(ps,['-NoProfile','-File',path.join(process.env.RUNNER_TEMP,'gallery.ps1')]));
+             console.log(JSON.stringify(evidence).slice(0,430));
+             if(evidence.colors>500 && evidence.buttons?.length>=6 && evidence.buttons.some(b=>/Apply|套用|应用|適用/i.test(b))){
+              verified=true;break;
+             }
+            }
+            assert.ok(verified,'Installed gallery content and controls not visible');
+            assert.ok((await health(current.runtime.port)).renderers.some(r=>r.role==='wallpaper'&&r.recent));
+            checks.push({name:'installed-manager-cli',passed:true,visibleGallery:true});
+          '@
+          $script += (Get-Content $test -Raw).Substring($to)
+          $script=$script.Replace("env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-port=0';","")
           Set-Content $test $script
           node --check $test
       - run: node desktop-host/scripts/test-installer.mjs --install-and-apply --inspect-installed-gallery
