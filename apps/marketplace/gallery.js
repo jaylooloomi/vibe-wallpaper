@@ -112,7 +112,7 @@ function galleryStart(items) {
     <button hidden id="restore">還原原始桌布</button>
   </div></header>
   <aside><button aria-label="上一張"><svg viewBox="0 0 32 32"><path d="M22 2 8 16l14 14"/></svg></button><button aria-label="下一張"><svg viewBox="0 0 32 32"><path d="M10 2l14 14-14 14"/></svg></button></aside>
-  <div><output></output><div class="caption"><h1></h1><button hidden id="play">▷ 播放 3D</button></div><div id="tabs"></div><footer><button id="menu" aria-label="桌布總覽">⠿</button><div id="rail"><nav></nav><button hidden id="backPage" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button hidden id="nextPage" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><button id="apply"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M12 18v3m-5 0h10"/></svg><span id="applyLabel">套用</span></button></footer></div></section>
+  <div><output></output><div id="previewStatus" hidden><span role="status"></span><time aria-hidden="true"></time></div><div class="caption"><h1></h1><button hidden id="play">▷ 播放 3D</button></div><div id="tabs"></div><footer><button id="menu" aria-label="桌布總覽">⠿</button><div id="rail"><nav></nav><button hidden id="backPage" aria-label="上一頁"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button hidden id="nextPage" aria-label="下一頁"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><button id="apply"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M12 18v3m-5 0h10"/></svg><span id="applyLabel">套用</span></button></footer></div></section>
   <div id="drawer" hidden><header><span id="drawerTitle">桌布庫</span><button id="close" aria-label="關閉">×</button></header>
   <div id="drawerBody"><input id="search" type="search" placeholder="搜尋桌布" aria-label="搜尋桌布"><div id="filters"></div>
   <div id="imports"><button id="pick-file">匯入檔案</button><button id="pick-folder">匯入資料夾</button></div>
@@ -190,7 +190,7 @@ function galleryStart(items) {
       try{
         const pack=await request('/api/marketplace/install',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({id})});
         if(pack.id!==id||pack.version!=='1.0.0')throw Error('PACKAGE_WRITE');
-        installed.add(id);refreshAction();strip(series);q('nav [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+        installed.add(id);refreshAction();strip(series);revealSelection();
         msg.textContent=t('已安裝');
       }catch(e){msg.textContent=e.message}
       finally{apply.disabled=false}
@@ -201,7 +201,7 @@ function galleryStart(items) {
     catch(error){msg.textContent=error.message==='REVISION_CONFLICT'?t('設定剛有變更，請再按一次套用'):t('儲存未確認')+' · '+error.message}
     finally{apply.disabled=false}
   };
-  window.addEventListener('pagehide',stopPreview);
+  window.addEventListener('pagehide',()=>stopPreview());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview()});
   select(current);
   Promise.all([request('/api/snapshot'),request('/api/marketplace').catch(()=>({items:[]}))]).then(([data,catalog])=>{

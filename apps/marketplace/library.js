@@ -93,8 +93,14 @@
     tile.append(b,eye);
     return tile;
   }
+  function searchText(i){
+    const [key,name]=items[i];
+    const names=key.startsWith('local-')?[name]:scenes[key]??words.get(name)??[name];
+    return [...names,...items[i]].join(' ').normalize('NFKC').toLowerCase();
+  }
   function results(){
-    const ids=allIndices().filter(i=>(filter==="已隱藏"?!visible(i):visible(i)&&matches(i,filter))&&(titleOf(i)+' '+items[i].join(' ')).toLowerCase().includes(search.value.trim().toLowerCase()));
+    const query=search.value.trim().normalize('NFKC').toLowerCase();
+    const ids=allIndices().filter(i=>(filter==="已隱藏"?!visible(i):visible(i)&&matches(i,filter))&&searchText(i).includes(query));
     if(filter==='最近使用')ids.sort((a,b)=>recent.indexOf(items[a][0])-recent.indexOf(items[b][0]));
     q('#results').replaceChildren(...ids.map(i=>card(i,true)));
     if(!ids.length)q('#results').textContent=t('尚無符合的桌布');
@@ -118,7 +124,19 @@
   backPage.onclick=()=>pageBy(-1);
   nextPage.onclick=()=>pageBy(1);
   rail.onscroll=pageEdges;
-  new ResizeObserver(pageEdges).observe(rail);
+  function revealSelection(){
+    const selected=rail.querySelector('[aria-pressed=true]');
+    if(!selected)return;
+    pageEdges();
+    const bounds=rail.getBoundingClientRect(),tile=selected.getBoundingClientRect();
+    // The page buttons overlay the scrollport. Leave room for the gold outline.
+    if(tile.left<bounds.left+backPage.offsetWidth+1 || tile.right>bounds.right-nextPage.offsetWidth-1){
+      rail.scrollBy({left:(tile.left+tile.right-bounds.left-bounds.right)/2,behavior:"instant"});
+      pageEdges();
+    }
+  }
+  new ResizeObserver(()=>{pageEdges();revealSelection()}).observe(rail);
+  window.addEventListener("resize",revealSelection);
   let drag=null;
   rail.ondragstart=e=>e.preventDefault();
   rail.onpointerdown=e=>{
@@ -157,29 +175,46 @@
     }));
   }
   const play=q('#play');
-  let generation=0,loading=false;
-  function stopPreview(){
+  const status=q('#previewStatus'),notice=status.querySelector('span'),elapsed=status.querySelector('time');
+  let generation=0,loading=false,failed=false,startedAt=0,clock;
+  function renderPreviewStatus(){
+    const seconds=loading?Math.floor((performance.now()-startedAt)/1000):0;
+    const label=failed?'無法載入場景，請重試或確認 WebGL 2 支援':
+      seconds>=10?'仍在載入，可隨時停止或切換桌布':'正在準備 3D 場景，首次載入可能較久';
+    status.hidden=!loading&&!failed;
+    status.classList.toggle('busy',loading);
+    const text=status.hidden?'':t(label);
+    if(notice.textContent!==text)notice.textContent=text;
+    elapsed.textContent=loading?seconds+' s':'';
+    const action=t(loading?'停止載入':playing?'停止預覽':failed?'重試 3D':'▷ 播放 3D');
+    if(play.textContent!==action)play.textContent=action;
+  }
+  function stopPreview(error=false){
     generation++;
+    clearInterval(clock);
     loading=playing=false;
+    failed=error;
     window.showMossmere(null,root);
-    play.textContent=t('▷ 播放 3D');
+    renderPreviewStatus();
   }
   play.onclick=()=>{
     if(playing)return stopPreview();
     const ticket=++generation,key=items[current][0];
+    failed=false;
     loading=playing=true;
-    play.textContent=t('停止載入');
+    startedAt=performance.now();
+    renderPreviewStatus();
+    clock=setInterval(renderPreviewStatus,1000);
     requestAnimationFrame(()=>requestAnimationFrame(async()=>{
       if(ticket!==generation)return;
       try{
         await window.showMossmere(key,root);
         if(ticket!==generation)return;
+        clearInterval(clock);
         loading=false;
-        play.textContent=t('停止預覽');
-      }catch(error){
-        if(ticket!==generation)return;
-        stopPreview();
-        msg.textContent=error.message;
+        renderPreviewStatus();
+      }catch{
+        if(ticket===generation)stopPreview(true);
       }
     }));
   };
@@ -198,8 +233,8 @@
     window.localWallpaper(key,root,headers).catch(e=>msg.textContent=e.message);
     Array.from(q('nav').children).forEach((b,j)=>{
       b.setAttribute('aria-pressed',list[j]===i);
-      if(list[j]===i)b.scrollIntoView({block:'nearest',inline:'nearest'});
     });
+    revealSelection();
   }
   q('#menu').onclick=()=>openDrawer();
   q('#close').onclick=()=>{drawer.hidden=true;q('#menu').focus()};
