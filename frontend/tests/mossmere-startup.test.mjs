@@ -95,7 +95,7 @@ test('preview waits for terrain before uploading the ground map',async()=>{
  const {parallelTerrain}=await import('../../engines/mossmere/wallpaper.mjs');
  const source=parallelTerrain(world,()=>'/test.js');
  const split=source.indexOf('if(terrainReady)await terrainReady;');
- const end=source.indexOf('this.weir=new F8',split);
+ const end=source.indexOf('this.quay=new we',split);
  assert.ok(source.indexOf('for(const mesh of [u.canopy])')>0);
  assert.ok(source.indexOf('this.forest=new U8')<split&&split<end);
  for(const l of [true,false]){
@@ -110,5 +110,31 @@ test('preview waits for terrain before uploading the ground map',async()=>{
   finish();
   await done;
   assert.deepEqual(calls,l?[map,'flush']:[]);
+ }
+});
+
+test('preview acknowledges only a completed GPU frame and releases its fence',async()=>{
+ const {parallelTerrain}=await import('../../engines/mossmere/wallpaper.mjs');
+ const source=parallelTerrain(world,()=>'/test.js');
+ const begin=source.indexOf('if(Do.renderer.info.render.calls){');
+ const end=source.indexOf('let o=document.getElementById("loading")',begin);
+ assert.ok(begin>0&&end>begin);
+ for(const status of [1,2,3]){
+  const calls=[],results=[0,status],fence={};
+  const gl={
+   TIMEOUT_EXPIRED:0,ALREADY_SIGNALED:1,CONDITION_SATISFIED:2,WAIT_FAILED:3,
+   fenceSync:()=>fence,flush:()=>calls.push('flush'),isContextLost:()=>false,
+   clientWaitSync:()=>results.shift(),deleteSync:f=>{assert.equal(f,fence);calls.push('delete')}
+  };
+  const window={sceneKey:'whalesong'};
+  const done=runInNewContext('(async()=>{'+source.slice(begin,end)+'})()',{
+   Do:{renderer:{info:{render:{calls:1}},getContext:()=>gl}},window,
+   self:{requestAnimationFrame:next=>{calls.push('wait');next()}},
+   parent:{postMessage:m=>calls.push(m.rendered)},requestAnimationFrame:next=>next()
+  });
+  assert.deepEqual(calls,['flush','wait']);
+  if(status===3)await assert.rejects(done,/Preview frame failed/);
+  else await done;
+  assert.deepEqual(calls,['flush','wait','delete',...(status===3?[]:['whalesong'])]);
  }
 });

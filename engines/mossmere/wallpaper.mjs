@@ -103,13 +103,30 @@ export function parallelTerrain(source,cacheAsset){
   ['function cfe(){try{lfe()','async function cfe(){try{await lfe()'],
   ['s=xae(t,o),{canopy:', 's=beginTerrain(t,o),{canopy:'],
   ['[u.canopy,u.ground]', '[u.canopy]'],
-  [',this.weir=new F8(c,this.map,e)',`;
+  // The worker may acknowledge a queued frame while the cover is still visible.
+  // Wait asynchronously before starting the next frame or notifying the host.
+  ['if(Do.renderer.info.render.calls){',`if(Do.renderer.info.render.calls){
+    if(typeof self.document==="undefined"){
+     const gl=Do.renderer.getContext();
+     const fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+     if(!fence)throw Error("Could not track preview frame");
+     try{
+      gl.flush();
+      while(true){
+       const status=gl.clientWaitSync(fence,0,0);
+       if(status===gl.ALREADY_SIGNALED||status===gl.CONDITION_SATISFIED)break;
+       if(status!==gl.TIMEOUT_EXPIRED||gl.isContextLost())throw Error("Preview frame failed");
+       await new Promise(resolve=>self.requestAnimationFrame(resolve));
+      }
+     }finally{gl.deleteSync(fence)}
+    }`],
+  ['this.quay=new we,this.quay.userData.kind="port"',`
    if(terrainReady)await terrainReady;
    if(l&&u.ground.material.map){
     n.initTexture(u.ground.material.map);
     i.flush();
    }
-   this.weir=new F8(c,this.map,e)`],
+   this.quay=new we,this.quay.userData.kind="port"`],
   ['function RU(t){',`var terrainReady;
   function beginTerrain(map,random){
    if(typeof self.document!=="undefined"||typeof Worker==="undefined")return xae(map,random);

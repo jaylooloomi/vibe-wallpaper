@@ -1853,9 +1853,9 @@
     },
     {
       "path": "engines/mossmere/wallpaper.mjs",
-      "bytes": 6793,
-      "sha256": "2bca531046fef73a1d8d19f21dd4edc75e8f2c16cd5ba9b1d2ea3669fd0df856",
-      "git_blob_sha": "d0ff1895da5c3eb66c96c75253a353615e1ab34f"
+      "bytes": 7666,
+      "sha256": "e7053c93944292f32aead44a0b6ebd1f60cc545e3a396f74328579676e9242f8",
+      "git_blob_sha": "e7f2a0b95a4c2ee565e820fca9f4cef8a17070d2"
     },
     {
       "path": "engines/three/index.js",
@@ -4853,9 +4853,9 @@
     },
     {
       "path": "frontend/tests/mossmere-startup.test.mjs",
-      "bytes": 4935,
-      "sha256": "644bbebe500b535c4df4c689d87a7edc0abe856dbdc01e30c9175d681156b312",
-      "git_blob_sha": "42543000a25bdd0982d2b188c77d7a6e3776109b"
+      "bytes": 6245,
+      "sha256": "a4121d780bda63417abb3ad0cbb9536d5a59906b1b57ac49f65f86da56126b4d",
+      "git_blob_sha": "bc018f9b7dddb8a04f992d12cd504a8fff760c11"
     },
     {
       "path": "frontend/tests/native-manager.test.mjs",
