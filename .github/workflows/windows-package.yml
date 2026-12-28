@@ -1,0 +1,49 @@
+name: Verify Windows installer
+on:
+  push:
+    branches: [build/windows-0.7.41]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 100
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 99806862f87707ded4aca8e52482759ed37541a6
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: |
+          python -m pip install Pillow==13.0.0
+          "ATMOS_BUILD_PYTHON=$((Get-Command python).Source)" >> $env:GITHUB_ENV
+          node desktop-host/scripts/refresh-source-manifest.mjs --check
+      - run: npm ci --prefix frontend --ignore-scripts
+      - run: npm ci --prefix desktop-host
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop-host
+          cache-on-failure: true
+      - run: cargo test --manifest-path desktop-host/Cargo.toml --locked --features http-fixture --no-run
+      - run: node desktop-host/scripts/build-installer.mjs
+      - run: node desktop-host/scripts/test-installer.mjs --install-and-apply
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          if-no-files-found: error
+          compression-level: 0
+          path: |
+            desktop-host/target/release/bundle/nsis/*setup.exe
+            desktop-host/target/release/bundle/nsis/SHA256SUMS.txt
+      - if: failure()
+        run: |
+          Get-ChildItem frontend/evidence/*.log | ForEach-Object { $_.Name; Select-String -Path $_ -Pattern '^not ok|^  error:|^Error:' | Select-Object -First 15 }
+          Get-ChildItem $env:TEMP/atmos-native-parity-*/*.log | ForEach-Object { $_.Name; Get-Content $_ -Tail 10 }
