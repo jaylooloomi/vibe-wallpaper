@@ -1,16 +1,21 @@
 # Vibe Wallpaper 的 Windows 實體 GPU 測試
 
-此工具測試桌布庫內「拉拉與飛行城」的實際 WebGL 預覽。執行環境是 Windows x64、Edge 穩定版與 Python 3.11 至 3.13。請使用本機互動式工作階段，接上電源並保持視窗在前景。使用固定的顯示卡、電源設定與驅動版本。雙 GPU 主機請先在 Windows 圖形設定指定 Edge 使用的 GPU。
+此工具測試桌布庫內「拉拉與飛行城」的實際 WebGL 預覽。執行環境是 Windows x64、Edge 穩定版與內建測試環境。請使用本機互動式工作階段，接上電源並保持視窗在前景。使用固定的顯示卡、電源設定與驅動版本。雙 GPU 主機請先在 Windows 圖形設定指定 Edge 使用的 GPU。
 
 ## 執行
 
-解壓縮可攜包後執行 run.cmd。它會在同一目錄建立 Python 虛擬環境，從 PyPI 安裝固定版本的 Playwright、Pillow 和相依套件。測試只開啟隔離的瀏覽器，網站綁定於 127.0.0.1。結果保存在新的 results 目錄，不會自動上傳或合併程式碼。
+請先將 ZIP 完整解壓到本機短路徑（例如 C:\VibeGPU），雙擊 run.cmd。需要 Windows 10 或 11 x64、已安裝的 Microsoft Edge 穩定版及啟用的圖形加速。套件內含 Python 3.12.10 嵌入式執行環境與所有相依套件，不需要安裝 Python、Node.js 或使用 pip。執行時不會安裝任何套件，也不會上傳測試結果。
 
-若從完整 Git 儲存庫重建，先安裝 Node.js 22 以上和 Git，確認包含 build.py 指定的四個提交，在 tools/gpu-bench 執行以下命令。可攜包已附上該場景的精簡檔案，不用重建。
+測試會開啟並關閉 16 個隔離的 Edge 工作階段。請保持測試視窗可見並等候完成。結束時會以預設瀏覽器開啟 results-日期時間 內的 report.html。可直接複製這一個 HTML 分享報告，內含 GPU 型號與驅動資訊、測速數據及兩個渲染階段的圖像。若工具目錄無法寫入，結果會存到 %LOCALAPPDATA%\VibeGpuBenchmark。出錯時也會嘗試產生說明頁。移除工具只需刪除解壓目錄及不需要的報告。
+
+## 開發者重建
+
+從完整 Git 儲存庫重建需要 Python 3.11 以上、Node.js 22 以上和 Git，確認包含 build.py 指定的四個提交。在 tools/gpu-bench 執行以下命令。請從 python.org 下載 python-3.12.10-embed-amd64.zip，另存為 deps/python.zip。其餘 Windows wheel 從 PyPI 下載，所有檔案須通過 windows.sha256 檢查。
 
 ```powershell
 py -3 build.py builds
-.\run.cmd
+py -3 -m pip download --dest deps --platform win_amd64 --python-version 312 --only-binary=:all: -r requirements.txt greenlet==3.5.6 typing_extensions==4.16.0 pyee==13.0.1
+py -3 package_fixture.py builds Vibe-GPU-Portable.zip deps
 ```
 
 ## 判讀

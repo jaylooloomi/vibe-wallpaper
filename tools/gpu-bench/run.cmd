@@ -1,26 +1,16 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-if not exist builds\main.json (
-  echo Missing staged fixtures. See README.md.
-  exit /b 1
-)
-where py >nul 2>nul
-if errorlevel 1 (
-  python -m venv .venv
-) else (
-  py -3 -m venv .venv
-)
-if errorlevel 1 goto fail
-.venv\Scripts\python.exe -m pip install --disable-pip-version-check -r requirements.txt
-if errorlevel 1 goto fail
-set "OUT=results-%RANDOM%-%RANDOM%"
-.venv\Scripts\python.exe bench.py builds "%OUT%"
-if errorlevel 1 goto fail
-echo Results in %OUT%\summary.json
-pause
-exit /b 0
-:fail
-echo Incomplete test. See errors above.
+title Vibe Wallpaper - GPU Benchmark
+if not exist "runtime\python.exe" goto missing
+if not exist "builds\main.json" goto missing
+echo Vibe Wallpaper - GPU Benchmark
+echo 12 cold starts and 4 diagnostic runs. Keep Edge visible and do not close its windows.
+echo Your local HTML report opens automatically when the test finishes.
+"runtime\python.exe" -X utf8 -B "portable.py"
+if errorlevel 1 pause
+exit /b
+:missing
+echo Extract the entire Windows portable ZIP to a local folder first.
 pause
 exit /b 1

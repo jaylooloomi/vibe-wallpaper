@@ -5345,15 +5345,15 @@
     },
     {
       "path": "tools/gpu-bench/README.md",
-      "bytes": 2718,
-      "sha256": "31d75dad4145db05149f3821bd6ba85233a7a8ba8dadd0fdebf1a8a6ca48e92b",
-      "git_blob_sha": "4f3beb93317e153ec850bbe66b9c3a9f312dbbc1"
+      "bytes": 3640,
+      "sha256": "49e05c26330ae20968243f86a26c0d2291527def0a9c98a18829d373b39dde57",
+      "git_blob_sha": "893abac3264bd713fdae1cc66cb439e41946e62b"
     },
     {
       "path": "tools/gpu-bench/bench.py",
-      "bytes": 7870,
-      "sha256": "b5d81c422ee863c55fd60bd2ce8e54ba7012911317b0907952268cfdef7cc241",
-      "git_blob_sha": "ebabf8b4d1d90553a5852b33012f5f8a1a7395f6"
+      "bytes": 7995,
+      "sha256": "435080b356fa60056c846c6311ac0459db8086ac4366d6d4f8d3d2aba14c0808",
+      "git_blob_sha": "6bc783e80c2eea0abde0caf7ef1ca23bdcc1e3bc"
     },
     {
       "path": "tools/gpu-bench/build.py",
@@ -5362,10 +5362,22 @@
       "git_blob_sha": "0d03e64708f3327dbb3cb785092741a472339e9e"
     },
     {
+      "path": "tools/gpu-bench/onepage.py",
+      "bytes": 9809,
+      "sha256": "42ffe1cb146549c5b7fec0c9c7b37ff7a9c3098d4c0d332e1591a69ad4813cf2",
+      "git_blob_sha": "a0e2be015daa3f46eff8ad98105a45df679e1b31"
+    },
+    {
       "path": "tools/gpu-bench/package_fixture.py",
-      "bytes": 902,
-      "sha256": "b81c4134c238f5ba835e63ef08a451e7f52c4fef63fe03ff43cc82bc5efd36d9",
-      "git_blob_sha": "f1346d56df004589384090b3f4c62d88ca0f229c"
+      "bytes": 1984,
+      "sha256": "9f6d885bb4d255c1b8d17001a6e3b60fa1b2c311c99f43592c488329cf94b658",
+      "git_blob_sha": "cf05e905a5f237de6f04e4627fdd2d4a8053e049"
+    },
+    {
+      "path": "tools/gpu-bench/portable.py",
+      "bytes": 970,
+      "sha256": "296fc9db1d7b1eaa2c2088b02009535e7f497d4ebbcbd2a1620b3bc544e34de1",
+      "git_blob_sha": "fcc3e9c75633e3677702d87cab5b31c4ad4f5b16"
     },
     {
       "path": "tools/gpu-bench/profile_scene.py",
@@ -5381,15 +5393,21 @@
     },
     {
       "path": "tools/gpu-bench/run.cmd",
-      "bytes": 584,
-      "sha256": "c28d487a85e85162fbe4d72ba9cd9c8454a530a9f83707a8333810ccf75ce57e",
-      "git_blob_sha": "47aae68c10046e649e258321d67c77c44ab27c0b"
+      "bytes": 532,
+      "sha256": "5422a3082ef42d3ae986a49361e74a29dcb2f55ff1e94e7a13ac7c10222afcf5",
+      "git_blob_sha": "9562f86e675ea0df3de0fcb2d8056d571354931f"
     },
     {
       "path": "tools/gpu-bench/test_bench.py",
-      "bytes": 1025,
-      "sha256": "db3e000099ebac41c0e1f1f49c92884d2cc7c9bc9972286ecb553754f57459a2",
-      "git_blob_sha": "3d423b935910d24203e31a7de2dce5b00c86a696"
+      "bytes": 2477,
+      "sha256": "8b40e41def07ffa624fd3725e03aa9efa535ce280341cc024263b0654ead0476",
+      "git_blob_sha": "87163c1639d3feb2fc4ee06e5a44f15d9de224d8"
+    },
+    {
+      "path": "tools/gpu-bench/windows.sha256",
+      "bytes": 600,
+      "sha256": "a6a88440ab67825bd188591bf67a8371898245a8abc84614e5991921431b6850",
+      "git_blob_sha": "0a79f8246b31bf0cdaf47a0bd49e34f60901ee84"
     },
     {
       "path": "wallpaper-kit/AGENTS.md",

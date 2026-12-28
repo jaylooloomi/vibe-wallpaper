@@ -159,9 +159,12 @@ def main():
         from profile_scene import report
         profiles={}
         for name in names:
+            print("Diagnostic:",name,flush=True)
             profiles[name]=trial(pw,args.builds,name,args.out/f'{name}-profile.png',args.smoke,True)
             (args.out/'profiles.json').write_text(json.dumps(profiles,indent=2))
         result=report(args.out,rows,profiles,cards,args.smoke or args.profile_only)
+        from onepage import render
+        render(args.out,result,profiles)
         if not args.smoke and not args.profile_only and not any(
                 r['eligibleForReview'] for k,r in result['results'].items() if k!='main'):
             raise SystemExit('No candidate passed. Review summary.json.')

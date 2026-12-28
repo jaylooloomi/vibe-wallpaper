@@ -24,3 +24,30 @@ class Tests(unittest.TestCase):
             im.save(b)
             self.assertEqual(difference(a,b),dict(pixels=1,maxChannelDelta=1))
             self.assertEqual(difference(a,a)['pixels'],0)
+
+
+class ReportTests(unittest.TestCase):
+    def test_offline_report(self):
+        from onepage import render, failed
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            failed(folder,'<script>error</script>')
+            self.assertIn('&lt;script&gt;', (folder/'report.html').read_text(encoding='utf-8'))
+            from onepage import STAGES
+            results={}
+            profiles={}
+            for version in ('main','binary'):
+                diff={}
+                for frame in ('first','next'):
+                    Image.new('RGB',(4,4)).save(folder/f'{version}-profile-{frame}.png')
+                    diff[frame]={'pixels':0}
+                profiles[version]=dict(browser='test',renderer='<unsafe>',commit='1234567',
+                                       profile={'first':{'shadow':True}})
+                results[version]=dict(median=3100,samples=[3100],quality=True,hardware=False,
+                                      eligibleForReview=False,cacheOK=True,diff=diff,
+                                      stages=dict.fromkeys([*STAGES,'firstComplete'],1234))
+            render(folder,dict(results=results,diagnosticOnly=True,adapters=[],sameDevice=True),profiles)
+            html=(folder/'report.html').read_text(encoding='utf-8')
+            self.assertIn('僅供診斷',html)
+            self.assertIn('&lt;unsafe&gt;',html)
+            self.assertEqual(html.count('data:image/png'),1)
