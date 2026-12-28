@@ -5338,6 +5338,60 @@
       "git_blob_sha": "f93fb0a2d81862fff9072adab5facacf177c8b91"
     },
     {
+      "path": "tools/gpu-bench/.gitignore",
+      "bytes": 39,
+      "sha256": "37e57b3eb09935ed557fa63b724150283ca5c4b83bc9f2410395904bde65781a",
+      "git_blob_sha": "9a62a6ad73106e442e5d6863b81dd523d1ec1b22"
+    },
+    {
+      "path": "tools/gpu-bench/README.md",
+      "bytes": 2718,
+      "sha256": "31d75dad4145db05149f3821bd6ba85233a7a8ba8dadd0fdebf1a8a6ca48e92b",
+      "git_blob_sha": "4f3beb93317e153ec850bbe66b9c3a9f312dbbc1"
+    },
+    {
+      "path": "tools/gpu-bench/bench.py",
+      "bytes": 7870,
+      "sha256": "b5d81c422ee863c55fd60bd2ce8e54ba7012911317b0907952268cfdef7cc241",
+      "git_blob_sha": "ebabf8b4d1d90553a5852b33012f5f8a1a7395f6"
+    },
+    {
+      "path": "tools/gpu-bench/build.py",
+      "bytes": 2069,
+      "sha256": "315ead916227267146ddf8f4174e7ddf812e50d06c7c74463e31b1b290940419",
+      "git_blob_sha": "0d03e64708f3327dbb3cb785092741a472339e9e"
+    },
+    {
+      "path": "tools/gpu-bench/package_fixture.py",
+      "bytes": 902,
+      "sha256": "b81c4134c238f5ba835e63ef08a451e7f52c4fef63fe03ff43cc82bc5efd36d9",
+      "git_blob_sha": "f1346d56df004589384090b3f4c62d88ca0f229c"
+    },
+    {
+      "path": "tools/gpu-bench/profile_scene.py",
+      "bytes": 5720,
+      "sha256": "b823607787b0e4345daf2925cf6ac4a2703eefc976fd84810342edb71e629e1d",
+      "git_blob_sha": "5a4c3f632409ee54a4b824670ada0a9ad0aba365"
+    },
+    {
+      "path": "tools/gpu-bench/requirements.txt",
+      "bytes": 34,
+      "sha256": "e24110fa1ea033664a15e295a65010ca1da3d430a2de997ec6a50accc2d5ae2d",
+      "git_blob_sha": "21ed422896817b5aafd8743b6ed9ca2b3089c516"
+    },
+    {
+      "path": "tools/gpu-bench/run.cmd",
+      "bytes": 584,
+      "sha256": "c28d487a85e85162fbe4d72ba9cd9c8454a530a9f83707a8333810ccf75ce57e",
+      "git_blob_sha": "47aae68c10046e649e258321d67c77c44ab27c0b"
+    },
+    {
+      "path": "tools/gpu-bench/test_bench.py",
+      "bytes": 1025,
+      "sha256": "db3e000099ebac41c0e1f1f49c92884d2cc7c9bc9972286ecb553754f57459a2",
+      "git_blob_sha": "3d423b935910d24203e31a7de2dce5b00c86a696"
+    },
+    {
       "path": "wallpaper-kit/AGENTS.md",
       "bytes": 1300,
       "sha256": "7394208248ab48b7ba1a1ceaf61fe55e12f6cadd5b2caee826bb9c5b7e980adc",
