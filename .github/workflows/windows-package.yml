@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 83617a51657ebe758b33ede386f1d7149890e12e
+          ref: 5402de24ed0ce0250d534421ce6d083886aa208d
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -77,7 +77,15 @@ jobs:
           "TEMP=D:\vwtmp" >> $env:GITHUB_ENV
           "TMP=D:\vwtmp" >> $env:GITHUB_ENV
       - run: node desktop-host/scripts/build-installer.mjs
-      - run: node desktop-host/scripts/test-installer.mjs --install-and-apply
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staged-nsis
+          retention-days: 1
+          compression-level: 0
+          path: desktop-host/target/release/bundle/nsis/
+      - run: node desktop-host/scripts/test-installer.mjs --install-and-apply --inspect-installed-gallery
+        env:
+          RUNNER_ENVIRONMENT: ${{ runner.environment }}
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x64
