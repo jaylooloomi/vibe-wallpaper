@@ -8,27 +8,31 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: landing-pages
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: apps/landing
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Sync only the landing directory to the Pages branch
+        run: |
+          git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          tree=$(git rev-parse HEAD:apps/landing)
+          if [ "$tree" != "$(git rev-parse 'origin/gh-pages^{tree}')" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            commit=$(git commit-tree "$tree" -p origin/gh-pages -m "Publish landing from $GITHUB_SHA")
+            git push origin "$commit:refs/heads/gh-pages"
+          fi
+      # Pushes made with GITHUB_TOKEN do not automatically trigger Pages.
+      - name: Request Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

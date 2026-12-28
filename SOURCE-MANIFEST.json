@@ -17,9 +17,9 @@
     },
     {
       "path": ".github/workflows/landing.yml",
-      "bytes": 703,
-      "sha256": "657bedcd1d8966d308c557a73be8cffe8c74dacbbf12989618796dfad01a8939",
-      "git_blob_sha": "696fbf4b8719c4fcd61827df1b1e429c96b25902"
+      "bytes": 1238,
+      "sha256": "4aebcc923054ee1250fe197ce38b28688e6c80e45e7a491d35e33022a5ae5c00",
+      "git_blob_sha": "f1ad858293da053745c3923fe414fc983f9044a0"
     },
     {
       "path": ".gitignore",
