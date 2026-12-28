@@ -89,9 +89,15 @@
     },
     {
       "path": "apps/landing/app.js",
-      "bytes": 5634,
-      "sha256": "607c94889a7a6d3ad3ec525fb9bdffa732445e13fb89437fbe3b61113944f14a",
-      "git_blob_sha": "9c4552d1d4bf7e2ca77277a0040c07f2bbe32dbe"
+      "bytes": 5837,
+      "sha256": "7fca2897384b56da8a78e6e006aecafae9d98dbe35947053667585a3a03686e0",
+      "git_blob_sha": "7972ae0934f9bbc1103f23acad749f6db689323e"
+    },
+    {
+      "path": "apps/landing/astral.webp",
+      "bytes": 186672,
+      "sha256": "eadd6f3923d47693774c2d4177d8d58e5ed6e5604db5d844d7e17476a09fd6fa",
+      "git_blob_sha": "5d7d2781ad01bbd40e7c710c9a245acfe991d426"
     },
     {
       "path": "apps/landing/aurora.webp",
@@ -113,9 +119,9 @@
     },
     {
       "path": "apps/landing/index.html",
-      "bytes": 5072,
-      "sha256": "3e201760c694e83b3ce791de5caa7cb7b733faa7b3ff218c6744ad495aa086fc",
-      "git_blob_sha": "f1ce106061fec6e01c9f4be522c8015295444cd2"
+      "bytes": 5225,
+      "sha256": "0b6e332f31621b146fe429c5bd0da3f5fadb02e4e5b59ed601cce51848a64e56",
+      "git_blob_sha": "b7b7b0829f2a743820d693c52d22440cff2e46f1"
     },
     {
       "path": "apps/landing/lantern.webp",
@@ -136,22 +142,16 @@
       "git_blob_sha": "4b3091c663f2b2342e9e9145fd8c5fb25fe1e55f"
     },
     {
-      "path": "apps/landing/skycastle.webp",
-      "bytes": 162962,
-      "sha256": "972591f32de36de6cafa26074b4c2acf4a77c3e5c3942f26bc0e91a476edea7f",
-      "git_blob_sha": "bcb0a5b354f00d654a861c1d533e9f8e01815c17"
-    },
-    {
       "path": "apps/landing/style.css",
-      "bytes": 7969,
-      "sha256": "039ac94f5b5f1ee29c6d99ef8b343632614706d89420c1086c207a09b1403a6c",
-      "git_blob_sha": "625f8df5e5eecddb4e554d3d45121d815d91a3c6"
+      "bytes": 8421,
+      "sha256": "2c569eba2926369377d5fbc83f498961256438f87fa7bd7185ff94efa7ef93ba",
+      "git_blob_sha": "3816e40adbd48993613e42065fbe3ab95c95f8dc"
     },
     {
       "path": "apps/landing/trailer.mp4",
-      "bytes": 8735987,
-      "sha256": "4155f822d4937c960b5b9b48fbbf6dce01e515d3d2570c01c0a2c4d0ae893824",
-      "git_blob_sha": "f1f3b9ccc545f74b0810a9172bcce9c582214453"
+      "bytes": 9963653,
+      "sha256": "fd6a837aed8692d0805dd5f9c020000bae50749e2e5b9a47a40fc8fdd9c7223f",
+      "git_blob_sha": "0db975c1ac244374be562ef50f49fa265329597c"
     },
     {
       "path": "apps/marketplace/displays.js",

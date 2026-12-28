@@ -126,3 +126,11 @@ h1{margin:10px 0;font-size:min(7vw,14vh)}
 footer{padding:10px 0 18px}
 #scenes button{width:min(13vw,18vh)}
 }
+#preview video{max-height:calc(90dvh - 125px)}
+.filmNote{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 22px;color:#ddd6ec;font-size:14px}
+#preview #showApp{position:static;width:auto;line-height:1.5;white-space:nowrap;font:inherit;color:#ffe1ad}
+#preview #showApp:hover{text-decoration:underline}
+@media(max-width:560px){
+.filmNote{padding:10px 14px;font-size:12px}
+#preview video{max-height:calc(90dvh - 145px)}
+}
