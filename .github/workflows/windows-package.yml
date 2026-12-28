@@ -34,6 +34,14 @@ jobs:
           cache-on-failure: true
       - run: New-Item -ItemType Directory -Force desktop-host/payload
       - run: cargo test --manifest-path desktop-host/Cargo.toml --locked --features http-fixture --no-run
+      - name: Install Traditional Chinese font for Windows layout checks
+        run: |
+          $fonts = (New-Object -ComObject Shell.Application).Namespace(0x14)
+          foreach ($style in @("Regular","Bold")) {
+            $font = "NotoSansCJKtc-$style.otf"
+            Invoke-WebRequest "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/TraditionalChinese/$font" -OutFile "$env:TEMP/$font"
+            $fonts.CopyHere("$env:TEMP/$font", 20)
+          }
       - run: node desktop-host/scripts/build-installer.mjs
       - run: node desktop-host/scripts/test-installer.mjs --install-and-apply
       - uses: actions/upload-artifact@v4
@@ -46,6 +54,7 @@ jobs:
             desktop-host/target/release/bundle/nsis/SHA256SUMS.txt
       - if: failure()
         run: |
+          Get-ChildItem $env:TEMP/atmos-layout-regression-*/report.json -ErrorAction SilentlyContinue | ForEach-Object { (Get-Content $_ -Raw | ConvertFrom-Json).cases | ForEach-Object { $_.width; $_.regression.failures | Select-Object -First 2 | ConvertTo-Json -Depth 6 -Compress } }
           Get-ChildItem $env:TEMP/atmos-installer-build-*/*.log -ErrorAction SilentlyContinue | ForEach-Object { $_.Name; Get-Content $_ -Tail 15 }
           Get-ChildItem frontend/evidence/*.log | ForEach-Object { $_.Name; Select-String -Path $_ -Pattern '^not ok|^  error:|^Error:' | Select-Object -First 15 }
           Get-ChildItem $env:TEMP/atmos-native-parity-*/*.log | ForEach-Object { $_.Name; Get-Content $_ -Tail 10 }
