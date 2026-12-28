@@ -1,3 +1,4 @@
+import {bakeScene,attachScene} from '../../engines/mossmere/bake.mjs';
 import {parallelTerrain,wallpaperWorld} from '../../engines/mossmere/wallpaper.mjs';
 import {createHash as coverHash} from 'node:crypto';
 import {buildSync} from 'esbuild';
@@ -208,15 +209,18 @@ const textures=Object.fromEntries(['night-store','moon','sunset'].map(name=>[nam
 const engine=cacheAsset(buildEngine('../engines/three/index.js'),'js');
 const worker=cacheAsset(fs.readFileSync(path.join(root,'../runtime/cache/decode.js')),'js');
 const worldShell=fs.readFileSync(path.join(root,'../runtime/preview/world-worker.js'),'utf8');
-const worldSource=wallpaperWorld(fs.readFileSync(path.join(root,'src/mossmere/world.js'),'utf8'));
+const rawWorld=fs.readFileSync(path.join(root,'src/mossmere/world.js'),'utf8');
+const packed=bakeScene(rawWorld),sceneAsset=cacheAsset(packed,'bin');
+const worldSource=wallpaperWorld(rawWorld);
 if(worldShell.split('/* WORLD */').length!==2)throw Error('Invalid Mossmere worker template');
 let terrain;
-const world=cacheAsset(worldShell.replace('/* WORLD */',()=>parallelTerrain(worldSource,(bytes,ext)=>terrain=cacheAsset(bytes,ext))),'js');
-const resources={textures,engine,world,worker};
+const world=cacheAsset(worldShell.replace('/* WORLD */',()=>attachScene(parallelTerrain(worldSource,(bytes,ext)=>terrain=cacheAsset(bytes,ext)))),'js');
+const resources={textures,engine,world,worker,sceneAsset,
+ sceneIntegrity:'sha256-'+coverHash('sha256').update(packed).digest('base64')};
 const threeSDK=cacheAsset(fs.readFileSync(path.join(root,'../packages/wallpaper-sdk/three.min.js')),'js');
-const used=new Set([terrain,engine,world,worker,threeSDK,...Object.values(textures)]);
+const used=new Set([sceneAsset,terrain,engine,world,worker,threeSDK,...Object.values(textures)]);
 for(const name of fs.readdirSync(dist)){
- if((/^vibe-[a-f0-9]{64}\.(js|webp)$/.test(name)&&!used.has('/'+name))||['night-store.js','moon.js','sunset.js','moss-world.js'].includes(name))fs.unlinkSync(path.join(dist,name));
+ if((/^vibe-[a-f0-9]{64}\.(js|webp|bin)$/.test(name)&&!used.has('/'+name))||['night-store.js','moon.js','sunset.js','moss-world.js'].includes(name))fs.unlinkSync(path.join(dist,name));
 }
 fs.copyFileSync(path.join(root,'node_modules/three/LICENSE'),path.join(dist,'licenses/three-night.txt'));
 const sdk=fs.readFileSync(path.join(root,'../packages/wallpaper-sdk/vibe.js'),'utf8');

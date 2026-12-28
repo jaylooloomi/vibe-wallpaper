@@ -76,3 +76,43 @@ test('parallel paint advances the valley RNG exactly as far as the pinned painte
  const actual=runInNewContext('let count=0;const random=()=>count++;'+calls+'count',{lines:map.lines});
  assert.equal(actual,expected);
 });
+
+test('scene cache shares only the immutable source across successive previews',async()=>{
+ const player=readFileSync(new URL('../../runtime/preview/player.js',import.meta.url),'utf8');
+ const code=player.slice(player.indexOf('let sceneBytes,'),player.indexOf('async function start('));
+ const messages=[],timers=new Set();
+ const job=()=>({worker:{postMessage:value=>messages.push(structuredClone(value.sceneBytes))}});
+ let fetches=0,successful=true;
+ const ctx={resources:{sceneAsset:'model',sceneIntegrity:'sha256-test'},AbortSignal,
+  fetch:async(url,options)=>{
+   assert.equal(url,'model');
+   assert.equal(options.integrity,'sha256-test');
+   fetches++;
+   return {ok:successful,body:{pipeThrough(){return new ArrayBuffer(4)}}};
+  },
+  Response,DecompressionStream,
+  setTimeout(fn){timers.add(fn);return fn},clearTimeout(fn){timers.delete(fn)}
+ };
+ const supply=runInNewContext(code+';supplyScene',ctx);
+ const settle=()=>new Promise(resolve=>setImmediate(resolve));
+ supply(ctx.preview=job());
+ supply(ctx.preview=job());
+ await settle();
+ assert.equal(fetches,1);
+ assert.equal(messages.length,1);
+ new Uint8Array(messages[0])[0]=12;
+ supply(ctx.preview=job());
+ await settle();
+ assert.equal(new Uint8Array(messages[1])[0],0);
+ assert.equal(fetches,1);
+ for(const expire of timers)expire();
+ successful=false;
+ supply(ctx.preview=job());
+ await settle();
+ assert.equal(messages[2],null);
+ successful=true;
+ supply(ctx.preview=job());
+ await settle();
+ assert.equal(fetches,3);
+ assert.equal(messages[3].byteLength,4);
+});

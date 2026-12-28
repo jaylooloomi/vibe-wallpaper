@@ -14,7 +14,15 @@ test('catalog keeps all 40 stable ids and three engine families',()=>{
 test('bundles have immutable content addresses and textures stay outside scripts',()=>{
  const dir=new URL('../dist/',import.meta.url);
  const names=fs.readdirSync(dir).filter(n=>n.startsWith('vibe-'));
- assert.equal(names.length,8);
+ assert.equal(names.length,9);
+ const binary=names.filter(n=>n.endsWith('.bin'));
+ assert.equal(binary.length,1);
+ const packed=fs.readFileSync(new URL(binary[0],dir));
+ assert.ok(packed.length<=16*1024*1024);
+ const integrity='sha256-'+createHash('sha256').update(packed).digest('base64');
+ const gallery=fs.readFileSync(new URL('gallery.js',dir),'utf8');
+ assert.ok(gallery.includes('"sceneAsset":"/'+binary[0]+'"'));
+ assert.ok(gallery.includes('"sceneIntegrity":"'+integrity+'"'));
  const scripts=names.filter(n=>n.endsWith('.js')).map(n=>fs.readFileSync(new URL(n,dir),'utf8'));
  const painter=scripts.find(s=>s.includes('const image=xae(data,'));
  assert.ok(painter);

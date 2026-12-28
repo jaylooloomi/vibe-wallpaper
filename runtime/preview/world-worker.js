@@ -36,7 +36,10 @@ function runPreview({data}) {
   callbacks.push(fn);
   if(fps&&scheduled==null)scheduled=self.requestAnimationFrame(pump);
  }
+ let deliver;
+ const sceneLoad=data.packed?new Promise(resolve=>{deliver=resolve}):null;
  self.onmessage=({data})=>{
+  if('sceneBytes' in data){deliver?.(data.sceneBytes);deliver=null;return}
   if(data.resize){
    innerWidth=data.width;innerHeight=data.height;devicePixelRatio=data.dpr;
    self.dispatchEvent(new Event('resize'));
@@ -46,14 +49,14 @@ function runPreview({data}) {
    if(fps&&callbacks.length&&scheduled==null)scheduled=self.requestAnimationFrame(pump);
   }
  };
- launch(self,parent,document,matchMedia,requestAnimationFrame,()=>[innerWidth,innerHeight,devicePixelRatio]);
+ launch(self,parent,document,matchMedia,requestAnimationFrame,()=>[innerWidth,innerHeight,devicePixelRatio],sceneLoad);
 }
 if(typeof document==='undefined')self.onmessage=runPreview;
 else {
  launch(window,parent,document,matchMedia,requestAnimationFrame,()=>[innerWidth,innerHeight,devicePixelRatio]);
 }
 
-function launch(window,parent,document,matchMedia,requestAnimationFrame,size){
+function launch(window,parent,document,matchMedia,requestAnimationFrame,size,sceneLoad=null){
  let [innerWidth,innerHeight,devicePixelRatio]=size();
  window.addEventListener('resize',()=>{[innerWidth,innerHeight,devicePixelRatio]=size()});
  /* WORLD */

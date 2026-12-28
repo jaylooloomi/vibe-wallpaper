@@ -57,8 +57,8 @@ test('native static boundary serves current prepared manager assets exactly, wit
    assert.ok(doc.headers['content-security-policy'].includes("frame-src 'self';"));
    assert.ok(!doc.headers['content-security-policy'].includes('youtube'));
  }
- const fingerprints=fs.readdirSync(dist).filter(n=>/^vibe-[a-f0-9]{64}\.(js|webp)$/.test(n));
- assert.equal(fingerprints.length,7);
+ const fingerprints=fs.readdirSync(dist).filter(n=>/^vibe-[a-f0-9]{64}\.(js|webp|bin)$/.test(n));
+ assert.equal(fingerprints.length,9);
  for(const name of fingerprints){
    const res=await request('GET','/'+name,null,{},candidate.origin);
    assert.equal(res.headers['cache-control'],'private, max-age=31536000, immutable');

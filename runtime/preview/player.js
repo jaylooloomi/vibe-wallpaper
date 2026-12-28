@@ -41,6 +41,33 @@
    clearTimeout(preview.timer);preview.timer=setTimeout(release,30000);
    refresh();
  }
+ // Share the fetch across rapid scene changes. Each worker gets a private
+ // copy because the simulation edits tree indices when clearing sites.
+ let sceneBytes,expiry;
+ async function readScene(){
+   try{
+     const response=await fetch(resources.sceneAsset,{
+       integrity:resources.sceneIntegrity,signal:AbortSignal.timeout(1500)
+     });
+     if(response.ok)return await new Response(response.body.pipeThrough(
+       new DecompressionStream('gzip'))).arrayBuffer();
+   }catch{ /* Missing or incompatible asset: generate live. */ }
+   return null;
+ }
+ function supplyScene(job){
+   clearTimeout(expiry);
+   const request=sceneBytes??=readScene();
+   request.then(bytes=>{
+     if(sceneBytes===request){
+       if(!bytes)sceneBytes=null;
+       else{
+         clearTimeout(expiry);
+         expiry=setTimeout(()=>{sceneBytes=null},30000);
+       }
+     }
+     if(preview===job)job.worker.postMessage({sceneBytes:bytes});
+   });
+ }
  async function start(key,root,play){
    if(preview?.key!==key||preview?.root!==root)release();
    if(preview){
@@ -73,7 +100,11 @@
      job.resolve();
    };
    root.append(canvas);
-   try{worker.postMessage({canvas:surface,scene,...size()},[surface])}catch{fail()}
+   try{
+     const packed=!!resources.sceneAsset&&typeof DecompressionStream!=='undefined';
+     worker.postMessage({canvas:surface,scene,packed,...size()},[surface]);
+     if(packed)supplyScene(job);
+   }catch{fail()}
    return job.promise;
  }
 

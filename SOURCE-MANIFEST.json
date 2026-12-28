@@ -1031,9 +1031,9 @@
     },
     {
       "path": "desktop-host/scripts/test-native-http-boundary.mjs",
-      "bytes": 20656,
-      "sha256": "a39d50e64b011340f7d4e3b81dc9456b3f483da3c7c6a64643bd66288f67a4e6",
-      "git_blob_sha": "e165aa592556dcc814b5450ae7fd9a8037eed5c5"
+      "bytes": 20660,
+      "sha256": "a6086fcddd134b6844b870a174ae2fcf2f74a3ab6964a530261e9cd4ecaeab6f",
+      "git_blob_sha": "4eb01a848c87cf73eef14bd9c94d8259e4444bcc"
     },
     {
       "path": "desktop-host/scripts/test-native-install-check.mjs",
@@ -1535,9 +1535,9 @@
     },
     {
       "path": "desktop-host/src/native_http.rs",
-      "bytes": 36160,
-      "sha256": "aee9a75e6d66c3f90d1d36cc97b0948ab5c126822630f8f128e69afc4f4d8883",
-      "git_blob_sha": "0ef316a65af9ac2f59ea89bc33b44d25abe2305e"
+      "bytes": 36168,
+      "sha256": "f0e0868189f35267791be8c46499666e58788584ff3ae8d0b8ce3e1590ba94ae",
+      "git_blob_sha": "eb2deea7731e853207ff73478837e62252035a3f"
     },
     {
       "path": "desktop-host/src/native_library_cli.rs",
@@ -1850,6 +1850,12 @@
       "bytes": 4349,
       "sha256": "db7422ce05910fd5b9b772e03adf44705ff9eb9aae617e4431e17c07ceb43967",
       "git_blob_sha": "72bd868be1aba53448db3a68f1fe6c31b3695451"
+    },
+    {
+      "path": "engines/mossmere/bake.mjs",
+      "bytes": 4395,
+      "sha256": "80df756ca1dfea3b9dd23e86cb9d71f2e72c6e78d2a763f72180bb247488bbcc",
+      "git_blob_sha": "fccb3291b46657a85c09f2dfe330f3cb1b2b1c8f"
     },
     {
       "path": "engines/mossmere/wallpaper.mjs",
@@ -2297,9 +2303,9 @@
     },
     {
       "path": "frontend/scripts/prepare.mjs",
-      "bytes": 39454,
-      "sha256": "dae2c95e2a83fcf72860f768e5946aeacbad2a0a82ccbd7a0a7b417b607bb129",
-      "git_blob_sha": "13bd1f29df754e2b9a85e95c0a153c49cea64b43"
+      "bytes": 39738,
+      "sha256": "0f8c7f2d230b6315000fc57568bc7b06e9afc65ceea04fff747c913264fd23d7",
+      "git_blob_sha": "184e12c754a6d9cb228f24c1c80a12241bf555f3"
     },
     {
       "path": "frontend/scripts/process-runner.mjs",
@@ -4853,9 +4859,9 @@
     },
     {
       "path": "frontend/tests/mossmere-startup.test.mjs",
-      "bytes": 3437,
-      "sha256": "854b98ecf3aff26f9d1894e333d16431c785556effc17f890b9b8881423463c5",
-      "git_blob_sha": "9ceeae2d3e5d1606a75c9946006a6a9f15b7dcb3"
+      "bytes": 4971,
+      "sha256": "9ebb2c98a801b078deaf1ff8b72241c1029fb03aea1a7fcfe8d2dd28ae701a7a",
+      "git_blob_sha": "2dfc5d28b6c2f6306947c9a33f190922824a7ad2"
     },
     {
       "path": "frontend/tests/native-manager.test.mjs",
@@ -5063,9 +5069,9 @@
     },
     {
       "path": "frontend/tests/vibe-platform.test.mjs",
-      "bytes": 3965,
-      "sha256": "9d7b9e5b2b3d471902eb47527a64b5b6a05053505de387815eae76ab9554f75f",
-      "git_blob_sha": "0a23a62137234bdde5c7e80a753cda85b2ca893f"
+      "bytes": 4420,
+      "sha256": "48291c6f7ffe3145265a46a3ef9f5cf41a55a16db5766ed607d2af52edb1e3bf",
+      "git_blob_sha": "d9ebc8c2085cb4d6c39b81f3990413071b39ceab"
     },
     {
       "path": "frontend/tests/wallpaper-controls.test.mjs",
@@ -5267,15 +5273,15 @@
     },
     {
       "path": "runtime/preview/player.js",
-      "bytes": 7397,
-      "sha256": "958a2836dae0a970b21a858072f13d980057ff62473e5ccc6d28df13cfdda874",
-      "git_blob_sha": "9dce4bf86dc0c0f1754af6a39311c95a8480de14"
+      "bytes": 8471,
+      "sha256": "8eae50445465121b01b05a96ae9c0faf47b635aad83fb4337b458fba277a102b",
+      "git_blob_sha": "e59e4043567e1bad2a8e05600ce85b212931e347"
     },
     {
       "path": "runtime/preview/world-worker.js",
-      "bytes": 2336,
-      "sha256": "05e5f1ab13af12f4e6490734f9e8e2975ec878bd2bde42ff5d015c709967c3c2",
-      "git_blob_sha": "4cefe4ac2edf035e26bd387e487fb5b969980a45"
+      "bytes": 2525,
+      "sha256": "b4e3148fbce92848cb0d289dadea10d027c666ada24979f6a64ea688b4d7e98b",
+      "git_blob_sha": "ab4aa50158e9658f75d41a4692a5637a095d7087"
     },
     {
       "path": "runtime/renderer/resident.js",

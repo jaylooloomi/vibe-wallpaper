@@ -449,7 +449,7 @@ impl Security {
         let asset = assets.files.get(route).ok_or(fail(404, "NOT_FOUND"))?;
         let mut out = Response::bytes(200, &asset.mime, asset.bytes.clone());
         if let Some(file) = route.strip_prefix("/vibe-") {
-            if let Some((digest, "js" | "webp")) = file.split_once('.') {
+            if let Some((digest, "js" | "webp" | "bin")) = file.split_once('.') {
                 if digest.len()==64 && digest.bytes().all(|b| b.is_ascii_hexdigit()) {
                     out.headers.insert("Cache-Control".into(),"private, max-age=31536000, immutable".into());
                 }
