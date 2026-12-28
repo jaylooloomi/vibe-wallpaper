@@ -1031,9 +1031,9 @@
     },
     {
       "path": "desktop-host/scripts/test-native-http-boundary.mjs",
-      "bytes": 20656,
-      "sha256": "a39d50e64b011340f7d4e3b81dc9456b3f483da3c7c6a64643bd66288f67a4e6",
-      "git_blob_sha": "e165aa592556dcc814b5450ae7fd9a8037eed5c5"
+      "bytes": 20910,
+      "sha256": "78c55006039bd3d2642097beaddc2e238cb63a83a0da7e0e64acacd096795d3c",
+      "git_blob_sha": "c5271ba74e102e284c790a51d4e39b9c202ffb90"
     },
     {
       "path": "desktop-host/scripts/test-native-install-check.mjs",

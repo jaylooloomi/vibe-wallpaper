@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 // Real sockets against a feature-gated Rust fixture, not the installed App.
 import test,{before,after} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import http from 'node:http';import net from 'node:net';import {spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';
 import {createHostBridge} from '../../frontend/src/host-router.mjs';import {createLocalServer} from '../../frontend/src/http-transport.mjs';import {once} from 'node:events';
@@ -58,11 +59,15 @@ test('native static boundary serves current prepared manager assets exactly, wit
    assert.ok(!doc.headers['content-security-policy'].includes('youtube'));
  }
  const fingerprints=fs.readdirSync(dist).filter(n=>/^vibe-[a-f0-9]{64}\.(js|webp)$/.test(n));
- assert.equal(fingerprints.length,7);
+ assert.equal(fingerprints.length,8);
+ let painters=0;
  for(const name of fingerprints){
    const res=await request('GET','/'+name,null,{},candidate.origin);
    assert.equal(res.headers['cache-control'],'private, max-age=31536000, immutable');
    assert.deepEqual(res.body,fs.readFileSync(path.join(dist,name)));
+   assert.equal(createHash('sha256').update(res.body).digest('hex'),name.slice(5,69));
+   if(name.endsWith('.js')&&res.body.includes('const image=xae(data,'))painters++;
  }
+ assert.equal(painters,1);
  for(const name of['gallery.js','bridge-client.js','hifi.css','settings-tabs.js','widgets.js','timer-clock.js','providers-client.js'])assert.deepEqual((await request('GET','/'+name,null,{},candidate.origin)).body,fs.readFileSync(path.join(dist,name)))}finally{candidate.child.stdin.end()}});
 test('a paused response consumer leaves the service responsive and closes cleanly',async()=>{const pressureRoot=path.join(base,'pressure-assets');fs.mkdirSync(pressureRoot);fs.writeFileSync(path.join(pressureRoot,'index.html'),html);const bytes=16*1048576;fs.writeFileSync(path.join(pressureRoot,'pressure.png'),Buffer.alloc(bytes,7));const candidate=await start(pressureRoot),u=new URL(candidate.origin);try{const socket=net.connect({host:'127.0.0.1',port:Number(u.port)});await new Promise((resolve,reject)=>{socket.once('error',reject);socket.once('connect',()=>{socket.write(`GET /pressure.png HTTP/1.1\r\nHost: ${u.host}\r\n\r\n`,resolve);socket.pause()})});await new Promise(r=>setTimeout(r,900));assert.equal((await request('GET','/manager',null,navigation,candidate.origin)).status,200);let received=0;await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>{socket.destroy();reject(Error('Write deadline did not close connection'))},2000);socket.on('data',b=>received+=b.length);socket.on('error',e=>{if(e.code!=='ECONNRESET')reject(e)});socket.on('close',()=>{clearTimeout(timeout);resolve()});socket.resume()});assert.ok(received>0&&received<bytes+4096,'Response outside bounded payload/header size');assert.equal((await request('GET','/manager',null,navigation,candidate.origin)).status,200)}finally{candidate.child.stdin.end()}});
