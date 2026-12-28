@@ -79,3 +79,73 @@ export function wallpaperWorld(source){
  }
  return source;
 }
+
+// Build the preview painter from the pinned functions so both paths use
+// identical canvas operations, including gradient blending and antialiasing.
+export function parallelTerrain(source,cacheAsset){
+ const rng=source.match(/function he\(t\).*?(?=var Q=)/)?.[0];
+ const paint=source.match(/function xae\(t,e\).*?(?=function bae\()/)?.[0];
+ if(!rng||!paint)throw Error('Review Mossmere terrain painter');
+ const url=cacheAsset(`
+ const E=Math.PI*2,{cos:Vi,sin:Rn}=Math;
+ const document={createElement:()=>new OffscreenCanvas(300,150)};
+ ${rng}
+ ${paint}
+ self.onmessage=({data})=>{
+  const image=xae(data,he(data.seed+"valley")).canvas.transferToImageBitmap();
+  self.postMessage(image,[image]);
+ };`,'js');
+ const edits=[
+  // Only the preview bundle has this split. Upload the canopy immediately,
+  // then let the forest build while the painter finishes the ground.
+  ['Db=class{constructor(e,o,s)', 'Db=class{async build(e,o,s)'],
+  ['function lfe(){Do=new Db(', 'async function lfe(){Do=new Db;await Do.build('],
+  ['function cfe(){try{lfe()','async function cfe(){try{await lfe()'],
+  ['s=xae(t,o),{canopy:', 's=beginTerrain(t,o),{canopy:'],
+  ['[u.canopy,u.ground]', '[u.canopy]'],
+  [',this.weir=new F8(c,this.map,e)',`;
+   if(terrainReady)await terrainReady;
+   if(l&&u.ground.material.map){
+    n.initTexture(u.ground.material.map);
+    i.flush();
+   }
+   this.weir=new F8(c,this.map,e)`],
+  ['function RU(t){',`var terrainReady;
+  function beginTerrain(map,random){
+   if(typeof self.document!=="undefined"||typeof Worker==="undefined")return xae(map,random);
+   const {seed,lines,slots,outposts}=map;
+   let painter,timer;
+   try{painter=new Worker("${url}")}catch{return xae(map,random)}
+   const result=new Promise(resolve=>{
+    timer=setTimeout(()=>resolve(null),5000);
+    painter.onmessage=e=>resolve(e.data);
+    painter.onerror=e=>{e.preventDefault();resolve(null)};
+    painter.postMessage({seed,lines,slots,outposts});
+   }).catch(()=>null);
+   // Advance past 3950 gradients, 86k flecks and 36 marks per path point.
+   const calls=3950*3+86000*3+lines.reduce((sum,line)=>sum+line.length*36*5,0);
+   for(let i=0;i<calls;i++)random();
+   const canvas=new OffscreenCanvas(3072,3072),spots=[];
+   terrainReady=result.then(image=>{
+    clearTimeout(timer);painter.terminate();
+    const ctx=canvas.getContext("2d");
+    ctx.drawImage(image||xae(map,he(seed+"valley")).canvas,0,0);
+    image?.close();
+    ctx.scale(24,24);ctx.translate(64,64);
+    for(const [x,z,r,color,aspect=1] of spots){
+     ctx.save();ctx.translate(x,z);ctx.scale(1,aspect);
+     const gradient=ctx.createRadialGradient(0,0,0,0,0,r);
+     gradient.addColorStop(0,color);gradient.addColorStop(1,"transparent");
+     ctx.fillStyle=gradient;ctx.fillRect(-r,-r,r*2,r*2);ctx.restore();
+    }
+   });
+   return {canvas,spot:(...args)=>spots.push(args)};
+  }
+  function RU(t){`]
+ ];
+ for(const [from,to] of edits){
+  if(source.split(from).length!==2)throw Error('Review terrain adapter: '+from);
+  source=source.replace(from,()=>to);
+ }
+ return source;
+}

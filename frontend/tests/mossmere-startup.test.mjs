@@ -74,3 +74,41 @@ test('only software previews upload the existing valley maps early',()=>{
   assert.deepEqual(calls,l&&canvas?[u.canopy.material.map,u.ground.material.map,'flush']:[]);
  }
 });
+
+
+test('parallel paint advances the valley RNG exactly as far as the pinned painter',async()=>{
+ const {parallelTerrain}=await import('../../engines/mossmere/wallpaper.mjs');
+ let worker;
+ const source=parallelTerrain(world,code=>{worker=code;return '/test.js'});
+ const calls=source.slice(source.indexOf('const calls=3950'),source.indexOf('const canvas=new OffscreenCanvas(3072'));
+ const noop=()=>{};
+ const ctx=new Proxy({createRadialGradient:()=>({addColorStop:noop})},{get:(obj,key)=>obj[key]||noop});
+ const map={lines:[[[0,1],[3,4]],[],[[5,2]]],outposts:{west:[0,0]},slots:{castle:[1,1]}};
+ const expected=runInNewContext(worker+`
+  let count=0;xae(map,()=>{count++;return .5});count`,
+  {self:{},map,OffscreenCanvas:class{getContext(){return ctx}}});
+ const actual=runInNewContext('let count=0;const random=()=>count++;'+calls+'count',{lines:map.lines});
+ assert.equal(actual,expected);
+});
+
+test('preview waits for terrain before uploading the ground map',async()=>{
+ const {parallelTerrain}=await import('../../engines/mossmere/wallpaper.mjs');
+ const source=parallelTerrain(world,()=>'/test.js');
+ const split=source.indexOf('if(terrainReady)await terrainReady;');
+ const end=source.indexOf('this.weir=new F8',split);
+ assert.ok(source.indexOf('for(const mesh of [u.canopy])')>0);
+ assert.ok(source.indexOf('this.forest=new U8')<split&&split<end);
+ for(const l of [true,false]){
+  let finish;
+  const terrainReady=new Promise(resolve=>{finish=resolve});
+  const calls=[],map={};
+  const done=runInNewContext('(async()=>{'+source.slice(split,end)+'})()',{
+   l,terrainReady,u:{ground:{material:{map}}},
+   n:{initTexture:t=>calls.push(t)},i:{flush:()=>calls.push('flush')}
+  });
+  assert.deepEqual(calls,[]);
+  finish();
+  await done;
+  assert.deepEqual(calls,l?[map,'flush']:[]);
+ }
+});
