@@ -20,7 +20,26 @@ export function wallpaperWorld(source){
   // Normal wallpaper snapshots have no interactive HUD. Keep it for time lapses.
   ['ja=new p9(Do,wn);','ja=$g?new p9(Do,wn):null;'],
   ['ja.project(),!Ul','ja?.project(),!Ul'],
-  ['Do.frame(.01,0);','Do.frame(.01,0);if(Do.renderer.info.render.calls){window.shown=true;requestAnimationFrame(()=>parent.postMessage({rendered:window.sceneKey},"*"))}'],
+  // The software preview spends nearly a million triangles on the first
+  // sun shadow pass alone. Defer it for one frame, keeping native resolution.
+  // Toggle the light itself so Three refreshes its shadow shader variants.
+  ['Do.frame(.01,0);',`
+   const bootstrap=Do.soft&&!Do.room&&!Do.below&&Do.sun.castShadow&&
+     typeof OffscreenCanvas!=="undefined"&&Do.renderer.domElement instanceof OffscreenCanvas;
+   if(bootstrap){
+    Do.sun.castShadow=false;
+   }
+   try{Do.frame(.01,0)}finally{
+    if(bootstrap){
+     Do.sun.castShadow=true;
+     Do.renderer.shadowMap.needsUpdate=true;
+     Do.changed=true;
+    }
+   }
+   if(Do.renderer.info.render.calls){
+    window.shown=true;
+    requestAnimationFrame(()=>parent.postMessage({rendered:window.sceneKey},"*"));
+   }`],
   ['ja.update(),ja.watch.tick(l),',''],
   ['pm.tick(),ja.project();','pm.tick();'],
   ['n+=l,(n>5&&wn.speed||d.length)&&(wn.save(),n=0)}wn.save(),','void 0}'],
