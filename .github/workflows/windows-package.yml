@@ -40,13 +40,37 @@ jobs:
           if (![Audit.Desktop]::SystemParametersInfo(0x1043,0,[IntPtr]1,3)) { throw 'Unable to enable client animations' }
           Set-Content "$env:TEMP/motion.html" '<body><script>document.body.textContent=matchMedia("(prefers-reduced-motion: reduce)").matches?"reduced":"normal"</script></body>'
           & "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --user-data-dir="$env:TEMP/motion" --dump-dom "file:///$env:TEMP/motion.html" | Out-String | Write-Host
-      - name: Install isolated Chromium headless shell for CLI fixtures
+      - name: Run real Chrome fixtures until the measurement element is available
         run: |
-          $path="$env:RUNNER_TEMP/chrome"
-          npx --yes @puppeteer/browsers install chrome-headless-shell@stable --path $path
-          $chrome=(Get-ChildItem $path -Recurse -Filter chrome-headless-shell.exe | Select-Object -First 1).FullName
-          if (!$chrome) { throw "Missing Chromium CLI" }
-          "ATMOS_TEST_CHROME=$chrome" >> $env:GITHUB_ENV
+          python -m pip install playwright distlib
+          @'
+          import sys,io,zipfile,distlib,pathlib
+          exe=pathlib.Path(sys.argv[1])
+          buf=io.BytesIO()
+          with zipfile.ZipFile(buf,'w') as archive:
+              archive.writestr('__main__.py',r"""
+          #!/usr/bin/env python
+          import sys
+          from playwright.sync_api import sync_playwright
+          args=sys.argv[1:]
+          def value(k):return next(a.split('=',1)[1] for a in args if a.startswith('--'+k+'='))
+          url=args[-1]
+          assert url.startswith('http://127.0.0.1:') and ('/audit-shell?' in url or url.endswith('/test-shell'))
+          width,height=map(int,value('window-size').split(','))
+          with sync_playwright() as p:
+           context=p.chromium.launch_persistent_context(value('user-data-dir'),executable_path='C:/Program Files/Google/Chrome/Application/chrome.exe',viewport={'width':width,'height':height},args=[a for a in args[:-1] if not a.startswith(('--dump-dom','--user-data-dir','--screenshot','--virtual-time-budget','--headless'))])
+           page=context.pages[0]
+           page.goto(url)
+           page.wait_for_selector('pre#feed-apply-result' if url.endswith('/test-shell') else 'pre#layout-results',state='attached',timeout=int(value('virtual-time-budget')))
+           if any(a.startswith('--screenshot=') for a in args):page.screenshot(path=value('screenshot'))
+           sys.stdout.buffer.write(page.content().encode('utf-8'))
+           context.close()
+          """
+              )
+          stub=pathlib.Path(distlib.__file__).with_name('t64.exe').read_bytes()
+          exe.write_bytes(stub+b'#!"'+sys.executable.encode()+b'"\n'+buf.getvalue())
+          '@ | python - "$env:RUNNER_TEMP/fixture.exe"
+          "ATMOS_TEST_CHROME=$env:RUNNER_TEMP/fixture.exe" >> $env:GITHUB_ENV
       - run: node desktop-host/scripts/build-installer.mjs
       - run: node desktop-host/scripts/test-installer.mjs --install-and-apply
       - uses: actions/upload-artifact@v4
