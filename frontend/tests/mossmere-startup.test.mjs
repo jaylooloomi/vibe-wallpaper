@@ -50,3 +50,29 @@ test('failed first draw restores the sun before propagating the error',()=>{
   assert.throws(run,/draw failed/);
   assert.equal(Do.sun.castShadow,true);
 });
+
+test('indexed track distance matches exhaustive search without reordering painted paths',()=>{
+ const k=[[[0,1],[0,-2],[5,7]],[],[[-4,1],[5,1],[10,-3]]];
+ const original=structuredClone(k);
+ const nearest=runInNewContext(block('const points=k.flat()',',_=(C,I)=>Bl')+';T',{k});
+ for(let x=-35;x<=35;x+=.5)for(let z=-7;z<=7;z++){
+  const expected=Math.sqrt(Math.min(1000,...k.flat().map(([a,b])=>(a-x)**2+(b-z)**2)));
+  assert.equal(nearest(x,z),expected);
+ }
+ assert.deepEqual(k,original);
+});
+
+test('parallel paint advances the valley RNG exactly as far as the pinned painter',async()=>{
+ const {parallelTerrain}=await import('../../engines/mossmere/wallpaper.mjs');
+ let worker;
+ const source=parallelTerrain(world,code=>{worker=code;return '/test.js'});
+ const calls=source.slice(source.indexOf('const calls=3950'),source.indexOf('const canvas=new OffscreenCanvas(3072'));
+ const noop=()=>{};
+ const ctx=new Proxy({createRadialGradient:()=>({addColorStop:noop})},{get:(obj,key)=>obj[key]||noop});
+ const map={lines:[[[0,1],[3,4]],[],[[5,2]]],outposts:{west:[0,0]},slots:{castle:[1,1]}};
+ const expected=runInNewContext(worker+`
+  let count=0;xae(map,()=>{count++;return .5});count`,
+  {self:{},map,OffscreenCanvas:class{getContext(){return ctx}}});
+ const actual=runInNewContext('let count=0;const random=()=>count++;'+calls+'count',{lines:map.lines});
+ assert.equal(actual,expected);
+});

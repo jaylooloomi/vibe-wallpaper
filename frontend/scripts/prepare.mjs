@@ -1,4 +1,4 @@
-import {wallpaperWorld} from '../../engines/mossmere/wallpaper.mjs';
+import {parallelTerrain,wallpaperWorld} from '../../engines/mossmere/wallpaper.mjs';
 import {createHash as coverHash} from 'node:crypto';
 import {buildSync} from 'esbuild';
 import {weatherSlugs} from '../src/weather-model.mjs';
@@ -210,10 +210,11 @@ const worker=cacheAsset(fs.readFileSync(path.join(root,'../runtime/cache/decode.
 const worldShell=fs.readFileSync(path.join(root,'../runtime/preview/world-worker.js'),'utf8');
 const worldSource=wallpaperWorld(fs.readFileSync(path.join(root,'src/mossmere/world.js'),'utf8'));
 if(worldShell.split('/* WORLD */').length!==2)throw Error('Invalid Mossmere worker template');
-const world=cacheAsset(worldShell.replace('/* WORLD */',()=>worldSource),'js');
+let terrain;
+const world=cacheAsset(worldShell.replace('/* WORLD */',()=>parallelTerrain(worldSource,(bytes,ext)=>terrain=cacheAsset(bytes,ext))),'js');
 const resources={textures,engine,world,worker};
 const threeSDK=cacheAsset(fs.readFileSync(path.join(root,'../packages/wallpaper-sdk/three.min.js')),'js');
-const used=new Set([engine,world,worker,threeSDK,...Object.values(textures)]);
+const used=new Set([terrain,engine,world,worker,threeSDK,...Object.values(textures)]);
 for(const name of fs.readdirSync(dist)){
  if((/^vibe-[a-f0-9]{64}\.(js|webp)$/.test(name)&&!used.has('/'+name))||['night-store.js','moon.js','sunset.js','moss-world.js'].includes(name))fs.unlinkSync(path.join(dist,name));
 }
