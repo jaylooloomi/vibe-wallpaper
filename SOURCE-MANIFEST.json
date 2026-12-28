@@ -16,6 +16,12 @@
       "git_blob_sha": "19276019da497987c582ce638b9511cc1a48ba26"
     },
     {
+      "path": ".github/workflows/gpu-portable.yml",
+      "bytes": 2007,
+      "sha256": "7f7b185adf515efe9937fc71b8a365f3a520cad909aaba1652c5d06eb162a04b",
+      "git_blob_sha": "0a15aa57dbbec6384567411fd44d8757e05ea211"
+    },
+    {
       "path": ".github/workflows/landing.yml",
       "bytes": 1238,
       "sha256": "4aebcc923054ee1250fe197ce38b28688e6c80e45e7a491d35e33022a5ae5c00",

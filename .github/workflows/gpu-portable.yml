@@ -1,0 +1,46 @@
+name: Build portable GPU benchmark
+on:
+  push:
+    branches: [release/gpu-bench-v1.0.0]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build pinned revisions and verify bundled dependencies
+        working-directory: tools/gpu-bench
+        run: |
+          New-Item -Type Directory deps
+          Invoke-WebRequest https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip -OutFile deps/python.zip
+          python -m pip download --dest deps --only-binary=:all: -r requirements.txt greenlet==3.5.6 typing_extensions==4.16.0 pyee==13.0.1
+          python build.py builds
+          python package_fixture.py builds Vibe-GPU-Portable-win-x64.zip deps
+          python -m zipfile -e Vibe-GPU-Portable-win-x64.zip extracted
+      - name: Check embedded Windows runtime
+        working-directory: tools/gpu-bench/extracted
+        run: |
+          runtime\python.exe -X utf8 -B -c "import bench, onepage, profile_scene; pw=bench.sync_playwright().start(); print(pw.chromium.name); pw.stop()"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          runtime\python.exe -X utf8 -B -m unittest discover -s .. -p test_bench.py
+      - name: Attach to benchmark draft
+        working-directory: tools/gpu-bench
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = 'Vibe-GPU-Portable-win-x64.zip'
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  $zip" | Set-Content -Encoding ascii SHA256SUMS.txt
+          if ((gh release view gpu-bench-v1.0.0 --json isDraft --jq .isDraft) -ne 'true') { throw 'Expected draft' }
+          gh release upload gpu-bench-v1.0.0 $zip SHA256SUMS.txt
