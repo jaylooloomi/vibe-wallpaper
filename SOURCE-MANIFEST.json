@@ -22,6 +22,12 @@
       "git_blob_sha": "f1ad858293da053745c3923fe414fc983f9044a0"
     },
     {
+      "path": ".github/workflows/windows-profile.yml",
+      "bytes": 1743,
+      "sha256": "5d7271c125f1ca2ae57ced3643b16dcf64dcf49abb4c557e2b3edcdf11da5a85",
+      "git_blob_sha": "c2186c122a43bf4b67ef42177a4fc74b600f2094"
+    },
+    {
       "path": ".gitignore",
       "bytes": 326,
       "sha256": "46b2efbdaa2b21ba4d86a4cfecd82fa28223674d1dd78fb87d44b29b8cc116af",

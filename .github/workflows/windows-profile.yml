@@ -1,0 +1,41 @@
+name: Inspect Windows WebGL startup
+on:
+  push:
+    branches: [bench/windows-profile]
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify official isolated GPU tool
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/jaylooloomi/vibe-wallpaper/releases/download/gpu-bench-v1.0.0/Vibe-GPU-Portable-win-x64.zip'
+          curl.exe --fail -L $url -o tool.zip
+          if ((Get-FileHash tool.zip).Hash -ne '546309921858cd795d0fd39f39777bed414ff8e67166f07e243de63e188c8852') { throw 'Tool checksum mismatch' }
+          python -m zipfile -e tool.zip tool
+      - name: Check adapter and test Windows Edge
+        working-directory: tool
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_VideoController | Select-Object Name, DriverVersion, Status
+          $env:CHROME = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
+          if (!(Test-Path $env:CHROME)) {throw 'Edge missing'}
+          $cards = runtime\python.exe -B -X utf8 -c "import bench; print(len(bench.adapters()))"
+          if ($LASTEXITCODE -ne 0) {throw 'Adapter lookup failed'}
+          if ([int]$cards -gt 0) {
+            runtime\python.exe -B -X utf8 bench.py builds hardware
+            if (Test-Path hardware/summary.json) {exit 0}
+          }
+          runtime\python.exe -B -X utf8 bench.py builds diagnostic --smoke
+          if ($LASTEXITCODE -ne 0) {throw 'Diagnostic failed'}
+      - name: Keep aggregate results only
+        uses: actions/upload-artifact@v4
+        with:
+          name: gpu-summary
+          path: |
+            tool/diagnostic/summary.json
+            tool/hardware/summary.json
+          if-no-files-found: error
