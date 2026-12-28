@@ -18,7 +18,7 @@ for (const button of document.querySelectorAll('[data-id]')) {
     video.pause()
     video.currentTime = 0
     syncMotion()
-    button.focus()
+    if (!document.querySelector('dialog[open]')) button.focus()
   }
   button.onclick = () => {
     showMenu(false)
@@ -161,3 +161,8 @@ new ResizeObserver(() => {
 motion.onclick = () => { paused = !paused; syncMotion() }
 reduced.onchange = () => { paused = reduced.matches; syncMotion() }
 document.addEventListener('visibilitychange',syncMotion)
+
+document.querySelector('#showApp').onclick = () => {
+  document.querySelector('#preview').close()
+  document.querySelector('[data-id="features"]').click()
+}
