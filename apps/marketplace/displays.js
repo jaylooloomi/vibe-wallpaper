@@ -23,15 +23,17 @@
       const panel=document.createElement('dialog');
       panel.id='displayPicker';
       panel.setAttribute('aria-labelledby','displayTitle');
-      panel.innerHTML='<h2 id="displayTitle"></h2><div class="modes"></div><div class="screens"></div><p></p><label><input type="checkbox"> <span></span></label><div class="actions"><button></button><button></button></div>';
+      panel.innerHTML='<div class="pickerTitle"><h2 id="displayTitle"></h2><button class="dismiss">×</button></div><div class="modes"></div><div class="map"><div class="screens"></div></div><p role="status"></p><label><input type="checkbox"> <span></span></label><div class="actions"><button></button><button></button></div>';
       const find=s=>panel.querySelector(s);
       find('h2').textContent=t(restoreMode?'還原原始桌布':'選擇螢幕');
+      find('.dismiss').setAttribute('aria-label',t('關閉'));
+      find('.dismiss').onclick=()=>panel.close();
       find('span').textContent=t('記住選擇');
       find('label').hidden=restoreMode;
       const [cancel,ok]=panel.querySelectorAll('.actions button');
       cancel.textContent=t('取消');
       ok.textContent=t(restoreMode?'還原':'套用');
-      const modes=restoreMode?{all:'全部',one:'指定螢幕'}:{single:'指定螢幕',independent:'各自獨立',duplicate:'同步顯示',span:'跨螢幕延伸'};
+      const modes=restoreMode?{all:'全部',one:'指定螢幕'}:list.length===1?{single:'指定螢幕'}:{single:'指定螢幕',independent:'各自獨立',duplicate:'同步顯示',span:'跨螢幕延伸'};
       let mode=restoreMode?'all':initial,id=selected,answer=null;
       function button(parent,title,active,onClick){
         const b=document.createElement('button');
@@ -45,7 +47,11 @@
         find('.modes').replaceChildren();find('.screens').replaceChildren();
         const group=['all','duplicate','span'].includes(mode);
         for(const [key,label] of Object.entries(modes)){
-          button('.modes',t(label),mode===key,()=>{mode=key;render();find('.modes [aria-pressed=true]').focus()});
+          const option=button('.modes',t(label),mode===key,()=>{mode=key;render();find('.modes [aria-pressed=true]').focus()});
+          option.dataset.mode=key;
+          const icon=document.createElement('i');
+          icon.setAttribute('aria-hidden','true');
+          option.prepend(icon);
         }
         const scale=Math.min(100/width,100/height*0.44);
         for(const d of list){
@@ -55,6 +61,12 @@
           const r=d.bounds;
           b.disabled=group;
           b.title=d.name+' · '+r.width+' × '+r.height;
+          b.setAttribute('aria-label',d.number+' · '+(d.primary?t('主螢幕')+' · ':'')+b.title);
+          if(!restoreMode&&!art.hidden&&art.src&&(group||id===d.id)){
+            const image=document.createElement('img');
+            image.src=art.src;image.alt='';image.draggable=false;
+            b.prepend(image);
+          }
           Object.assign(b.style,{left:(50+(r.x-minX-width/2)*scale)+'%',top:(50+(r.y-minY-height/2)*scale/0.44)+'%',
             width:r.width*scale+'%',height:r.height*scale/0.44+'%'});
         }
@@ -68,7 +80,7 @@
       root.append(panel);render();panel.showModal();
     });
   }
-  async function displayChoice(restoring=false){
+  async function displayChoice(restoring=false,forcePicker=false){
     const [config,state]=await Promise.all([request(layoutPath),request(displayPath)]);
     if(!config.available||!state.available)throw Error('HOST_UNAVAILABLE');
     const layout=config.settings.layout,placement=state.settings.placement;
@@ -92,7 +104,7 @@
       await setPlacement(false);return true;
     }
     if(!ids.length)throw Error('DISPLAY_OFFLINE');
-    if(ids.length===1&&active.includes(ids[0])){
+    if(!forcePicker&&ids.length===1&&active.includes(ids[0])){
       if(layout.askOnApply&&!confirm(t('確認套用到目前的螢幕配置？')))return false;
       routeTo(layout.mode,ids[0]);return {};
     }
@@ -101,12 +113,14 @@
     const reuse=!layout.askOnApply&&cached?.mode===layout.mode&&ids.includes(cached.id)&&
       sameIds(ids,cached.ids||[])&&sameIds(active,cached.active||[]);
     let choice;
-    if(ids.length===1){
+    if(forcePicker&&ids.length===1&&active.includes(ids[0])&&list[0].primary&&state.displays.length===1){
+      choice=await chooseDisplay(list,'single',ids[0],false);
+    }else if(ids.length===1){
       if(state.displays.length!==1||!list[0].primary)throw Error('DISPLAY_OFFLINE');
       if(!confirm(t('原螢幕已離線。切換到單螢幕模式並套用到目前的主螢幕？')))return false;
       choice={mode:'single',id:ids[0]};
     }else{
-      choice=reuse?cached:await chooseDisplay(list,layout.mode,selected,false);
+      choice=reuse&&!forcePicker?cached:await chooseDisplay(list,layout.mode,selected,false);
     }
     if(!choice)return false;
     const {mode,id}=choice;

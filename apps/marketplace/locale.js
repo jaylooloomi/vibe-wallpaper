@@ -1,6 +1,11 @@
   const languages=['zh-TW','zh-CN','en','ja','ko'];
   let locale=0;
   const words=new Map([
+    ['開機啟動','开机启动','Start with Windows','自動起動','자동 시작'],
+    ['登入 Windows 時自動啟動','登录 Windows 时自动启动','Launch when you sign in to Windows','Windows ログイン時に起動','Windows 로그인 시 실행'],
+    ['僅適用於 Windows 桌面版','仅适用于 Windows 桌面版','Available in the Windows desktop app','Windows デスクトップ版のみ','Windows 데스크톱 앱에서만 사용 가능'],
+    ['正在確認設定…','正在确认设置…','Checking settings…','設定を確認中…','설정 확인 중…'],
+    ['無法確認設定，請重新開啟設定','无法确认设置，请重新打开设置','Could not verify. Reopen Settings to retry.','確認できません。設定を開き直してください。','확인하지 못했습니다. 설정을 다시 여세요.'],
     ['正在準備 3D 場景，首次載入可能較久','正在准备 3D 场景，首次加载可能较久','Preparing 3D scene. The first load may take longer.','3D シーンを準備中です。初回は時間がかかる場合があります。','3D 장면 준비 중입니다. 처음에는 시간이 더 걸릴 수 있습니다.'],
     ['仍在載入，可隨時停止或切換桌布','仍在加载，可随时停止或切换壁纸','Still loading. You can cancel or switch wallpapers.','読み込み中です。中止や壁紙の変更もできます。','계속 불러오는 중입니다. 취소하거나 배경을 바꿀 수 있습니다.'],
     ['無法載入場景，請重試或確認 WebGL 2 支援','无法加载场景，请重试或确认 WebGL 2 支持','Scene unavailable. Retry or check WebGL 2 support.','読み込めません。再試行するか WebGL 2 の対応状況を確認してください。','불러올 수 없습니다. 다시 시도하거나 WebGL 2 지원을 확인하세요.'],
@@ -170,7 +175,7 @@
   const preferences=q('#preferences');
   const options=[...preferences.querySelectorAll('button[lang]')];
   const labels=[...root.querySelectorAll('[aria-label]')].map(el=>[el,el.getAttribute('aria-label')]);
-  const fixed=['#resetDisplays','#soundLabel','#restore','#languageLabel','#applyLabel','#pick-file','#pick-folder','#hint','#drawerTitle'].map(s=>[q(s),q(s).textContent]);
+  const fixed=['#settingsTitle','#startupLabel','#displayLabel','#resetDisplays','#soundLabel','#restore','#languageLabel','#applyLabel','#pick-file','#pick-folder','#hint','#drawerTitle'].map(s=>[q(s),q(s).textContent]);
   function translate(){
     document.documentElement.lang=languages[locale];
     options.forEach((option,index)=>option.setAttribute('aria-pressed',index===locale));

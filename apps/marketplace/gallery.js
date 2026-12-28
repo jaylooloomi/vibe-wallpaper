@@ -40,9 +40,9 @@ function galleryStart(items) {
     }
     throw Error('HOST_PENDING');
   }
-  async function save(background,effect){
+  async function save(background,effect,pickDisplay){
 
-    const choice=(window.__ATMOS_NATIVE_MANAGER__||routing)?await displayChoice():{};
+    const choice=(window.__ATMOS_NATIVE_MANAGER__||routing)?await displayChoice(false,pickDisplay):{};
     if(!choice)return t('已取消');
     snapshot=await request('/api/snapshot');
     const changes={visual:{background,effect,lockScene:true}};
@@ -100,14 +100,20 @@ function galleryStart(items) {
   <img id="art" alt=""><canvas></canvas>
   <section><header>Vibe Wallpaper
   <button id="settings" popovertarget="preferences" aria-label="設定"><svg viewBox="0 0 24 24" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M19.73,9.93 22.27,10.37 22.27,13.63 19.73,14.07 18.93,16.00 20.41,18.11 18.11,20.41 16.00,18.93 14.07,19.73 13.63,22.27 10.37,22.27 9.93,19.73 8.00,18.93 5.89,20.41 3.59,18.11 5.07,16.00 4.27,14.07 1.73,13.63 1.73,10.37 4.27,9.93 5.07,8.00 3.59,5.89 5.89,3.59 8.00,5.07 9.93,4.27 10.37,1.73 13.63,1.73 14.07,4.27 16.00,5.07 18.11,3.59 20.41,5.89 18.93,8.00Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
-  <div id="preferences" popover role="group" aria-labelledby="languageLabel">
+  <div id="preferences" popover role="group" aria-labelledby="settingsTitle">
+    <div class="prefTitle"><strong id="settingsTitle">設定</strong><button aria-label="關閉" id="closeSettings" popovertarget="preferences" popovertargetaction="hide">×</button></div>
+    <button id="startup" disabled role="switch" aria-checked="false" aria-describedby="startupStatus"><span id="startupLabel">開機啟動</span></button>
+    <small id="startupStatus" role="status"></small>
+    <button hidden role="switch" aria-checked="false" id="sceneSound"><span id="soundLabel">3D 桌布音效</span></button>
+    <div class="langGroup">
     <span id="languageLabel">語言</span>
     <button lang="zh-TW">繁體中文</button>
     <button lang="zh-CN">简体中文</button>
     <button lang="en">English</button>
     <button lang="ja">日本語</button>
     <button lang="ko">한국어</button>
-    <button hidden role="switch" aria-checked="false" id="sceneSound"><span id="soundLabel">3D 桌布音效</span></button>
+    </div>
+    <button hidden id="chooseDisplays"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M12 18v3m-5 0h10"/></svg><span id="displayLabel">選擇螢幕</span></button>
     <button hidden id="resetDisplays">下次重新選擇螢幕</button>
     <button hidden id="restore">還原原始桌布</button>
   </div></header>
@@ -145,6 +151,38 @@ function galleryStart(items) {
     if(e.key==='ArrowRight'){e.preventDefault();step(1)}
   };
 
+  const nativeSettings=!!(window.__ATMOS_NATIVE_MANAGER__||routing);
+  const startup=q('#startup'),startupStatus=q('#startupStatus');
+  const startupPath='/api/host/startup';
+  let startupBusy=false;
+  async function syncStartup(enabled){
+    if(startupBusy)return;
+    if(!nativeSettings){startupStatus.textContent=t('僅適用於 Windows 桌面版');return}
+    startupBusy=startup.disabled=true;
+    startupStatus.textContent=t('正在確認設定…');
+    try{
+      const writing=typeof enabled==='boolean';
+      const data=await request(startupPath,writing?{
+        method:'POST',headers:{...headers,'Content-Type':'application/json'},
+        body:JSON.stringify({enabled}),signal:AbortSignal.timeout(20000)
+      }:{});
+      if(!data.available){startupStatus.textContent=t('僅適用於 Windows 桌面版');return}
+      if(typeof data.enabled!=='boolean'||(writing&&data.enabled!==enabled))throw Error('STARTUP_FAILED');
+      startup.setAttribute('aria-checked',String(data.enabled));
+      startupStatus.textContent=t('登入 Windows 時自動啟動');
+      startup.disabled=false;
+    }catch{
+      startupStatus.textContent=t('無法確認設定，請重新開啟設定');
+      startup.disabled=true;
+    }finally{startupBusy=false}
+  }
+  startup.onclick=()=>syncStartup(startup.getAttribute('aria-checked')!=='true');
+  const chooseDisplays=q('#chooseDisplays');
+  chooseDisplays.onclick=()=>{
+    if(apply.disabled||apply.hidden||needsInstall())return;
+    preferences.hidePopover();
+    applySelection(true);
+  };
   const sound=q('#sceneSound');
   const soundPath='/api/host/scene-sound';
   if(window.__ATMOS_NATIVE_MANAGER__||routing){
@@ -165,7 +203,11 @@ function galleryStart(items) {
     finally{sound.disabled=false}
   };
   const resetDisplays=q('#resetDisplays');
-  q('#preferences').addEventListener('beforetoggle',()=>{
+  q('#preferences').addEventListener('beforetoggle',event=>{
+    if(event.newState!=='open')return;
+    syncStartup();
+    chooseDisplays.hidden=!nativeSettings||apply.hidden||needsInstall();
+    chooseDisplays.disabled=apply.disabled;
     resetDisplays.hidden=!localStorage.getItem('vibe.displayChoice');
   });
   resetDisplays.onclick=()=>{localStorage.removeItem('vibe.displayChoice');preferences.hidePopover()};
@@ -181,7 +223,8 @@ function galleryStart(items) {
     catch(error){msg.textContent=t('尚未確認還原')+' · '+error.message}
     finally{restore.disabled=apply.disabled=false}
   };
-  apply.onclick=async()=>{
+  apply.onclick=()=>applySelection(false);
+  async function applySelection(pickDisplay){
     stopPreview();
     apply.disabled=true;
     if(needsInstall()){
@@ -197,7 +240,7 @@ function galleryStart(items) {
       return;
     }
     msg.textContent=t('儲存中…');
-    try{msg.textContent=await save(items[current][0],items[current][2])}
+    try{msg.textContent=await save(items[current][0],items[current][2],pickDisplay)}
     catch(error){msg.textContent=error.message==='REVISION_CONFLICT'?t('設定剛有變更，請再按一次套用'):t('儲存未確認')+' · '+error.message}
     finally{apply.disabled=false}
   };

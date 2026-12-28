@@ -19,7 +19,7 @@ function fixture(mode='single',targets=[],ids=['left','right']){
   const api=new Function('confirm','t','headers','request','localStorage','setPlacement',source+
     '\nreturn choose=>{chooseDisplay=choose;return displayChoice}')(
     text=>{prompts.push(text);return state.accept},key=>key,headers,request,{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},()=>writes.push('clear'));
-  return {api,prompts,headers,writes,state,config};
+  return {api,prompts,headers,writes,state,config,storage};
 }
 test('one display skips picker, disconnected target never redirects without consent',async()=>{
   const f=fixture('single',[],['a']);
@@ -78,5 +78,17 @@ test('no display or unresolved second display cannot trigger reassignment',async
     f.state.settings.placement.target='gone';
     await assert.rejects(f.api(()=>assert.fail())(),/DISPLAY_OFFLINE/);
     assert.equal(f.prompts.length,0);
+  }
+});
+
+test('explicit settings picker bypasses remembered selection and cancel never writes',async()=>{
+  for(const ids of [['left'],['left','right']]){
+    const f=fixture('single',[],ids);
+    f.storage.set('vibe.displayChoice',JSON.stringify({mode:'single',id:'left',ids,active:['left']}));
+    let opened=false;
+    const run=f.api(()=>{opened=true;return null});
+    assert.equal(await run(false,true),false);
+    assert.ok(opened);
+    assert.equal(f.writes.length,0);
   }
 });
