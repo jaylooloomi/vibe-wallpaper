@@ -5,6 +5,12 @@ on:
     paths:
       - 'apps/landing/**'
       - '.github/workflows/landing.yml'
+      - '.github/scripts/*landing*py'
+  release:
+    types: [published, edited, released, unpublished, deleted]
+  # GITHUB_TOKEN releases do not trigger another workflow. Also pick up late assets.
+  schedule:
+    - cron: '13,43 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -17,22 +23,38 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Sync only the landing directory to the Pages branch
+        with:
+          ref: main
+          sparse-checkout: |
+            apps/landing
+            .github/scripts
+      - name: Render the current stable installer from GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
-          tree=$(git rev-parse HEAD:apps/landing)
+          set -eo pipefail
+          python3 .github/scripts/test_landing_release.py
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" | python3 .github/scripts/landing-release.py "$GITHUB_REPOSITORY"
+      - id: sync
+        name: Sync only the landing directory to the Pages branch
+        run: |
+          git fetch --depth=1 --filter=blob:none origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          git add apps/landing/index.html
+          tree=$(git write-tree --prefix=apps/landing/)
           if [ "$tree" != "$(git rev-parse 'origin/gh-pages^{tree}')" ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            commit=$(git commit-tree "$tree" -p origin/gh-pages -m "Publish landing from $GITHUB_SHA")
+            commit=$(git commit-tree "$tree" -p origin/gh-pages -m "Publish landing from $(git rev-parse HEAD)")
             git push origin "$commit:refs/heads/gh-pages"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       # Pushes made with GITHUB_TOKEN do not automatically trigger Pages.
       - name: Request Pages build
+        if: steps.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
