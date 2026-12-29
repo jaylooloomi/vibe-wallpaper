@@ -120,8 +120,8 @@
     {
       "path": "apps/landing/index.html",
       "bytes": 5225,
-      "sha256": "0b6e332f31621b146fe429c5bd0da3f5fadb02e4e5b59ed601cce51848a64e56",
-      "git_blob_sha": "b7b7b0829f2a743820d693c52d22440cff2e46f1"
+      "sha256": "a727e77f3b920b46737210196a8d7f6e1e86477d38cbb71cf414b9dc8f65d9c2",
+      "git_blob_sha": "8f502dd8cf2956a97efbd3edecc9124d3bfc5a2f"
     },
     {
       "path": "apps/landing/lantern.webp",
