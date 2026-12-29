@@ -16,10 +16,22 @@
       "git_blob_sha": "19276019da497987c582ce638b9511cc1a48ba26"
     },
     {
+      "path": ".github/scripts/landing-release.py",
+      "bytes": 1730,
+      "sha256": "4b112c3f5527ea51453c76d3fdf1110fe226d59ac71af1c7fc7f98a84b407fff",
+      "git_blob_sha": "76d3974b142d144fc700e429f3a8b3abd20393fe"
+    },
+    {
+      "path": ".github/scripts/test_landing_release.py",
+      "bytes": 1776,
+      "sha256": "d7c5b0d03d5b1b8cc62f8b13c9c3474fc91b392cddb7aa6fed7f32032e8d8f03",
+      "git_blob_sha": "0fa78aea7fa36bccd8e9dbbc0260bc47dfebc99f"
+    },
+    {
       "path": ".github/workflows/landing.yml",
-      "bytes": 1238,
-      "sha256": "4aebcc923054ee1250fe197ce38b28688e6c80e45e7a491d35e33022a5ae5c00",
-      "git_blob_sha": "f1ad858293da053745c3923fe414fc983f9044a0"
+      "bytes": 2224,
+      "sha256": "25bbf92cc74d963d41ac625e7b8f113fbcf61f8024fda36656a5da9cddf9caba",
+      "git_blob_sha": "8d8f590913492c2eea0df268f76320260eb01989"
     },
     {
       "path": ".gitignore",
@@ -119,9 +131,9 @@
     },
     {
       "path": "apps/landing/index.html",
-      "bytes": 5225,
-      "sha256": "a727e77f3b920b46737210196a8d7f6e1e86477d38cbb71cf414b9dc8f65d9c2",
-      "git_blob_sha": "8f502dd8cf2956a97efbd3edecc9124d3bfc5a2f"
+      "bytes": 5256,
+      "sha256": "1142de04152a6e6b70f8e3fa18f7c0fff3095e6a03b6fe1062d0dfbe6d69af49",
+      "git_blob_sha": "06c667af266651a2baa2d637d474002c539a6290"
     },
     {
       "path": "apps/landing/lantern.webp",
